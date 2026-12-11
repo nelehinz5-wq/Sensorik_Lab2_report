@@ -1,5 +1,17 @@
-\contentsline {section}{\numberline {1}Einleitung}{3}{}%
-\contentsline {section}{\numberline {2}Versuchsbeschreibung}{3}{}%
-\contentsline {section}{\numberline {3}Vorausgehende Arbeiten}{3}{}%
-\contentsline {section}{\numberline {4}Beantwortung der Aufgabenstellung}{3}{}%
-\contentsline {section}{\numberline {5}Grafische Darstellung der Ergebnisse}{3}{}%
+\contentsline {section}{\numberline {1}Einleitung und Zielsetzung}{3}{}%
+\contentsline {section}{\numberline {2}Versuchsaufbau und Durchführung}{3}{}%
+\contentsline {subsection}{\numberline {2.1}Einrichtung der Messhardware}{3}{}%
+\contentsline {subsection}{\numberline {2.2}Sensorkonfiguration und Messablauf}{3}{}%
+\contentsline {subsection}{\numberline {2.3}Signalverarbeitung und Auswertung}{3}{}%
+\contentsline {section}{\numberline {3}Ergebnisse}{3}{}%
+\contentsline {subsection}{\numberline {3.1}Auslesen der Rohdaten}{3}{}%
+\contentsline {subsection}{\numberline {3.2}Einfluss des LED-Stroms}{3}{}%
+\contentsline {subsection}{\numberline {3.3}Filterung der Messsignale}{3}{}%
+\contentsline {subsection}{\numberline {3.4}Bestimmung der Pulsfrequenz}{3}{}%
+\contentsline {subsection}{\numberline {3.5}Bestimmung der Sauerstoffsättigung}{3}{}%
+\contentsline {subsection}{\numberline {3.6}Adaptive Regelung des LED-Stroms}{3}{}%
+\contentsline {section}{\numberline {4}Diskussion}{4}{}%
+\contentsline {subsection}{\numberline {4.1}Signalqualität, LED-Strom und Filterung}{4}{}%
+\contentsline {subsection}{\numberline {4.2}Pulsfrequenz und Sauerstoffsättigung}{4}{}%
+\contentsline {subsection}{\numberline {4.3}Adaptive Regelung des LED-Stroms}{4}{}%
+\contentsline {section}{\numberline {5}Fazit}{4}{}%

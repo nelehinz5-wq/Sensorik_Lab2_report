@@ -21,8 +21,12 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
-\bibitem{meh10}
-A.~Mehrle, ``{Technische Mechanik II: Elastostatik},'' Skriptum, 2010,
-  {Management Center Innsbruck}.
+\bibitem{winkler2026}
+S.~Winkler, ``{Sensorik und Aktorik: Lab 1 -- Pulseoxymeter},'' Laboranleitung,
+  MCI, 2026, stand: 7. Dezember 2026.
+
+\bibitem{max30101}
+\emph{{MAX30101: High-Sensitivity Pulse Oximeter and Heart-Rate Sensor for
+  Wearable Health}}, Maxim Integrated, 2020, datenblatt, Revision 3.
 
 \end{thebibliography}

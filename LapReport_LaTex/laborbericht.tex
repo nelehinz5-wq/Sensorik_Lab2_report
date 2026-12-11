@@ -14,16 +14,16 @@
 
 \input{definitions.tex}
 
-\def\labtitle{Automatisierung Labor}
-\def\labcode{MTM-B-5-ATR-ASA-LB}
-\def\labname{Design of a closed-loop system}
+\def\labtitle{Sensorik und Aktorik Labor}
+%\def\labcode{MTM-B-5-ATR-ASA-LB}
+\def\labname{Pulsoximeter}
 \def\labnum{2}
 
-\def\study{Master Mechatronik}
-\def\term{2.}
-\def\lecturer{Andreas Mehrle}
-\def\group{MM 09 VZ}
-\def\student{Max Mustermann, Martina Musterfrau}
+\def\study{Bachelor MGST}
+\def\term{3.}
+\def\lecturer{Simon Winkler}
+\def\group{BA MGST 2025}
+\def\student{Johanna Helfer, Nele Hinz, Luisa Kneppel}
 
 \def\litname{literatur}
 
@@ -45,44 +45,163 @@
 % Kopf- und Fusszeilen initiieren
 \pagestyle{fancy}
 
-\section{Einleitung}
+\section{Einleitung und Zielsetzung}
 
-Dieses Dokument stellt eine Vorlage zur Erstellung von Laborberichten in \LaTeX f"ur den Studiengang Mechatronik dar. Achten Sie darauf, dass Sie die jeweils aktuellste Version verwenden. Richtlinien k"onnen sich von Jahr zu Jahr "andern.
+Die optische Pulsoximetrie ermöglicht die nichtinvasive
+Abschätzung der arteriellen Sauerstoffsättigung
+($\mathrm{SpO_2}$) und die Bestimmung der Pulsfrequenz.
+Grundlage ist die unterschiedliche Absorption von rotem
+und infrarotem Licht durch oxygeniertes und desoxygeniertes
+Hämoglobin. Die optisch erfassten Messsignale enthalten
+einen pulsierenden Anteil. Dieser entsteht durch die
+herzschlagabhängigen Änderungen des arteriellen
+Blutvolumens und ermöglicht die Bestimmung der Pulsfrequenz.
+Für die Abschätzung der Sauerstoffsättigung werden die
+pulsierenden und nichtpulsierenden Signalanteile beider
+Wellenlängen zueinander ins Verhältnis gesetzt
+\cite{winkler2026}.
 
-\section{Versuchsbeschreibung}
+Ziel des Versuchs ist es, die Messkette eines Pulsoximeters
+mit einem MAX30101-Sensor und einem Arduino Due zu
+untersuchen. Ausgehend von der Erfassung der Rohdaten
+werden der Einfluss des LED-Stroms, die digitale Filterung
+sowie die Bestimmung von Pulsfrequenz und
+Sauerstoffsättigung betrachtet. Ergänzend wird eine
+adaptive Regelung des LED-Stroms untersucht.
+Anhand der aufgezeichneten Messdaten werden die
+Signalqualität sowie der Einfluss von Fingerkontakt,
+Bewegung und veränderten LED-Strömen beurteilt.
 
-In den meisten F"allen wird es sich anbieten den jeweiligen Versuchsaufbau zu beschreiben. Dies sollte am Anfang jedes Berichtes passieren. Achten Sie darauf, dass falls die wiedergegebenen Bilder nicht die ihrigen sind die Qulle zu zitieren.
+\section{Versuchsaufbau und Durchführung}
 
-\section{Vorausgehende Arbeiten}
+\subsection{Einrichtung der Messhardware}
+% Aufgabe: SET UP THE BOARD
+% Gemeinsame Hardwarebasis für Stage 1 bis Stage 6.
+% Tatsächliche Montage und Ergebnis des I2C-Scanners
+% nach Bestätigung ergänzen.
+% Die I2C-Taktfrequenz folgt im nächsten Unterkapitel
+% "Sensorkonfiguration und Messablauf".
 
-Normalerweise sind Sie dazu angehalten sich auf die Labor"ubungvorzubereiten. Diese Arbeit ist f"ur das Verst"andnis ihres Berichtes essentiell und sollte ebenfalls der eigentlichen Labordokumentation vorangestellt werden. Im Speziellen betrifft dies
-\begin{itemize}
-\item die Messstrategie
-\item allf"allige Berechnungen und Absch"atzungen
-\item von Ihnen angefertigte Skripte (Quellcode in den Anhang)
-\item vorab get"atigte Simulationen
-\end{itemize}
-Vergessen Sie nicht verwendete Literatur zu zitieren wie z.B.~Skripten, siehe \cite{meh10}.
+Der Messaufbau besteht aus einem Arduino Due und einem
+Breakoutboard mit dem optischen Sensor MAX30101.
+Der Sensor arbeitet mit roten, infraroten und grünen LEDs,
+einem Photodetektor sowie der Elektronik zur Aufbereitung
+und Digitalisierung des Empfangssignals
+\cite{max30101}.
 
-\section{Beantwortung der Aufgabenstellung}
+Die optische Erfassung durch Reflexion. 
+Dabei wird Licht in das Gewebe eingestrahlt und ein Teil
+des zurückgestreuten Lichts von der Photodiode erfasst.
+Der Arduino Due übernimmt die Konfiguration des Sensors,
+das Auslesen der digitalisierten Messwerte und die
+anschließende Signalverarbeitung.
 
-Erl"autern Sie an dieser Stelle \emph{genau} was ihre Aufgabe ist. Am besten durch ein deutlich gekennzeichnetes, w"ortliches Zitat: 
-\begin{quote}
-Kein Gegenstand enth"ullt jemals durch die Eigenschaften, die den Sinnen erscheinen, die Ursachen, die ihn hervorgebracht haben, noch die Wirkungen, die aus ihm entspringen werden.
-\end{quote}
-\rightline{D.~Hume}
-Stellen Sie im Anschluss \emph{genau} dar, wie Sie die Aufgabe gel"ost haben inklusive Beschreibung der Messanordnung, Dokumentation allf"alliger Auff"alligkeiten, einer Fehlerabsch"atzung und ihrem Ergebnis. Ihre Messwerte k"onnen auch im Anhang dokumentiert sein. Besonders wichtig ist eine Interpretation des Ergebnisses bzw.~etwaiger auff"alliger Abweichungen vom erwarteten Ergebnis.
+Die Kommunikation zwischen Arduino Due und Sensor erfolgt
+über die $\mathrm{I^2C}$-Schnittstelle. Die Messdaten werden
+über die serielle Schnittstelle an den Computer übertragen.
+Die grafische Auswertung erfolgt mit Python und Matplotlib.
 
-\section{Grafische Darstellung der Ergebnisse}
+\subsection{Sensorkonfiguration und Messablauf}
+% STAGE 1 – READ RAW SAMPLES:
+% Sensorkonfiguration, Auslesen und Übertragen der Rohdaten.
+% Relevante Einstellungen und Messbedingungen dokumentieren.
+%
+% STAGE 2 – LED GAIN CONTROL:
+% Durchführung des LED-Sweeps beschreiben:
+% Variation des LED-Stroms und Erfassung der Messwerte.
 
-Bzgl.~der grafischen Darstellung der Ergebnisse beachten Sie den diesbez"uglichen Leitfaden. Hier noch in K"urze due h"aufigsten Probleme aufgez"ahlt
-\begin{itemize}
-\item Jeder Graph muss vom Text referenziert werden. Falls nicht stellt dies seine Notwendigkeit in Frage.
-\item Kurven m"ussen auch nach einer schwarz-wei"s-Kopie unterscheidbar bleiben. Dies geschieht am besten durch Unterschiede im Linienstil (durchgezogen, strichliert, punktiert, $\ldots$).
-\item Werden mehrere Kurven in einen Graphen eingetragen, so ist entweder eine Legende einzuf"ugen (ab 3 Kurven) oder diese in der Bildunterschrift zu unterscheiden (2 Kurven).
-\item Die Achsen m"ussen beschriftet werden (\textit{Symbol}/Einheit).
-\item Schwarzer Hintergrund ist nicht zul"assig!
-\end{itemize}
+\subsection{Signalverarbeitung und Auswertung}
+% STAGE 3 – FILTERING:
+% Verwendete Filter, Parameter und Verarbeitungsschritte erklären.
+%
+% STAGE 4 – PULSMESSUNG:
+% Verfahren zur Erkennung der Pulse und Berechnung
+% der Pulsfrequenz beschreiben.
+%
+% STAGE 5 – SAUERSTOFFSÄTTIGUNG:
+% Berechnung der Sauerstoffsättigung erläutern.
+% Verwendete Gleichungen und Kalibrierbeziehung angeben.
+%
+% ADAPTIVE GAIN CONTROL:(andere deutscher Name!?)
+% Funktionsweise der adaptiven LED-Stromregelung beschreiben.
+% Zielgröße, Regelgrenzen und Untersuchungsablauf angeben.
+
+
+\section{Ergebnisse}
+
+\subsection{Auslesen der Rohdaten}
+% STAGE 1 – READ RAW SAMPLES
+% Zugehöriger Arduino-Code: Erfassung und Ausgabe der Rohdaten.
+%
+% Aufgezeichnete Rohsignale darstellen und sachlich beschreiben.
+
+\subsection{Einfluss des LED-Stroms}
+% STAGE 2 – LED GAIN CONTROL
+% Zugehöriger Arduino-Code: Variation des LED-Stroms / Sweep.
+%
+% Ergebnisse bei verschiedenen LED-Strömen darstellen.
+% Mittelwerte und Standardabweichungen auswerten,
+% soweit in der Aufgabenstellung gefordert.
+
+\subsection{Filterung der Messsignale}
+% STAGE 3 – FILTERING
+% Zugehöriger Arduino-Code: Filterung der erfassten Signale.
+%
+% Rohsignal und gefiltertes Signal gegenüberstellen.
+% Beobachtete Veränderungen sachlich beschreiben.
+
+\subsection{Bestimmung der Pulsfrequenz}
+% STAGE 4 – PULSMESSUNG
+% Zugehöriger Arduino-Code: Pulserkennung und Pulsberechnung.
+%
+% Ermittelte Pulsfrequenz und zugehörige Messkurven zeigen.
+% Vorhandene Vergleichswerte angeben.
+
+\subsection{Bestimmung der Sauerstoffsättigung}
+% STAGE 5 – SAUERSTOFFSÄTTIGUNG
+% Zugehöriger Arduino-Code: Berechnung der SpO2-Werte.
+%
+% Ermittelte Werte und gegebenenfalls ihren Verlauf darstellen.
+% Vorhandene Vergleichswerte angeben.
+
+\subsection{Adaptive Regelung des LED-Stroms}
+% Aufgabe: ADAPTIVE GAIN CONTROL
+% Zugehöriger Arduino-Code: adaptive Anpassung des LED-Stroms.
+%
+% Verlauf des LED-Stroms und der geregelten Signalgröße zeigen.
+% Beobachtetes Regelverhalten sachlich beschreiben.
+
+
+\section{Diskussion}
+
+\subsection{Signalqualität, LED-Strom und Filterung}
+% Bezug zu STAGE 1, STAGE 2 und STAGE 3.
+%
+% Qualität der Rohsignale beurteilen.
+% Einfluss des LED-Stroms erklären.
+% Wirkung und mögliche Nachteile der Filterung diskutieren.
+
+\subsection{Pulsfrequenz und Sauerstoffsättigung}
+% Bezug zu STAGE 4 und STAGE 5.
+%
+% Plausibilität der ermittelten Werte beurteilen.
+% Gegebenenfalls mit Referenzwerten vergleichen.
+% Fehlerquellen und Grenzen der Berechnung diskutieren.
+
+\subsection{Adaptive Regelung des LED-Stroms}
+% Bezug zu ADAPTIVE GAIN CONTROL.
+%
+% Funktion und Stabilität anhand der Ergebnisse bewerten.
+% Vorteile, Grenzen und mögliche Verbesserungen erläutern.
+
+
+\section{Fazit}
+% Bezug zum gesamten Versuch.
+%
+% Wichtigste Erkenntnisse knapp zusammenfassen.
+% Beurteilen, inwieweit die Versuchsziele erreicht wurden.
+% Keine neuen Messdaten einführen.
+
 
 \bibliographystyle{IEEEtran}	
 \bibliography{Literatur}
