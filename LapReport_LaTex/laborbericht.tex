@@ -84,22 +84,35 @@ Bewegung und veränderten LED-Strömen beurteilt.
 
 Der Messaufbau besteht aus einem Arduino Due und einem
 Breakoutboard mit dem optischen Sensor MAX30101.
-Der Sensor arbeitet mit roten, infraroten und grünen LEDs,
-einem Photodetektor sowie der Elektronik zur Aufbereitung
-und Digitalisierung des Empfangssignals
-\cite{max30101}.
+Dieser enthält rote, infrarote und grüne LEDs, eine
+Photodiode sowie die Elektronik zur Aufbereitung und
+Digitalisierung des Empfangssignals \cite{max30101}.
 
-Die optische Erfassung durch Reflexion. 
-Dabei wird Licht in das Gewebe eingestrahlt und ein Teil
-des zurückgestreuten Lichts von der Photodiode erfasst.
+Die optische Messung durch Refelxion.
+Licht wird in das Gewebe eingestrahlt und ein Teil des
+zurückgestreuten Lichts von der Photodiode erfasst.
 Der Arduino Due übernimmt die Konfiguration des Sensors,
 das Auslesen der digitalisierten Messwerte und die
 anschließende Signalverarbeitung.
 
-Die Kommunikation zwischen Arduino Due und Sensor erfolgt
-über die $\mathrm{I^2C}$-Schnittstelle. Die Messdaten werden
-über die serielle Schnittstelle an den Computer übertragen.
-Die grafische Auswertung erfolgt mit Python und Matplotlib.
+Die Verbindung zwischen Mikrocontroller und Sensor erfolgt
+über die I$^2$C-Schnittstelle. Zur Überprüfung der
+Sensoradresse wurde vor den Messungen ein separater
+Arduino-Sketch als I$^2$C-Scanner ausgeführt. Dieser nutzte
+die Schnittstelle \texttt{Wire1} an SDA1 und SCL1 mit
+einer Taktfrequenz von $100\,\mathrm{kHz}$ und prüfte
+nacheinander die 7-Bit-Adressen von \texttt{0x08} bis
+\texttt{0x77}. Bestätigte ein Gerät die angesprochene
+Adresse mit einem Acknowledge (ACK), gab das Programm
+diese im seriellen Monitor aus. Zusätzlich wurden die
+zugehörigen 8-Bit-Adressbytes (für Schreib- und
+Lesezugriffe) berechnet und angezeigt.
+
+Die Ausgabe des Scanners und die Übertragung der späteren
+Messdaten an den Computer erfolgten über die serielle
+Schnittstelle mit 115200 Baud. Die aufgezeichneten
+Messdaten wurden anschließend mit Python ausgewertet
+und mit Matplotlib grafisch dargestellt.
 
 \subsection{Sensorkonfiguration und Messablauf}
 % STAGE 1 – READ RAW SAMPLES:
@@ -109,6 +122,68 @@ Die grafische Auswertung erfolgt mit Python und Matplotlib.
 % STAGE 2 – LED GAIN CONTROL:
 % Durchführung des LED-Sweeps beschreiben:
 % Variation des LED-Stroms und Erfassung der Messwerte.
+
+% Stage 1 -- Sensoreinstellungen und Rohdatenerfassung
+
+Die in Stage 1 verwendeten Sensoreinstellungen
+sind in Tabelle~\ref{tab:sensoreinstellungen} zusammengefasst.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Einstellungen des MAX30101 bei der Rohdatenerfassung.}
+    \label{tab:sensoreinstellungen}
+    \begin{tabular}{ll}
+        \hline
+        Parameter & Einstellung \\
+        \hline
+        Interne Abtastrate & $400\,\mathrm{Hz}$ \\
+        Mittelung & Vier Messwerte je Ausgabewert \\
+        Effektive Datenrate & $100\,\mathrm{Hz}$ \\
+        Auflösung des ADC & 18 Bit \\
+        ADC-Vollausschlag des Photostroms & $4096\,\mathrm{nA}$ \\
+        LED-Pulsdauer & $411\,\mu\mathrm{s}$ \\
+        LED-Strom beim Programmstart & $6{,}4\,\mathrm{mA}$ je LED \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Der Sensor mittelt jeweils vier aufeinanderfolgende Messwerte.
+Dadurch werden schnelle Schwankungen abgeschwächt und die
+Datenrate sinkt von $400$ auf $100$ Messwerte pro Sekunde.
+Die LED-Pulsdauer bestimmt die Auflösung des ADC. Der
+eingestellte ADC-Eingangsbereich legt fest, bis zu welchem
+Photostrom Signaländerungen erfasst werden können.
+Für die Kommunikation mit dem Sensor ist im Messprogramm
+ein I$^2$C-Takt von $400\,\mathrm{kHz}$ eingestellt.
+
+
+%hier nochmal anschauen?
+Um den Einfluss der Fingerposition zu untersuchen,
+wurde die Lage des Fingers zum Sensor variiert.
+Die dabei im seriellen Plotter angezeigten Rohsignale
+wurden mit Screenshots dokumentiert. Eine separate
+Messreihe wurde für die Auswertung in der Datei
+\texttt{Stage1\_3spalten.csv} gespeichert.
+
+Für den Rohdatenplot wurde die Zeit aus dem
+Messwertindex $n$ und dem ersten gespeicherten Index $n_0$
+berechnet:
+\[
+    t_n = \frac{n-n_0}{100\,\mathrm{Hz}}.
+\]
+Dadurch bleiben die zeitlichen Abstände zwischen den
+gespeicherten Messwerten erhalten.
+
+Für die AC/DC-Abschätzung wurde zusätzlich eine durchgehend
+gespeicherte Aufnahme bei konstanten LED-Strömen von jeweils
+$6{,}4\,\mathrm{mA}$ verwendet
+(\texttt{stage2\_rohdaten.csv}). Das Signal wurde in Python
+mit einem Bandpass von $0{,}6$ bis $6\,\mathrm{Hz}$ gefiltert.
+Im Zeitfenster von $5$ bis $9\,\mathrm{s}$ wurde je Kanal
+der Mittelwert des Rohsignals als DC-Anteil und die
+Spitze-zu-Spitze-Amplitude des gefilterten Signals als
+AC-Anteil bestimmt.
+
 
 \subsection{Signalverarbeitung und Auswertung}
 % STAGE 3 – FILTERING:
@@ -129,11 +204,77 @@ Die grafische Auswertung erfolgt mit Python und Matplotlib.
 
 \section{Ergebnisse}
 
-\subsection{Auslesen der Rohdaten}
+\subsection{Prüfung der Sensorkommunikation}
+% Aufgabe: SET UP THE BOARD
+% Ergebnis des separat ausgeführten I2C-Scanners.
+
+Der I$^2$C-Scanner erkannte den angeschlossenen Sensor
+unter der 7-Bit-Adresse \texttt{0x57}. Der Vergleich mit
+dem Datenblatt ergab eine Übereinstimmung mit den auf
+Seite 5 angegebenen Adressbytes.\cite[S.~5]{max30101}.
+
+
+%notwendig????
+Die unterschiedlichen Darstellungen ergeben sich durch
+das zusätzliche Richtungsbit. Die 7-Bit-Adresse
+\texttt{0x57} wird um eine Bitposition nach links
+verschoben. Mit dem angehängten Bit null entsteht
+\texttt{0xAE} zum Schreiben, mit dem Bit eins
+\texttt{0xAF} zum Lesen. In den anschließenden
+Arduino-Messprogrammen wurde die 7-Bit-Adresse
+\texttt{0x57} verwendet.
+
+\subsection{Auslesen der Rohdaten gerade Platzhalter}
 % STAGE 1 – READ RAW SAMPLES
 % Zugehöriger Arduino-Code: Erfassung und Ausgabe der Rohdaten.
 %
 % Aufgezeichnete Rohsignale darstellen und sachlich beschreiben.
+% Stage 1 -- Screenshots, Rohdatenplot und AC/DC-Ergebnis
+
+Abbildung~\ref{fig:stage1-fingerpositionen} zeigt die Signale
+bei drei Fingerpositionen. Ohne aufgelegten Finger waren
+die Signalwerte am niedrigsten. Bei einem Abstand von etwa
+$3\,\mathrm{cm}$ lagen sie zunächst höher und fielen im
+gezeigten Ausschnitt wieder ab. Bei aufgelegtem Finger
+lagen beide Signale deutlich höher.
+
+\begin{figure}[htbp]
+    \centering
+    % Hier die drei Screenshots in der Reihenfolge (a), (b), (c) einsetzen.
+    \fbox{\parbox[c][3cm][c]{0.90\linewidth}{\centering
+        Platz für die drei Screenshots des seriellen Plotters}}
+    \caption{Rohsignale im seriellen Plotter:
+    (a) ohne aufgelegten Finger,
+    (b) Finger in etwa $3\,\mathrm{cm}$ Abstand,
+    (c) Finger aufgelegt.}
+    \label{fig:stage1-fingerpositionen}
+\end{figure}
+
+Abbildung~\ref{fig:stage1-rohsignale} zeigt die Aufnahme
+aus \texttt{Stage1\_3spalten.csv}. Ab etwa $20\,\mathrm{s}$
+stiegen beide Signale zunächst leicht und um
+$25\,\mathrm{s}$ deutlich an. Gegen Ende erreichten sie
+rund $23\,000$ ADC-Counts im roten und
+$121\,000$ ADC-Counts im infraroten Kanal.
+
+\begin{figure}[htbp]
+    \centering
+    % Hier den Rohdatenplot zu Stage1_3spalten.csv einsetzen.
+    % \includegraphics[width=\linewidth]{../plots/stage1_rohsignale_aufnahme.png}
+    \fbox{\parbox[c][4cm][c]{0.90\linewidth}{\centering
+        Platz für den Rohdatenplot aus Stage1\_3spalten.csv}}
+    \caption{Zeitlicher Verlauf der roten und infraroten
+    Rohsignale. Die Marker kennzeichnen die gespeicherten
+    Messwerte.}
+    \label{fig:stage1-rohsignale}
+\end{figure}
+
+In der Zusatzaufnahme bei konstanten LED-Strömen waren
+im ausgewählten Zeitfenster regelmäßige Pulsschwankungen
+erkennbar. Das Verhältnis der Spitze-zu-Spitze-Amplitude
+zum Gleichanteil betrug $0{,}71\,\%$ im roten und
+$1{,}72\,\%$ im infraroten Kanal.
+
 
 \subsection{Einfluss des LED-Stroms}
 % STAGE 2 – LED GAIN CONTROL
@@ -173,6 +314,29 @@ Die grafische Auswertung erfolgt mit Python und Matplotlib.
 
 
 \section{Diskussion}
+
+%Absatz notwendig????
+\subsection{Sensoranbindung über I$^2$C}
+% Aufgabe: SET UP THE BOARD
+% Bewertung der Schnittstelle für mehrere Sensoren.
+
+Die I$^2$C-Schnittstelle ermöglicht die Anbindung
+mehrerer Sensoren über die gemeinsamen Daten- und
+Taktleitungen SDA und SCL. Dadurch bleibt die Zahl
+der benötigten Signalleitungen gering. Die Geräte
+müssen jedoch über unterschiedliche Adressen
+ansprechbar sein.
+
+Die Adresse des MAX30101 ist fest vorgegeben
+\cite[S.~26]{max30101}. Mehrere dieser Sensoren
+können daher nicht ohne zusätzliche Maßnahmen
+einzeln am selben Bus angesprochen werden.
+Eine mögliche Lösung ist ein I$^2$C-Multiplexer.
+Bei einer größeren Sensoranzahl müssen außerdem
+die gemeinsam genutzte Übertragungskapazität,
+die Buskapazität und geeignete Pull-up-Widerstände
+berücksichtigt werden
+\cite[S.~5, 25]{max30101}.
 
 \subsection{Signalqualität, LED-Strom und Filterung}
 % Bezug zu STAGE 1, STAGE 2 und STAGE 3.

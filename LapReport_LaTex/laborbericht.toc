@@ -2,16 +2,18 @@
 \contentsline {section}{\numberline {2}Versuchsaufbau und Durchführung}{3}{}%
 \contentsline {subsection}{\numberline {2.1}Einrichtung der Messhardware}{3}{}%
 \contentsline {subsection}{\numberline {2.2}Sensorkonfiguration und Messablauf}{3}{}%
-\contentsline {subsection}{\numberline {2.3}Signalverarbeitung und Auswertung}{3}{}%
-\contentsline {section}{\numberline {3}Ergebnisse}{3}{}%
-\contentsline {subsection}{\numberline {3.1}Auslesen der Rohdaten}{3}{}%
-\contentsline {subsection}{\numberline {3.2}Einfluss des LED-Stroms}{3}{}%
-\contentsline {subsection}{\numberline {3.3}Filterung der Messsignale}{3}{}%
-\contentsline {subsection}{\numberline {3.4}Bestimmung der Pulsfrequenz}{3}{}%
-\contentsline {subsection}{\numberline {3.5}Bestimmung der Sauerstoffsättigung}{3}{}%
-\contentsline {subsection}{\numberline {3.6}Adaptive Regelung des LED-Stroms}{3}{}%
-\contentsline {section}{\numberline {4}Diskussion}{4}{}%
-\contentsline {subsection}{\numberline {4.1}Signalqualität, LED-Strom und Filterung}{4}{}%
-\contentsline {subsection}{\numberline {4.2}Pulsfrequenz und Sauerstoffsättigung}{4}{}%
-\contentsline {subsection}{\numberline {4.3}Adaptive Regelung des LED-Stroms}{4}{}%
-\contentsline {section}{\numberline {5}Fazit}{4}{}%
+\contentsline {subsection}{\numberline {2.3}Signalverarbeitung und Auswertung}{4}{}%
+\contentsline {section}{\numberline {3}Ergebnisse}{4}{}%
+\contentsline {subsection}{\numberline {3.1}Prüfung der Sensorkommunikation}{4}{}%
+\contentsline {subsection}{\numberline {3.2}Auslesen der Rohdaten gerade Platzhalter}{4}{}%
+\contentsline {subsection}{\numberline {3.3}Einfluss des LED-Stroms}{5}{}%
+\contentsline {subsection}{\numberline {3.4}Filterung der Messsignale}{5}{}%
+\contentsline {subsection}{\numberline {3.5}Bestimmung der Pulsfrequenz}{5}{}%
+\contentsline {subsection}{\numberline {3.6}Bestimmung der Sauerstoffsättigung}{5}{}%
+\contentsline {subsection}{\numberline {3.7}Adaptive Regelung des LED-Stroms}{5}{}%
+\contentsline {section}{\numberline {4}Diskussion}{5}{}%
+\contentsline {subsection}{\numberline {4.1}Sensoranbindung über I$^2$C}{5}{}%
+\contentsline {subsection}{\numberline {4.2}Signalqualität, LED-Strom und Filterung}{5}{}%
+\contentsline {subsection}{\numberline {4.3}Pulsfrequenz und Sauerstoffsättigung}{5}{}%
+\contentsline {subsection}{\numberline {4.4}Adaptive Regelung des LED-Stroms}{5}{}%
+\contentsline {section}{\numberline {5}Fazit}{5}{}%
