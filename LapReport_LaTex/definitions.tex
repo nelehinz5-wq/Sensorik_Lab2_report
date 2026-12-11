@@ -2,7 +2,7 @@
 {}{
 	\usepackage{german}
 }
-\usepackage[dvips]{graphicx}
+\usepackage{graphicx}
 \usepackage[tmargin=1in,bmargin=1in,lmargin=1.25in,rmargin=1.25in]{geometry}
 \usepackage{titlesec}
 \usepackage{xcolor}
@@ -23,7 +23,7 @@
 \usepackage[small]{caption}
 \usepackage{float}
 \usepackage{amsmath}
-\usepackage{units}
+\usepackage{siunitx}
 \usepackage{subfigure}
 \usepackage{wallpaper}
 \usepackage{pst-all}
@@ -32,6 +32,7 @@
 \usepackage[]{amsmath}
 \usepackage{mathrsfs}
 \usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \usepackage{makeidx}
 %\usepackage[pdftex,bookmarks=true,bookmarksnumbered=true]{hyperref}
 
@@ -126,7 +127,7 @@
 \newcommand{\measure}{\psline[linewidth=0.5pt,arrowsize=4pt]}
 \newcommand{\xtick}[1]{\measure(#1,-0.1)(#1,0.1)}
 \newcommand{\ytick}[1]{\measure(-0.1,#1)(0.1,#1)}
-\newcommand{\ang}{\psarc[linewidth=0.5pt,arrowsize=4pt]{<->}}
+\newcommand{\drawangle}{\psarc[linewidth=0.5pt,arrowsize=4pt]{<->}}
 \newcommand{\tf}[1]{\psframe[linewidth=2pt](-1,-0.75)(1,0.75)\rput(0,0){#1}}
 \newcommand{\tff}[2]{\psframe[fillstyle=solid,fillcolor=lightgray](-1,0)(1,0.75)\psframe[linewidth=2pt](-1,-0.75)(1,0.75)\rput(0,0.35){#1}\rput(0,-0.35){#2}}
 \newcommand{\sat}{\psframe[linewidth=2pt](-1,-0.75)(1,0.75)\link(-0.8,-0.5)(-0.5,-0.5)(0.5,0.5)(0.8,0.5)}
