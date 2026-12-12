@@ -11,25 +11,25 @@
 \definecolor{MSLightBlue}{rgb}{.31,.506,.741}
 % Set formats for each heading level
 %\titleformat*{\section}{\rmfamily\bfseries\huge\color{MSBlue}\lowercase}
-\titleformat{\section}[hang]{\rmfamily\bfseries\huge\color{MSBlue}\lowercase}{\thesection}{1em}{}[]
-\titleformat{\subsection}{\large\bfseries\sffamily\uppercase}{\thesubsection}{1em}{}
+\titleformat{\section}[hang]{\rmfamily\bfseries\huge\color{MSBlue}}{\thesection}{1em}{}[]
+\titleformat{\subsection}{\large\bfseries\sffamily}{\thesubsection}{1em}{}
 \titleformat{\subsubsection}{\sffamily\bfseries}{\thesubsubsection}{1em}{}
-\renewcommand\contentsname{\ifthenelse{\boolean{english}}{table of contents.}{inhaltsverzeichnis.}}
-\renewcommand\listfigurename{\ifthenelse{\boolean{english}}{list of figures.}{abbildungsverzeichnis.}}
-\renewcommand\listtablename{\ifthenelse{\boolean{english}}{list of tables.}{tabellenverzeichnis.}}
+\renewcommand\contentsname{\ifthenelse{\boolean{english}}{table of contents.}{Inhaltsverzeichnis}}
+\renewcommand\listfigurename{\ifthenelse{\boolean{english}}{list of figures.}{Abbildungsverzeichnis}}
+\renewcommand\listtablename{\ifthenelse{\boolean{english}}{list of tables.}{Tabellenverzeichnis}}
 \renewcommand\refname{\litname.}
 \usepackage{exscale,relsize}
 \usepackage{fancyhdr}
 \usepackage[small]{caption}
 \usepackage{float}
 \usepackage{amsmath}
-\usepackage{units}
+%\usepackage{units}
 \usepackage{subfigure}
 \usepackage{wallpaper}
 \usepackage{pst-all}
 \usepackage{amssymb}
 \usepackage{rotating}
-\usepackage[]{amsmath}
+%\usepackage[]{amsmath}
 \usepackage{mathrsfs}
 \usepackage{pgfplots}
 \usepackage{makeidx}
@@ -126,7 +126,7 @@
 \newcommand{\measure}{\psline[linewidth=0.5pt,arrowsize=4pt]}
 \newcommand{\xtick}[1]{\measure(#1,-0.1)(#1,0.1)}
 \newcommand{\ytick}[1]{\measure(-0.1,#1)(0.1,#1)}
-\newcommand{\ang}{\psarc[linewidth=0.5pt,arrowsize=4pt]{<->}}
+\newcommand{\myang}{\psarc[linewidth=0.5pt,arrowsize=4pt]{<->}}
 \newcommand{\tf}[1]{\psframe[linewidth=2pt](-1,-0.75)(1,0.75)\rput(0,0){#1}}
 \newcommand{\tff}[2]{\psframe[fillstyle=solid,fillcolor=lightgray](-1,0)(1,0.75)\psframe[linewidth=2pt](-1,-0.75)(1,0.75)\rput(0,0.35){#1}\rput(0,-0.35){#2}}
 \newcommand{\sat}{\psframe[linewidth=2pt](-1,-0.75)(1,0.75)\link(-0.8,-0.5)(-0.5,-0.5)(0.5,0.5)(0.8,0.5)}
@@ -170,5 +170,3 @@
 \newcounter{enumcount}
 \newcommand{\resume}[1]{\begin{#1} \setcounter{enumi}{\value{enumcount}}}
 \newcommand{\pause}[1]{\setcounter{enumcount}{\value{enumi}} \end{#1}}
-
-
