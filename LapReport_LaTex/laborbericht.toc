@@ -1,11 +1,24 @@
 \contentsline {section}{\numberline {1}Einleitung}{3}{}%
-\contentsline {section}{\numberline {2}I$^2$C-Kommunikation und Adressierung AUFGABE 3.1}{3}{}%
-\contentsline {section}{\numberline {3}Aufnahme und Analyse der Rohdaten AUFGABE 3.2}{3}{}%
-\contentsline {section}{\numberline {4}Einfluss des LED-Stroms auf die Messung AUFGABE 3.3}{3}{}%
-\contentsline {section}{\numberline {5}Einfluss der Filterung auf das Messsignal AUFGABE 3.4}{3}{}%
-\contentsline {section}{\numberline {6}Bestimmung und Auswertung der Herzfrequenz AUFGABE 3.5}{3}{}%
-\contentsline {section}{\numberline {7}Berechnung der Sauerstoffs\"attigung AUFGABE 3.6}{3}{}%
-\contentsline {section}{\numberline {8}Einfluss der AGC auf die Messstabilit\"at AUFGABE 3.7}{3}{}%
-\contentsline {section}{\numberline {9}Vorausgehende Arbeiten}{3}{}%
-\contentsline {section}{\numberline {10}Beantwortung der Aufgabenstellung}{4}{}%
-\contentsline {section}{\numberline {11}Grafische Darstellung der Ergebnisse}{4}{}%
+\contentsline {section}{\numberline {2}Versuchsaufbau und Methodik}{3}{}%
+\contentsline {subsection}{\numberline {2.1}Verwendete Komponenten}{3}{}%
+\contentsline {subsection}{\numberline {2.2}Hardwareaufbau und I$^2$C-Kommunikation}{3}{}%
+\contentsline {subsection}{\numberline {2.3}Software und Sensorkonfiguration}{3}{}%
+\contentsline {subsection}{\numberline {2.4}Messstrategie und Messdurchführung}{3}{}%
+\contentsline {section}{\numberline {3}Messergebnisse}{3}{}%
+\contentsline {subsection}{\numberline {3.1}Untersuchung der Rohdaten}{3}{}%
+\contentsline {subsection}{\numberline {3.2}Einfluss des LED-Stroms auf das Sensorsignal}{3}{}%
+\contentsline {subsection}{\numberline {3.3}Einfluss der Filterung auf das Messsignal}{3}{}%
+\contentsline {subsection}{\numberline {3.4}Bestimmung der Herzfrequenz}{3}{}%
+\contentsline {subsection}{\numberline {3.5}Berechnung der Sauerstoffsättigung}{3}{}%
+\contentsline {subsection}{\numberline {3.6}Analyse der adaptiven Verstärkungsregelung (AGC)}{3}{}%
+\contentsline {section}{\numberline {4}Diskussion}{3}{}%
+\contentsline {subsection}{\numberline {4.1}Bewertung der Rohdaten}{3}{}%
+\contentsline {subsection}{\numberline {4.2}Bewertung des LED-Stroms}{3}{}%
+\contentsline {subsection}{\numberline {4.3}Bewertung der Filterung}{3}{}%
+\contentsline {subsection}{\numberline {4.4}Bewertung der Herzfrequenzmessung}{3}{}%
+\contentsline {subsection}{\numberline {4.5}Bewertung der SpO$_2$-Berechnung}{3}{}%
+\contentsline {subsection}{\numberline {4.6}Bewertung der adaptiven Verstärkungsregelung}{3}{}%
+\contentsline {section}{\numberline {5}Fazit}{3}{}%
+\contentsline {section}{\numberline {6}Vorausgehende Arbeiten}{3}{}%
+\contentsline {section}{\numberline {7}Beantwortung der Aufgabenstellung}{4}{}%
+\contentsline {section}{\numberline {8}Grafische Darstellung der Ergebnisse}{4}{}%

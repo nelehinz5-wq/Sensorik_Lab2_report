@@ -45,25 +45,157 @@
 % Kopf- und Fusszeilen initiieren
 \pagestyle{fancy}
 
+% -------------------------------------------------
+% 1 Einleitung
+% -------------------------------------------------
+
 \section{Einleitung}
-In diesem Labor wird die Funktionsweise eines Pulsoximeters untersucht. Dabei werden mithilfe des Sensors MAX30101 und eines Arduino-DUE-Mikrocontrollers die Herzfrequenz sowie die SauerstoffsÃ¤ttigung (SpO$_2$) gemessen.
+% Ziel des Laborversuchs
+% Theoretische Grundlagen der Pulsoximetrie
+% Funktionsweise des MAX30101
+% Bedeutung der Herzfrequenz und SpO2
 
-\section{I$^2$C-Kommunikation und Adressierung AUFGABE 3.1}
+% -------------------------------------------------
+% 2 Versuchsaufbau und Methodik
+% -------------------------------------------------
+\section{Versuchsaufbau und Methodik}
 
-\section{Aufnahme und Analyse der Rohdaten AUFGABE 3.2}
+\subsection{Verwendete Komponenten}
 
-\section{Einfluss des LED-Stroms auf die Messung  AUFGABE 3.3}
+% Arduino DUE, MAX30101, PPG-Breakoutboard,
+% Verbindungskabel und verwendete Software
 
-\section{Einfluss der Filterung auf das Messsignal AUFGABE 3.4}
+\subsection{Hardwareaufbau und I$^2$C-Kommunikation}
 
-\section{Bestimmung und Auswertung der Herzfrequenz AUFGABE 3.5}
+% Anschlussbelegung und Versuchsskizze
+% I2C-Kommunikation und I2C-Scanner
+% Ermittlung der Sensoradresse
+% Unterschied zwischen 7-Bit- und 8-Bit-Adresse
 
-\section{Berechnung der Sauerstoffs\"attigung AUFGABE 3.6}
+\subsection{Software und Sensorkonfiguration}
 
-\section{Einfluss der AGC auf die Messstabilit\"at AUFGABE 3.7}
+% Beschreibung der Programmstufen Stage 1 bis Stage 6
+% Sensorparameter und deren Einfluss
+% Filterkonfiguration
+% Parameter der Pulserkennung
+% SpO2-Berechnung und Kalibrierkurve
+% Konfiguration der AGC
+
+\subsection{Messstrategie und Messdurchführung}
+
+% Beschreibung der durchgeführten Messreihen:
+% Aufnahme der Rohdaten
+% Variation des LED-Stroms
+% Untersuchung der Filterung
+% Herzfrequenzmessung
+% SpO2-Messung
+% Messungen mit aktivierter AGC
+
+% -------------------------------------------------
+% 3 Messergebnisse
+% -------------------------------------------------
+
+\section{Messergebnisse}
+
+\subsection{Untersuchung der Rohdaten}
+
+% Aufgabe 3.2
+% Rohdatendiagramme der roten und infraroten LED
+% AC- und DC-Anteil
+% Einfluss von Druck, Position und Abstand
+
+\subsection{Einfluss des LED-Stroms auf das Sensorsignal}
+
+% Aufgabe 3.3
+% Vergleich der Signalverläufe bei unterschiedlichen LED-Strömen
+% Vergleich verschiedener Finger und Personen
+
+\subsection{Einfluss der Filterung auf das Messsignal}
+
+% Aufgabe 3.4
+% Darstellung der ungefilterten und gefilterten Signale
+% Bode-Diagramm des Bandpassfilters
+% Vergleich unterschiedlicher Grenzfrequenzen
+
+\subsection{Bestimmung der Herzfrequenz}
+
+% Aufgabe 3.5
+% Berechnete Herzfrequenz
+% Vergleich mit Referenzmessung
+
+\subsection{Berechnung der Sauerstoffsättigung}
+
+% Aufgabe 3.6
+% SpO2-Messwerte und Messverlauf
+% Kalibrierkurve
+% Verhältnis R und Perfusionsindex PI
+
+\subsection{Analyse der adaptiven Verstärkungsregelung (AGC)}
+
+% Aufgabe 3.7
+% Messungen mit aktivierter AGC
+% Einfluss der AGC-Grenzwerte
+% Flussdiagramm der Regelung
+
+% -------------------------------------------------
+% 4 Diskussion
+% -------------------------------------------------
+
+\section{Diskussion}
+
+\subsection{Bewertung der Rohdaten}
+
+% Aufgabe 3.2
+% Signalqualität, AC/DC-Verhältnis und Störeinflüsse
+
+\subsection{Bewertung des LED-Stroms}
+
+% Aufgabe 3.3
+% Zusammenhang zwischen LED-Strom und Signalintensität
+% Sättigungseffekte und Unterschiede zwischen Personen
+
+\subsection{Bewertung der Filterung}
+
+% Aufgabe 3.4
+% Notwendigkeit von Hochpass und Tiefpass
+% Auswirkungen der Grenzfrequenzen
+
+\subsection{Bewertung der Herzfrequenzmessung}
+
+% Aufgabe 3.5
+% Genauigkeit und Plausibilität der Messwerte
+% Dicrotic Notch und Pulserkennung
+% Medianbildung gegenüber Mittelwert
+
+\subsection{Bewertung der SpO$_2$-Berechnung}
+
+% Aufgabe 3.6
+% Genauigkeit und Validierung
+% Kalibrierung und deren Grenzen
+% Einfluss des Verhältnisses R
+% Einfluss des LED-Stroms
+
+\subsection{Bewertung der adaptiven Verstärkungsregelung}
+
+% Aufgabe 3.7
+% Einfluss der AGC auf die DC-Baseline
+% Verhalten bei Druck- und Bewegungsänderungen
+% Einfluss der AGC-Grenzwerte
+
+% -------------------------------------------------
+% 5 Fazit
+% -------------------------------------------------
+
+\section{Fazit}
+
+% Zusammenfassung der wichtigsten Erkenntnisse
+% Beurteilung der Versuchsergebnisse
+% Erreichung der Versuchsziele
 
 
 
+%_____________________________________________
+% Ursprüngliche Laborbericht Vorlage noch zum nachlesen
 
 \section{Vorausgehende Arbeiten}
 
@@ -95,6 +227,10 @@ Bzgl.~der grafischen Darstellung der Ergebnisse beachten Sie den diesbez"ugliche
 \item Die Achsen m"ussen beschriftet werden (\textit{Symbol}/Einheit).
 \item Schwarzer Hintergrund ist nicht zul"assig!
 \end{itemize}
+
+% -------------------------------------------------
+% Literaturverzeichnis
+% -------------------------------------------------
 
 \bibliographystyle{IEEEtran}	
 \bibliography{Literatur}
