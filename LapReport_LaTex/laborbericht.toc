@@ -11,14 +11,14 @@
 \contentsline {subsection}{\numberline {3.4}Bestimmung der Herzfrequenz}{3}{}%
 \contentsline {subsection}{\numberline {3.5}Berechnung der Sauerstoffsättigung}{3}{}%
 \contentsline {subsection}{\numberline {3.6}Analyse der adaptiven Verstärkungsregelung (AGC)}{3}{}%
-\contentsline {section}{\numberline {4}Diskussion}{3}{}%
-\contentsline {subsection}{\numberline {4.1}Bewertung der Rohdaten}{3}{}%
-\contentsline {subsection}{\numberline {4.2}Bewertung des LED-Stroms}{3}{}%
-\contentsline {subsection}{\numberline {4.3}Bewertung der Filterung}{3}{}%
-\contentsline {subsection}{\numberline {4.4}Bewertung der Herzfrequenzmessung}{3}{}%
-\contentsline {subsection}{\numberline {4.5}Bewertung der SpO$_2$-Berechnung}{3}{}%
-\contentsline {subsection}{\numberline {4.6}Bewertung der adaptiven Verstärkungsregelung}{3}{}%
-\contentsline {section}{\numberline {5}Fazit}{3}{}%
-\contentsline {section}{\numberline {6}Vorausgehende Arbeiten}{3}{}%
+\contentsline {section}{\numberline {4}Diskussion}{4}{}%
+\contentsline {subsection}{\numberline {4.1}Bewertung der Rohdaten}{4}{}%
+\contentsline {subsection}{\numberline {4.2}Bewertung des LED-Stroms}{4}{}%
+\contentsline {subsection}{\numberline {4.3}Bewertung der Filterung}{4}{}%
+\contentsline {subsection}{\numberline {4.4}Bewertung der Herzfrequenzmessung}{4}{}%
+\contentsline {subsection}{\numberline {4.5}Bewertung der SpO$_2$-Berechnung}{4}{}%
+\contentsline {subsection}{\numberline {4.6}Bewertung der adaptiven Verstärkungsregelung}{4}{}%
+\contentsline {section}{\numberline {5}Fazit}{4}{}%
+\contentsline {section}{\numberline {6}Vorausgehende Arbeiten}{4}{}%
 \contentsline {section}{\numberline {7}Beantwortung der Aufgabenstellung}{4}{}%
-\contentsline {section}{\numberline {8}Grafische Darstellung der Ergebnisse}{4}{}%
+\contentsline {section}{\numberline {8}Grafische Darstellung der Ergebnisse}{5}{}%

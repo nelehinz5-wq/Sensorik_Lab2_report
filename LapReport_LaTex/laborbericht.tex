@@ -50,10 +50,24 @@
 % -------------------------------------------------
 
 \section{Einleitung}
-% Ziel des Laborversuchs
-% Theoretische Grundlagen der Pulsoximetrie
-% Funktionsweise des MAX30101
-% Bedeutung der Herzfrequenz und SpO2
+
+Die Pulsoximetrie ist ein nicht-invasives optisches Messverfahren, das sowohl in der medizinischen Überwachung als auch im sportlichen Bereich 
+eingesetzt wird. Sie ermöglicht die Erfassung des Pulses und die Bestimmung der arteriellen Sauerstoffsättigung (SpO$_2$). Dabei werden zwei 
+Messprinzipien miteinander kombiniert: die Photoplethysmographie (PPG) zur Erfassung des Pulses und die Spektralphotometrie zur Bestimmung der 
+Sauerstoffsättigung \cite[S. 1]{laboranleitung} \cite[Folie 2]{winkler_pulsoximetrie}.
+
+Die Photoplethysmographie beruht auf der Erfassung von Veränderungen des arteriellen Blutvolumens, die durch das Pulsieren der Arterien entstehen. 
+Hierzu wird Licht in das Gewebe eingestrahlt und das reflektierte Licht von einem Sensor erfasst. Durch die pulsbedingten Veränderungen werden 
+Schwankungen in der gemessenen Lichtintensität hervorgerufen. Dabei wird zwischen einem konstanten Signalanteil (DC-Anteil) und einem pulsierenden 
+Wechselanteil des Messsignals (AC-Anteil) unterschieden. Anhand der periodischen Signalmaxima des AC-Anteils kann die Pulsfrequenz bestimmt werden. 
+Die Bestimmung der Sauerstoffsättigung beruht hingegen auf der unterschiedlichen Lichtabsorption von oxygeniertem und desoxygeniertem Hämoglobin bei 
+rotem und infrarotem Licht, also bei zwei verschiedenen optischen Wellenlängen \cite[Folien 3--4, 7]{winkler_pulsoximetrie}.
+
+Im Rahmen des Labors wird die Funktionsweise eines Pulsoximeters mithilfe des optischen Sensors MAX30101 und eines Arduino-DUE-Mikrocontrollers 
+untersucht. Dabei werden zunächst die vom Sensor erfassten Rohdaten aufgenommen und analysiert. Anschließend wird der Einfluss des LED-Stroms sowie der 
+digitalen Filterung auf das Messsignal betrachtet. Zudem werden die Erkennung der Pulsschläge, die Berechnung der Herzfrequenz und die Bestimmung der 
+arteriellen Sauerstoffsättigung (SpO$_2$) untersucht. Abschließend wird die adaptive Verstärkungsregelung (AGC) angewendet, bei der der LED-Strom 
+abhängig von der Amplitude des DC-Anteils angepasst wird, um Druckveränderungen und Bewegungen auszugleichen \cite{laboranleitung}.
 
 % -------------------------------------------------
 % 2 Versuchsaufbau und Methodik
