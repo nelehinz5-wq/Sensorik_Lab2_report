@@ -30,4 +30,8 @@ S.~Winkler, ``Lab instructions: Sensorik und aktorik -- lab 1 -
 ------, ``99 sensorikundaktorik pulsoximeter,'' Vorlesungsfolien, 2026,
   management Center Innsbruck, Wintersemester 2026.
 
+\bibitem{max30101_datasheet}
+{Maxim Integrated}, ``Max30101: High-sensitivity pulse oximeter and heart-rate
+  sensor for wearable health,'' Datenblatt, 2020, revision 3, Juni 2020.
+
 \end{thebibliography}

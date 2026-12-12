@@ -1,5 +1,3 @@
-% !TEX encoding = IsoLatin2  % notwendige Zeile f"ur Mac-Benutzer (muss als Kommentar stehen); Windos-Benutzer k"onnen die Zeile l"oschen.
-
 % LaTeX-Vorlage Version 3.0,  Juni 2010
 % erstellt von Dr. Andreas Drauschke und Dr. Susanne Teschl
 % Modifiziert von Dr. Andreas Mehrle (andreas.mehrle@mci.edu)
@@ -61,7 +59,7 @@ Hierzu wird Licht in das Gewebe eingestrahlt und das reflektierte Licht von eine
 Schwankungen in der gemessenen Lichtintensität hervorgerufen. Dabei wird zwischen einem konstanten Signalanteil (DC-Anteil) und einem pulsierenden 
 Wechselanteil des Messsignals (AC-Anteil) unterschieden. Anhand der periodischen Signalmaxima des AC-Anteils kann die Pulsfrequenz bestimmt werden. 
 Die Bestimmung der Sauerstoffsättigung beruht hingegen auf der unterschiedlichen Lichtabsorption von oxygeniertem und desoxygeniertem Hämoglobin bei 
-rotem und infrarotem Licht, also bei zwei verschiedenen optischen Wellenlängen \cite[Folien 3--4, 7]{winkler_pulsoximetrie}.
+rotem und infrarotem Licht, also bei zwei verschiedenen optischen Wellenlängen \cite[Folien 4--6]{winkler_pulsoximetrie}.
 
 Im Rahmen des Labors wird die Funktionsweise eines Pulsoximeters mithilfe des optischen Sensors MAX30101 und eines Arduino-DUE-Mikrocontrollers 
 untersucht. Dabei werden zunächst die vom Sensor erfassten Rohdaten aufgenommen und analysiert. Anschließend wird der Einfluss des LED-Stroms sowie der 
@@ -72,38 +70,41 @@ abhängig von der Amplitude des DC-Anteils angepasst wird, um Druckveränderunge
 % -------------------------------------------------
 % 2 Versuchsaufbau und Methodik
 % -------------------------------------------------
-\section{Versuchsaufbau und Methodik}
+\section{Versuchsaufbau}
 
 \subsection{Verwendete Komponenten}
 
-% Arduino DUE, MAX30101, PPG-Breakoutboard,
-% Verbindungskabel und verwendete Software
+Für die Durchführung des Laborversuchs wurden ein Arduino-DUE-Mikrocontroller sowie ein PPG-Breakoutboard mit dem optischen Sensor MAX30101 verwendet.
+
+Der Arduino-DUE dient als zentrale Steuereinheit, übernimmt die Kommunikation mit dem angeschlossenen Senor und ermöglicht die Erfassung sowie die 
+Weiterverarbeitung der Messdaten.
+Der MAX30101 verfügt über integrierte rote, infrarote und grüne LEDs sowie eine Photodiode als optischen Detektor. 
+Die LEDs senden Licht unterschiedlicher Wellenlängen in das Gewebe, während die Photodiode das reflektierte Licht erfasst. Die Signalverarbeitung 
+erfolgt teilweise direkt im MAX30101. Das erfasste optische Signal wird zunächst analog aufbereitet und das Umgebungslicht kompensiert. Anschließend 
+wird das Signal durch einen 18-Bit-Strom-ADC digitalisiert und durch einen digitalen Filter weiterverarbeitet \cite[Folien 7--9]{winkler_pulsoximetrie}. 
+
+Damit der MAX30101 mit dem Arduino DUE verwendet werden kann, sind weitere elektronische Komponenten auf dem Breakoutboard erforderlich, da der Sensor 
+auf einem Spannungslevel von 1,8 V läuft. Dazu gehören ein Spannungsregler, der die Versorgungsspannung von 3,3 V auf 1,8 V reduziert, sowie ein 
+Level-Shifter, der die I²C-Signale zwischen den unterschiedlichen Spannungspegeln anpasst \cite[Folie 10]{winkler_pulsoximetrie}.
 
 \subsection{Hardwareaufbau und I$^2$C-Kommunikation}
 
-% Anschlussbelegung und Versuchsskizze
-% I2C-Kommunikation und I2C-Scanner
-% Ermittlung der Sensoradresse
-% Unterschied zwischen 7-Bit- und 8-Bit-Adresse
+Das PPG-Breakoutboard mit dem MAX30101 wurde direkt auf den Arduino DUE aufgesteckt. Dabei wurden die Anschlüsse SCL und SDA des Breakoutboards mit den 
+Pins SCL1 und SDA1 des Arduino DUE verbunden. Zusätzlich wurden die Anschlüsse GND, 3V3 und 5V miteinander verbunden \cite[S.2]{laboranleitung}.
 
-\subsection{Software und Sensorkonfiguration}
+Die Kommunikation zwischen dem Arduino DUE und dem MAX30101 erfolgt über die I²C-Schnittstelle. Diese verwendet zwei Leitungen: SDA (Serial Data) zur 
+Datenübertragung und SCL (Serial Clock) zur Übertragung des Taktsignals. Der Arduino DUE steuert die Kommunikation und spricht den MAX30101 über dessen 
+Geräteadresse an \cite[S.25]{max30101_datasheet}. 
 
-% Beschreibung der Programmstufen Stage 1 bis Stage 6
-% Sensorparameter und deren Einfluss
-% Filterkonfiguration
-% Parameter der Pulserkennung
-% SpO2-Berechnung und Kalibrierkurve
-% Konfiguration der AGC
+Zur Überprüfung der Kommunikation wurde ein eigener I²C-Scanner implementiert, der den Bus nach angeschlossenen Geräten durchsucht und die erkannten 
+Geräteadressen ausgibt.
 
-\subsection{Messstrategie und Messdurchführung}
+\subsection{Software und Datenauswertung}
 
-% Beschreibung der durchgeführten Messreihen:
-% Aufnahme der Rohdaten
-% Variation des LED-Stroms
-% Untersuchung der Filterung
-% Herzfrequenzmessung
-% SpO2-Messung
-% Messungen mit aktivierter AGC
+Für die einzelnen Messungen wurden die jeweils bereitgestellten Codevorlagen in Arduino IDE verwendet und auf den Arduino DUE übertragen. Die Messdaten wurden 
+während der Versuchsdurchführung über die Arduino IDE erfasst und anschließend als CSV-Dateien exportiert.
+
+Die weitere Bearbeitung der Messdaten erfolgte in VS Code mithilfe von Python. Dabei wurden die CSV-Dateien eingelesen, ausgewertet und die Messergebnisse grafisch dargestellt.
 
 % -------------------------------------------------
 % 3 Messergebnisse
