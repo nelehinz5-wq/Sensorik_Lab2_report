@@ -11,6 +11,7 @@
 %\setboolean{english}{true}		% auskommentieren fuer deutsche Version
 
 \input{definitions.tex}
+\usepackage{placeins}
 
 \def\labtitle{Sensorik und Aktorik Labor}
 \def\labcode{MGST-B-3-SA-SA-ILV}
@@ -119,11 +120,54 @@ Die weitere Bearbeitung der Messdaten erfolgte in VS Code mithilfe von Python. D
 % AC- und DC-Anteil
 % Einfluss von Druck, Position und Abstand
 
+% OFFEN: Beobachtungen zu Druck, Position und Abstand (Screenshots) ergänzen
+
+Abbildung~\ref{fig:rohdaten} zeigt die Rohdaten beider Kanäle. Während der Aufnahme wurde der LED-Strom dreimal von 6,4\,mA auf 7,4\,mA erhöht: von 6,4 bis 12,7\,s nur für die rote LED, von 18,7 bis 20,8\,s nur für die IR-LED und von 27,5 bis 29,7\,s für beide LEDs. Im jeweils betroffenen Kanal stieg das Signal dabei sprunghaft um etwa 20\,000 Counts.
+
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=\linewidth]{../plots/stage1_rohdaten.png}
+	\caption{Rohdaten des Rot- und IR-Kanals (oben) und zugehöriger LED-Strom (unten)}
+	\label{fig:rohdaten}
+\end{figure}
+
+Zur Bestimmung des AC-Anteils wurde das Signal mit einem Bandpass von 0,6 bis 6\,Hz gefiltert und der Spitze-Spitze-Wert im betrachteten Zeitfenster gebildet. Der DC-Anteil entspricht dem Mittelwert. Ob ein Puls vorliegt, wurde anhand der Autokorrelation geprüft (Maximum zwischen 40 und 180 Schlägen pro Minute, Mindestwert 0,5). In der Aufnahme aus Abbildung~\ref{fig:rohdaten} erreichte kein Abschnitt mit konstantem LED-Strom diesen Wert in beiden Kanälen. Das AC/DC-Verhältnis wurde deshalb aus einer zweiten Aufnahme mit konstant 6,4\,mA bestimmt (Abbildung~\ref{fig:acdc}). Im Fenster von 4 bis 12\,s lag der Autokorrelationswert in beiden Kanälen über 0,8. Die Ergebnisse sind in Tabelle~\ref{tab:acdc} zusammengefasst.
+
+\begin{table}[htb]
+	\centering
+	\caption{AC- und DC-Anteil bei einem LED-Strom von 6,4\,mA}
+	\label{tab:acdc}
+	\begin{tabular}{lccc}
+		\hline
+		Kanal & DC (Counts) & AC, Spitze-Spitze (Counts) & AC/DC (\%) \\
+		\hline
+		Rot & 128\,946 & 916 & 0,71 \\
+		IR & 117\,396 & 2020 & 1,72 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=\linewidth]{../plots/stage1_ac_dc.png}
+	\caption{Rohsignal mit DC-Anteil (gestrichelt) bei konstantem LED-Strom, oben Rot, unten IR}
+	\label{fig:acdc}
+\end{figure}
+
 \subsection{Einfluss des LED-Stroms auf das Sensorsignal}
 
 % Aufgabe 3.3
 % Vergleich der Signalverläufe bei unterschiedlichen LED-Strömen
 % Vergleich verschiedener Finger und Personen
+
+Der LED-Strom wurde bei zwei Personen in Schritten von 1\,mA von 1 bis 40\,mA erhöht. Wie Abbildung~\ref{fig:sweep} zeigt, nahm der Mittelwert bis 12\,mA in allen Kanälen nahezu linear zu, im Mittel um etwa 20\,000 Counts pro mA. Ab 14\,mA lagen beide Kanäle bei beiden Personen auf dem ADC-Maximalwert von $2^{18}-1 = 262\,143$ Counts. Der Rotkanal von Person~2 war mit einem Mittelwert von 262\,105 Counts bereits bei 13\,mA nahezu gesättigt. Die Standardabweichung war im IR-Kanal bei Person~2 in allen ungesättigten Stufen größer als bei Person~1. In der Sättigung betrug sie null.
+
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=\linewidth]{../plots/stage2_sweep.png}
+	\caption{Mittelwert (oben) und Standardabweichung (unten) des Signals in Abhängigkeit vom LED-Strom für zwei Personen}
+	\label{fig:sweep}
+\end{figure}
 
 \subsection{Einfluss der Filterung auf das Messsignal}
 
@@ -132,11 +176,60 @@ Die weitere Bearbeitung der Messdaten erfolgte in VS Code mithilfe von Python. D
 % Bode-Diagramm des Bandpassfilters
 % Vergleich unterschiedlicher Grenzfrequenzen
 
+Hoch- und Tiefpass bestehen in der verwendeten Codevorlage aus je zwei in Reihe geschalteten Filtern 1.~Ordnung. Mit der Abtastzeit $\Delta t = 0{,}01$\,s und der Eckfrequenz $f_c$ je Glied gilt für die Koeffizienten
+\begin{equation}
+	\alpha_{\mathrm{TP}} = \frac{\Delta t}{RC + \Delta t}, \qquad \alpha_{\mathrm{HP}} = \frac{RC}{RC + \Delta t}, \qquad RC = \frac{1}{2\pi f_c}.
+\end{equation}
+Abbildung~\ref{fig:bode} zeigt den daraus berechneten Betragsgang. Bei der Standardeinstellung (0,6\,Hz und 6\,Hz) liegt der $-3$-dB-Punkt des zweistufigen Hochpasses bei 0,98\,Hz und der des zweistufigen Tiefpasses bei 3,30\,Hz. Die gesamte Filterkette erreicht ein Maximum von $-2{,}2$\,dB. Bezogen auf dieses Maximum liegen ihre $-3$-dB-Punkte bei 0,69\,Hz und 4,37\,Hz.
+
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=\linewidth]{../plots/stage3_bode.png}
+	\caption{Berechneter Betragsgang der Filterkette für die Standardeinstellung und die beiden Varianten}
+	\label{fig:bode}
+\end{figure}
+
+Die Abbildungen~\ref{fig:lp20} und~\ref{fig:hp01} vergleichen die Standardeinstellung mit den geänderten Eckfrequenzen. Da es sich um getrennte Aufnahmen handelt, sind die Amplituden nur qualitativ vergleichbar. Mit einem Tiefpass von 20\,Hz sind die Pulsspitzen schmaler und die Nebenmaxima deutlicher ausgeprägt. Mit einem Hochpass von 0,1\,Hz ist das Signal von einer Drift überlagert. Es fällt in den ersten 5\,s von über 4000 Counts auf Werte um null ab und steigt ab etwa 8\,s erneut an.
+
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=\linewidth]{../plots/stage3_vergleich_LP20Hz.png}
+	\caption{Gefilterte Signale bei einer Tiefpass-Eckfrequenz von 6\,Hz (oben) und 20\,Hz (unten)}
+	\label{fig:lp20}
+\end{figure}
+
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=\linewidth]{../plots/stage3_vergleich_HP0.1Hz.png}
+	\caption{Gefilterte Signale bei einer Hochpass-Eckfrequenz von 0,6\,Hz (oben) und 0,1\,Hz (unten), unterschiedliche y-Skalen}
+	\label{fig:hp01}
+\end{figure}
+
+Die im Log-Modus aufgezeichneten Roh- und Filterdaten sind in Abbildung~\ref{fig:log} dargestellt. In den Rohdaten ist der Puls einem Gleichanteil von etwa 120\,000 Counts und langsamen Schwankungen überlagert. Nach dem Hochpass schwankt das IR-Signal um null, nach dem Bandpass ist zusätzlich das hochfrequente Rauschen reduziert. Die bandpassgefilterten Signale werden invertiert ausgegeben, sodass ein Pulsschlag als Maximum erscheint.
+
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=\linewidth]{../plots/stage3_logmodus.png}
+	\caption{Rohdaten und gefilterte Daten im Log-Modus}
+	\label{fig:log}
+\end{figure}
+
 \subsection{Bestimmung der Herzfrequenz}
 
 % Aufgabe 3.5
 % Berechnete Herzfrequenz
 % Vergleich mit Referenzmessung
+
+% OFFEN: Vergleich mit Referenzpuls ergänzen (Wert eintragen, auch im Notebook)
+
+Abbildung~\ref{fig:puls} zeigt die berechnete Herzfrequenz. Der erste gültige Wert wurde 37\,s nach dem Start ausgegeben, etwa 6\,s nach der Erkennung des Fingers. Bis 71\,s lagen die Werte zwischen 66 und 83\,bpm. Von 72 bis 75\,s sank die Anzeige auf 41 bis 44\,bpm und betrug ab 76\,s wieder 77\,bpm. Während dieses Einbruchs meldete das Programm durchgehend den Status \cmd{OK}, der LED-Strom blieb bei 6,4\,mA und es wurde kein Entfernen des Fingers protokolliert.
+
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=\linewidth]{../plots/stage4_puls.png}
+	\caption{Verlauf der berechneten Herzfrequenz}
+	\label{fig:puls}
+\end{figure}
 
 \subsection{Berechnung der Sauerstoffsättigung}
 
@@ -145,6 +238,33 @@ Die weitere Bearbeitung der Messdaten erfolgte in VS Code mithilfe von Python. D
 % Kalibrierkurve
 % Verhältnis R und Perfusionsindex PI
 
+% OFFEN: Vergleich mit Referenzgerät (SpO2 und Puls) ergänzen
+
+Die Codevorlage berechnet die Sauerstoffsättigung aus dem Verhältnis $R$ der auf den DC-Anteil bezogenen AC-Anteile beider Kanäle:
+\begin{equation}
+	R = \frac{\mathrm{AC_{Rot}}/\mathrm{DC_{Rot}}}{\mathrm{AC_{IR}}/\mathrm{DC_{IR}}}, \qquad \mathrm{SpO_2} = 110 - 25 \cdot R
+	\label{eq:spo2}
+\end{equation}
+Die Kalibrierkurve ist somit eine lineare Gleichung. Ein quadratischer Term ist im Code vorgesehen, sein Koeffizient ist jedoch null. Das Ergebnis wird auf 0 bis 100\,\% begrenzt.
+
+Abbildung~\ref{fig:spo2} zeigt die gültigen Messwerte von 16 bis 63\,s. Die Herzfrequenz lag zwischen 67 und 80\,bpm, $R$ zwischen 0,26 und 0,53 und der Perfusionsindex PI zwischen 0,13 und 0,29\,\%. Für SpO$_2$ ergaben sich 96,7 bis 100\,\%, wobei 35 der 48 Werte genau 100\,\% betrugen.
+
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=\linewidth]{../plots/stage5_spo2.png}
+	\caption{Herzfrequenz, SpO$_2$, Verhältnis $R$ und Perfusionsindex PI}
+	\label{fig:spo2}
+\end{figure}
+
+In einer weiteren Messung wurden der Finger bewegt und der LED-Strom verändert (Abbildung~\ref{fig:bewegung}). In den ersten Sekunden lag $R$ zwischen 0,32 und 0,39. Danach traten starke Schwankungen auf: $R$ stieg bis auf 1,17, und SpO$_2$ sank gleichzeitig bis auf 80,9\,\%. In ruhigen Abschnitten nach Änderungen des LED-Stroms lag $R$ wieder in einem ähnlichen Bereich wie zu Beginn, bei 7,4\,mA je LED zwischen 0,38 und 0,43 (84 bis 89\,s) und bei 8,4\,mA (Rot) und 7,4\,mA (IR) zwischen 0,34 und 0,38 (145 bis 149\,s). Der DC-Anteil änderte sich dagegen mit jeder Stromstufe.
+
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=\linewidth]{../plots/stage5_bewegung_led.png}
+	\caption{$R$, SpO$_2$, DC-Anteil und LED-Strom bei Fingerbewegung und Änderung des LED-Stroms}
+	\label{fig:bewegung}
+\end{figure}
+
 \subsection{Analyse der adaptiven Verstärkungsregelung (AGC)}
 
 % Aufgabe 3.7
@@ -152,10 +272,31 @@ Die weitere Bearbeitung der Messdaten erfolgte in VS Code mithilfe von Python. D
 % Einfluss der AGC-Grenzwerte
 % Flussdiagramm der Regelung
 
+% OFFEN: Messung mit geänderten Werten für AGC_LOW und AGC_HIGH ergänzen
+
+Abbildung~\ref{fig:agcfluss} zeigt den Ablauf der Regelung. Liegt der DC-Anteil eines Kanals unter 30\,\% oder über 70\,\% des ADC-Bereichs, wird der Strom so angepasst, dass der DC-Anteil 50\,\% erreichen soll. Innerhalb dieses Bereichs bleibt der Strom unverändert. Bei Rohwerten ab 250\,000 Counts wird der Strom des betroffenen Kanals halbiert. Ohne Finger wird ein Suchstrom von 6,4\,mA verwendet.
+
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../plots/stage6_agc_flussdiagramm.png}
+	\caption{Flussdiagramm zur Anpassung des LED-Stroms durch die AGC}
+	\label{fig:agcfluss}
+\end{figure}
+
+Die Messung mit aktivierter AGC ist in Abbildung~\ref{fig:agc} dargestellt. Kurz nach 63\,s erhöhte die AGC den Strom auf 17,4\,mA (Rot) und 18,2\,mA (IR), weil der DC-Anteil den zulässigen Bereich verlassen hatte. Unmittelbar danach wurde der Finger als entfernt erkannt und der Strom auf 6,4\,mA zurückgesetzt. Da die Messwerte nur einmal pro Sekunde ausgegeben werden, ist dieser kurze Anstieg in der Abbildung nicht sichtbar. Bei 81\,s wurde der Strom erneut erhöht, auf 13,2\,mA (Rot) und 13,8\,mA (IR), und wegen Sättigung des ADC auf 6,6\,mA und 6,8\,mA halbiert. Danach blieb er konstant, und der DC-Anteil lag mit etwa 133\,000 bis 148\,000 Counts innerhalb der Grenzen. Ab 88\,s wurden SpO$_2$-Werte zwischen 97,6 und 100\,\% ausgegeben.
+
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=\linewidth]{../plots/stage6_agc.png}
+	\caption{Messung mit aktivierter AGC: DC-Anteil mit Regelgrenzen, LED-Strom, Herzfrequenz und SpO$_2$}
+	\label{fig:agc}
+\end{figure}
+
 % -------------------------------------------------
 % 4 Diskussion
 % -------------------------------------------------
 
+\FloatBarrier
 \section{Diskussion}
 
 \subsection{Bewertung der Rohdaten}
@@ -163,11 +304,17 @@ Die weitere Bearbeitung der Messdaten erfolgte in VS Code mithilfe von Python. D
 % Aufgabe 3.2
 % Signalqualität, AC/DC-Verhältnis und Störeinflüsse
 
+Der AC-Anteil macht mit 0,71\,\% (Rot) und 1,72\,\% (IR) nur einen kleinen Teil des Gesamtsignals aus. Schon geringe Störungen können den Puls daher überdecken. Dies zeigt die erste Aufnahme, in der trotz ähnlicher DC-Werte kein eindeutiger Puls erkennbar war. Die angegebenen AC-Werte sind eher als Obergrenze zu verstehen, da der Spitze-Spitze-Wert über das gesamte Fenster auch Schwankungen zwischen den Schlägen enthält. Als Median der einzelnen Pulsperioden ergeben sich etwa 0,53\,\% (Rot) und 1,26\,\% (IR). Der DC-Anteil lässt sich über den LED-Strom einstellen, wie die Sprünge in Abbildung~\ref{fig:rohdaten} zeigen.
+
 \subsection{Bewertung des LED-Stroms}
 
 % Aufgabe 3.3
 % Zusammenhang zwischen LED-Strom und Signalintensität
 % Sättigungseffekte und Unterschiede zwischen Personen
+
+Ein höherer LED-Strom vergrößert das Signal nur bis zur Sättigung des ADC. Im gesättigten Bereich sind Mittelwert und Standardabweichung konstant, der Puls ist also nicht mehr enthalten. Der Standardwert von 6,4\,mA führte in der Aufnahme aus Abbildung~\ref{fig:acdc} zu einem DC-Anteil von etwa 45 bis 49\,\% des ADC-Bereichs und lässt damit Reserve in beide Richtungen.
+
+Die Sättigung begann bei beiden Personen bei einem ähnlichen Strom. Die Standardabweichungen unterschieden sich dagegen deutlich. Dieser Unterschied ist jedoch nur eingeschränkt aussagekräftig, da je Stromstufe lediglich 70 Samples (0,7\,s) ausgewertet werden. Dies ist bei 77\,bpm kürzer als eine Pulsperiode, sodass die Standardabweichung auch davon abhängt, welcher Teil des Pulses erfasst wurde. Für allgemeine Aussagen über Unterschiede zwischen Personen reichen zwei Messungen nicht aus.
 
 \subsection{Bewertung der Filterung}
 
@@ -175,12 +322,22 @@ Die weitere Bearbeitung der Messdaten erfolgte in VS Code mithilfe von Python. D
 % Notwendigkeit von Hochpass und Tiefpass
 % Auswirkungen der Grenzfrequenzen
 
+Der Hochpass entfernt den großen DC-Anteil und langsame Schwankungen, der Tiefpass reduziert hochfrequentes Rauschen. Beides ist notwendig, da der Puls nur etwa 1\,\% des Gesamtsignals ausmacht. Durch die Reihenschaltung zweier Glieder ist der tatsächliche Durchlassbereich schmaler, als die eingestellten Eckfrequenzen von 0,6 und 6\,Hz vermuten lassen. Eine Herzfrequenz von 77\,bpm (1,3\,Hz) liegt dennoch innerhalb dieses Bereichs.
+
+Die Erhöhung der Tiefpass-Eckfrequenz auf 20\,Hz lässt mehr hochfrequente Anteile durch, was zu den schmaleren Pulsspitzen und deutlicheren Nebenmaxima passt. Die Drift bei einem Hochpass von 0,1\,Hz lässt sich damit erklären, dass langsame Schwankungen weniger gedämpft werden und das Filter wegen der größeren Zeitkonstante ($RC \approx 1{,}6$\,s statt 0,27\,s) länger zum Einschwingen benötigt. Die Standardeinstellung stellt somit einen Kompromiss zwischen Signalform und Störunterdrückung dar.
+
 \subsection{Bewertung der Herzfrequenzmessung}
 
 % Aufgabe 3.5
 % Genauigkeit und Plausibilität der Messwerte
 % Dicrotic Notch und Pulserkennung
 % Medianbildung gegenüber Mittelwert
+
+% OFFEN: Genauigkeit gegenüber Referenz, Parameter aus TODO1 und Dicrotic Notch (mit Quelle) ergänzen
+
+Die Werte zwischen 72 und 75\,s entsprechen etwa der Hälfte der Herzfrequenz unmittelbar davor und danach. Eine plausible Erklärung ist, dass einzelne Pulsschläge nicht erkannt wurden und sich dadurch die gemessenen Schlagabstände verdoppelten. Nachweisen lässt sich dies nicht, da das Rohsignal dieser Messung nicht aufgezeichnet wurde. Der Status \cmd{OK} ist demnach keine Garantie für einen korrekten Messwert.
+
+Das Programm bildet den Median der letzten fünf Schlagabstände und mittelt anschließend alle Abstände, die höchstens 20\,\% davon abweichen. Gegenüber einem reinen Mittelwert haben einzelne Ausreißer dadurch keinen Einfluss auf das Ergebnis. Sind jedoch mindestens drei der fünf Abstände fehlerhaft, folgt auch der Median den falschen Werten.
 
 \subsection{Bewertung der SpO$_2$-Berechnung}
 
@@ -190,12 +347,24 @@ Die weitere Bearbeitung der Messdaten erfolgte in VS Code mithilfe von Python. D
 % Einfluss des Verhältnisses R
 % Einfluss des LED-Stroms
 
+% OFFEN: Vergleich mit Referenzgerät, Kalibrierverfahren und dessen Grenzen im Labor ergänzen
+
+Nach Gleichung~\eqref{eq:spo2} ergibt sich für $R \leq 0{,}4$ immer ein Wert von mindestens 100\,\%, der auf 100\,\% begrenzt wird. Die konstante Anzeige in Abbildung~\ref{fig:spo2} bedeutet daher nicht, dass das Signal unverändert war, denn $R$ schwankte weiterhin. Für $R = 0{,}26$ würde die Gleichung rechnerisch 103,5\,\% liefern. Dies deutet darauf hin, dass die allgemeine Kalibriergerade nicht genau auf den verwendeten Sensor abgestimmt ist.
+
+Bei Bewegung verändern sich die Signale beider Kanäle durch den wechselnden Kontakt zusätzlich zum Puls. Diese Änderungen gehen in die AC-Anteile ein und verfälschen $R$. Der Abfall von SpO$_2$ auf 80,9\,\% ist daher vermutlich ein Bewegungsartefakt und keine tatsächliche Entsättigung. Eine Änderung des LED-Stroms skaliert dagegen AC- und DC-Anteil eines Kanals gleichermaßen und kürzt sich im Verhältnis heraus. Die ähnlichen $R$-Werte in den ruhigen Abschnitten stimmen damit überein, solange der ADC nicht gesättigt ist.
+
 \subsection{Bewertung der adaptiven Verstärkungsregelung}
 
 % Aufgabe 3.7
 % Einfluss der AGC auf die DC-Baseline
 % Verhalten bei Druck- und Bewegungsänderungen
 % Einfluss der AGC-Grenzwerte
+
+% OFFEN: Einfluss von AGC_LOW und AGC_HIGH (bisher keine Messung)
+
+Nach der letzten Anpassung hielt der DC-Anteil ohne weitere Stromänderung ausreichend Abstand zu den Regelgrenzen und zur Sättigung. Der breite Bereich zwischen 30 und 70\,\% verhindert, dass der Strom bei jeder kleinen Änderung nachgeregelt wird. Dies ist wichtig, da nach jeder Änderung die Filter neu gestartet und Daten von 1,5\,s verworfen werden.
+
+Der Vorgang bei 81\,s zeigt auch eine Grenze der Regelung. Aus dem Stromverhältnis folgt, dass der DC-Anteil kurzzeitig auf etwa 61\,000 bis 64\,000 Counts gefallen war. Die AGC verdoppelte daraufhin den Strom annähernd, was innerhalb derselben Sekunde zur Sättigung führte. Dies deutet auf eine nur kurze Störung des Fingerkontakts hin, auf die die Regelung zunächst zu stark reagierte. Auch das Abheben des Fingers bei 63\,s wurde zunächst als zu schwaches Signal behandelt. In beiden Fällen korrigierte das Programm den Strom selbstständig.
 
 % -------------------------------------------------
 % 5 Fazit
