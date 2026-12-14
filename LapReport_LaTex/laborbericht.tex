@@ -16,7 +16,7 @@
 \def\labtitle{Sensorik und Aktorik Labor}
 \def\labcode{MGST-B-3-SA-SA-ILV}
 \def\labname{Pulsoximetrie}
-\def\labnum{1}
+\def\labnum{2}
 
 \def\study{Bacherlor Medizin-, Gesundheits- und Sporttechnik}
 \def\term{3.}
@@ -48,7 +48,7 @@
 % 1 Einleitung
 % -------------------------------------------------
 
-\section{Einleitung}
+\section{Einleitung und Zielsetzung}
 
 Die Pulsoximetrie ist ein nicht-invasives optisches Messverfahren, das sowohl in der medizinischen Überwachung als auch im sportlichen Bereich 
 eingesetzt wird. Sie ermöglicht die Erfassung des Pulses und die Bestimmung der arteriellen Sauerstoffsättigung (SpO$_2$). Dabei werden zwei 
@@ -68,12 +68,27 @@ digitalen Filterung auf das Messsignal betrachtet. Zudem werden die Erkennung de
 arteriellen Sauerstoffsättigung (SpO$_2$) untersucht. Abschließend wird die adaptive Verstärkungsregelung (AGC) angewendet, bei der der LED-Strom 
 abhängig von der Amplitude des DC-Anteils angepasst wird, um Druckveränderungen und Bewegungen auszugleichen \cite{laboranleitung}.
 
+------------------------------------------------------------------------------------------
+Die optische Pulsoximetrie erm¨oglicht die nichtinvasive Absch¨atzung der arteriellen Sauerstoffs¨atti-
+gung (SpO2) und die Bestimmung der Pulsfrequenz. Grundlage ist die unterschiedliche Absorption
+von rotem und infrarotem Licht durch oxygeniertes und desoxygeniertes H¨amoglobin. Die optisch er-
+fassten Messsignale enthalten einen pulsierenden Anteil. Dieser entsteht durch die herzschlagabh¨angi-
+gen ¨Anderungen des arteriellen Blutvolumens und erm¨oglicht die Bestimmung der Pulsfrequenz. F¨ur
+die Absch¨atzung der Sauerstoffs¨attigung werden die pulsierenden und nichtpulsierenden Signalanteile
+beider Wellenl¨angen zueinander ins Verh¨altnis gesetzt [1].
+Ziel des Versuchs ist es, die Messkette eines Pulsoximeters mit einem MAX30101-Sensor und einem
+Arduino Due zu untersuchen. Ausgehend von der Erfassung der Rohdaten werden der Einfluss des
+LED-Stroms, die digitale Filterung sowie die Bestimmung von Pulsfrequenz und Sauerstoffs¨attigung
+betrachtet. Erg¨anzend wird eine adaptive Regelung des LED-Stroms untersucht. Anhand der aufge-
+zeichneten Messdaten werden die Signalqualit¨at sowie der Einfluss von Fingerkontakt, Bewegung und
+ver¨anderten LED-Str¨omen beurteilt
+
 % -------------------------------------------------
 % 2 Versuchsaufbau und Methodik
 % -------------------------------------------------
-\section{Versuchsaufbau}
+\section{Versuchsaufbau und Durchführung}
 
-\subsection{Verwendete Komponenten}
+\subsection{Einrichtung der Messhardware}
 
 Für die Durchführung des Laborversuchs wurden ein Arduino-DUE-Mikrocontroller sowie ein PPG-Breakoutboard mit dem optischen Sensor MAX30101 verwendet.
 
@@ -84,34 +99,104 @@ Die LEDs senden Licht unterschiedlicher Wellenlängen in das Gewebe, während di
 erfolgt teilweise direkt im MAX30101. Das erfasste optische Signal wird zunächst analog aufbereitet und das Umgebungslicht kompensiert. Anschließend 
 wird das Signal durch einen 18-Bit-Strom-ADC digitalisiert und durch einen digitalen Filter weiterverarbeitet \cite[Folien 7--9]{winkler_pulsoximetrie}. 
 
+Die Verbindung zwischen Mikrocontroller und Sensor erfolgt
+über die I$^2$C-Schnittstelle. Zur Überprüfung der
+Sensoradresse wurde vor den Messungen ein separater
+Arduino-Sketch als I$^2$C-Scanner ausgeführt. Dieser nutzte
+die Schnittstelle zwischen SDA(Serial Data) und SCL(Serial Clock) und prüfte
+nacheinander die 7-Bit-Adressen von \texttt{0x08} bis
+\texttt{0x77}. Bestätigte ein Gerät die angesprochene
+Adresse, gab das Programm diese im seriellen Monitor aus.
+
 Damit der MAX30101 mit dem Arduino DUE verwendet werden kann, sind weitere elektronische Komponenten auf dem Breakoutboard erforderlich, da der Sensor 
 auf einem Spannungslevel von 1,8 V läuft. Dazu gehören ein Spannungsregler, der die Versorgungsspannung von 3,3 V auf 1,8 V reduziert, sowie ein 
 Level-Shifter, der die I²C-Signale zwischen den unterschiedlichen Spannungspegeln anpasst \cite[Folie 10]{winkler_pulsoximetrie}.
 
-\subsection{Hardwareaufbau und I$^2$C-Kommunikation}
+Die aufgezeichneten Messdaten wurden anschließend mit Python ausgewertet
+und grafisch dargestellt.
 
-Das PPG-Breakoutboard mit dem MAX30101 wurde direkt auf den Arduino DUE aufgesteckt. Dabei wurden die Anschlüsse SCL und SDA des Breakoutboards mit den 
-Pins SCL1 und SDA1 des Arduino DUE verbunden. Zusätzlich wurden die Anschlüsse GND, 3V3 und 5V miteinander verbunden \cite[S.2]{laboranleitung}.
+\subsection{Sensorkonfiguration und Messablauf}
+Die in Stage 1 verwendeten Sensoreinstellungen
+sind in Tabelle~\ref{tab:sensoreinstellungen} zusammengefasst.
 
-Die Kommunikation zwischen dem Arduino DUE und dem MAX30101 erfolgt über die I²C-Schnittstelle. Diese verwendet zwei Leitungen: SDA (Serial Data) zur 
-Datenübertragung und SCL (Serial Clock) zur Übertragung des Taktsignals. Der Arduino DUE steuert die Kommunikation und spricht den MAX30101 über dessen 
-Geräteadresse an \cite[S.25]{max30101_datasheet}. 
+\begin{table}[htbp]
+    \centering
+    \caption{Einstellungen des MAX30101 bei der Rohdatenerfassung.}
+    \label{tab:sensoreinstellungen}
+    \begin{tabular}{ll}
+        \hline
+        Parameter & Einstellung \\
+        \hline
+        Interne Abtastrate & $400\,\mathrm{Hz}$ \\
+        Mittelung & Vier Messwerte je Ausgabewert \\
+        Effektive Datenrate & $100\,\mathrm{Hz}$ \\
+        Auflösung des ADC & 18 Bit \\
+        ADC-Vollausschlag des Photostroms & $4096\,\mathrm{nA}$ \\
+        LED-Pulsdauer & $411\,\mu\mathrm{s}$ \\
+        LED-Strom beim Programmstart & $6{,}4\,\mathrm{mA}$ je LED \\
+        \hline
+    \end{tabular}
+\end{table}
 
-Zur Überprüfung der Kommunikation wurde ein eigener I²C-Scanner implementiert, der den Bus nach angeschlossenen Geräten durchsucht und die erkannten 
-Geräteadressen ausgibt.
+Der Sensor mittelt jeweils vier aufeinanderfolgende Messwerte.
+Dadurch werden schnelle Schwankungen abgeschwächt und die
+Datenrate sinkt von $400$ auf $100$ Messwerte pro Sekunde.
+Die LED-Pulsdauer bestimmt die Auflösung des ADC. Der
+eingestellte ADC-Eingangsbereich legt fest, bis zu welchem
+Photostrom Signaländerungen erfasst werden können.
+Für die Kommunikation mit dem Sensor ist im Messprogramm
+ein I$^2$C-Takt von $400\,\mathrm{kHz}$ eingestellt.
 
-\subsection{Software und Datenauswertung}
 
-Für die einzelnen Messungen wurden die jeweils bereitgestellten Codevorlagen in Arduino IDE verwendet und auf den Arduino DUE übertragen. Die Messdaten wurden 
-während der Versuchsdurchführung über die Arduino IDE erfasst und anschließend als CSV-Dateien exportiert.
+%hier nochmal anschauen?
+Um den Einfluss der Fingerposition zu untersuchen,
+wurde die Lage des Fingers zum Sensor variiert.
+Die dabei im seriellen Plotter angezeigten Rohsignale
+wurden mit Screenshots dokumentiert. Eine separate
+Messreihe wurde für die Auswertung in der Datei
+\texttt{Stage1\_3spalten.csv} gespeichert.
 
-Die weitere Bearbeitung der Messdaten erfolgte in VS Code mithilfe von Python. Dabei wurden die CSV-Dateien eingelesen, ausgewertet und die Messergebnisse grafisch dargestellt.
+Für den Rohdatenplot wurde die Zeit aus dem
+Messwertindex $n$ und dem ersten gespeicherten Index $n_0$
+berechnet:
+\[
+    t_n = \frac{n-n_0}{100\,\mathrm{Hz}}.
+\]
+Dadurch bleiben die zeitlichen Abstände zwischen den
+gespeicherten Messwerten erhalten.
+
+Für die AC/DC-Abschätzung wurde zusätzlich eine durchgehend
+gespeicherte Aufnahme bei konstanten LED-Strömen von jeweils
+$6{,}4\,\mathrm{mA}$ verwendet
+(\texttt{stage2\_rohdaten.csv}). Das Signal wurde in Python
+mit einem Bandpass von $0{,}6$ bis $6\,\mathrm{Hz}$ gefiltert.
+Im Zeitfenster von $5$ bis $9\,\mathrm{s}$ wurde je Kanal
+der Mittelwert des Rohsignals als DC-Anteil und die
+Spitze-zu-Spitze-Amplitude des gefilterten Signals als
+AC-Anteil bestimmt.
 
 % -------------------------------------------------
 % 3 Messergebnisse
 % -------------------------------------------------
 
 \section{Messergebnisse}
+
+\subsection{Überprüfung der Sensorkommunikation}
+
+Der I$^2$C-Scanner erkannte den angeschlossenen Sensor
+unter der 7-Bit-Adresse \texttt{0x57}. Der Vergleich mit
+dem Datenblatt ergab eine Übereinstimmung mit den auf
+Seite 5 angegebenen Adressbytes.\cite[S.~5]{max30101}.
+
+%notwendig????
+Die unterschiedlichen Darstellungen ergeben sich durch
+das zusätzliche Richtungsbit. Die 7-Bit-Adresse
+\texttt{0x57} wird um eine Bitposition nach links
+verschoben. Mit dem angehängten Bit null entsteht
+\texttt{0xAE} zum Schreiben, mit dem Bit eins
+\texttt{0xAF} zum Lesen. In den anschließenden
+Arduino-Messprogrammen wurde die 7-Bit-Adresse
+\texttt{0x57} verwendet.
 
 \subsection{Untersuchung der Rohdaten}
 
@@ -169,7 +254,7 @@ Der LED-Strom wurde bei zwei Personen in Schritten von 1\,mA von 1 bis 40\,mA er
 	\label{fig:sweep}
 \end{figure}
 
-\subsection{Einfluss der Filterung auf das Messsignal}
+\subsection{Filterung der Messsignale}
 
 % Aufgabe 3.4
 % Darstellung der ungefilterten und gefilterten Signale
@@ -214,7 +299,7 @@ Die im Log-Modus aufgezeichneten Roh- und Filterdaten sind in Abbildung~\ref{fig
 	\label{fig:log}
 \end{figure}
 
-\subsection{Bestimmung der Herzfrequenz}
+\subsection{Bestimmung der Pulsfrequenz}
 
 % Aufgabe 3.5
 % Berechnete Herzfrequenz
@@ -265,7 +350,7 @@ In einer weiteren Messung wurden der Finger bewegt und der LED-Strom verändert 
 	\label{fig:bewegung}
 \end{figure}
 
-\subsection{Analyse der adaptiven Verstärkungsregelung (AGC)}
+\subsection{Adaptive Regelung des LED-Stroms (AGC)}
 
 % Aufgabe 3.7
 % Messungen mit aktivierter AGC
@@ -296,8 +381,60 @@ Die Messung mit aktivierter AGC ist in Abbildung~\ref{fig:agc} dargestellt. Kurz
 % 4 Diskussion
 % -------------------------------------------------
 
+\section{Diskussion}
+
+%Absatz notwendig????
+\subsection{Sensoranbindung über I$^2$C}
+% Aufgabe: SET UP THE BOARD
+% Bewertung der Schnittstelle für mehrere Sensoren.
+
+Die I$^2$C-Schnittstelle ermöglicht die Anbindung
+mehrerer Sensoren über die gemeinsamen Daten- und
+Taktleitungen SDA und SCL. Dadurch bleibt die Zahl
+der benötigten Signalleitungen gering. Die Geräte
+müssen jedoch über unterschiedliche Adressen
+ansprechbar sein.
+
+Die Adresse des MAX30101 ist fest vorgegeben
+\cite[S.~26]{max30101}. Mehrere dieser Sensoren
+können daher nicht ohne zusätzliche Maßnahmen
+einzeln am selben Bus angesprochen werden.
+Eine mögliche Lösung ist ein I$^2$C-Multiplexer.
+Bei einer größeren Sensoranzahl müssen außerdem
+die gemeinsam genutzte Übertragungskapazität,
+die Buskapazität und geeignete Pull-up-Widerstände
+berücksichtigt werden
+\cite[S.~5, 25]{max30101}.
+
+\subsection{Signalqualität, LED-Strom und Filterung}
+% Bezug zu STAGE 1, STAGE 2 und STAGE 3.
+%
+% Qualität der Rohsignale beurteilen.
+% Einfluss des LED-Stroms erklären.
+% Wirkung und mögliche Nachteile der Filterung diskutieren.
+
+\subsection{Pulsfrequenz und Sauerstoffsättigung}
+% Bezug zu STAGE 4 und STAGE 5.
+%
+% Plausibilität der ermittelten Werte beurteilen.
+% Gegebenenfalls mit Referenzwerten vergleichen.
+% Fehlerquellen und Grenzen der Berechnung diskutieren.
+
+\subsection{Adaptive Regelung des LED-Stroms}
+% Bezug zu ADAPTIVE GAIN CONTROL.
+%
+% Funktion und Stabilität anhand der Ergebnisse bewerten.
+% Vorteile, Grenzen und mögliche Verbesserungen erläutern.
+
+
+
+
+
 \FloatBarrier
 \section{Diskussion}
+
+\subsection{Bewertung der Rohdaten}
+
 
 \subsection{Bewertung der Rohdaten}
 

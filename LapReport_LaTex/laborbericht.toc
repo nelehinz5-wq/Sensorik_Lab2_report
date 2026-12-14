@@ -1,23 +1,29 @@
-\contentsline {section}{\numberline {1}Einleitung}{4}{}%
-\contentsline {section}{\numberline {2}Versuchsaufbau}{4}{}%
-\contentsline {subsection}{\numberline {2.1}Verwendete Komponenten}{4}{}%
-\contentsline {subsection}{\numberline {2.2}Hardwareaufbau und I$^2$C-Kommunikation}{4}{}%
-\contentsline {subsection}{\numberline {2.3}Software und Datenauswertung}{5}{}%
+\contentsline {section}{\numberline {1}Einleitung und Zielsetzung}{4}{}%
+\contentsline {section}{\numberline {2}Versuchsaufbau und Durchführung}{4}{}%
+\contentsline {subsection}{\numberline {2.1}Einrichtung der Messhardware}{4}{}%
+\contentsline {subsection}{\numberline {2.2}Sensorkonfiguration und Messablauf}{5}{}%
 \contentsline {section}{\numberline {3}Messergebnisse}{5}{}%
-\contentsline {subsection}{\numberline {3.1}Untersuchung der Rohdaten}{5}{}%
-\contentsline {subsection}{\numberline {3.2}Einfluss des LED-Stroms auf das Sensorsignal}{6}{}%
-\contentsline {subsection}{\numberline {3.3}Einfluss der Filterung auf das Messsignal}{6}{}%
-\contentsline {subsection}{\numberline {3.4}Bestimmung der Herzfrequenz}{7}{}%
-\contentsline {subsection}{\numberline {3.5}Berechnung der Sauerstoffsättigung}{8}{}%
-\contentsline {subsection}{\numberline {3.6}Analyse der adaptiven Verstärkungsregelung (AGC)}{9}{}%
-\contentsline {section}{\numberline {4}Diskussion}{12}{}%
-\contentsline {subsection}{\numberline {4.1}Bewertung der Rohdaten}{12}{}%
-\contentsline {subsection}{\numberline {4.2}Bewertung des LED-Stroms}{12}{}%
-\contentsline {subsection}{\numberline {4.3}Bewertung der Filterung}{13}{}%
-\contentsline {subsection}{\numberline {4.4}Bewertung der Herzfrequenzmessung}{13}{}%
-\contentsline {subsection}{\numberline {4.5}Bewertung der SpO$_2$-Berechnung}{13}{}%
-\contentsline {subsection}{\numberline {4.6}Bewertung der adaptiven Verstärkungsregelung}{13}{}%
-\contentsline {section}{\numberline {5}Fazit}{14}{}%
-\contentsline {section}{\numberline {6}Vorausgehende Arbeiten}{14}{}%
-\contentsline {section}{\numberline {7}Beantwortung der Aufgabenstellung}{14}{}%
-\contentsline {section}{\numberline {8}Grafische Darstellung der Ergebnisse}{14}{}%
+\contentsline {subsection}{\numberline {3.1}Überprüfung der Sensorkommunikation}{5}{}%
+\contentsline {subsection}{\numberline {3.2}Untersuchung der Rohdaten}{6}{}%
+\contentsline {subsection}{\numberline {3.3}Einfluss des LED-Stroms auf das Sensorsignal}{6}{}%
+\contentsline {subsection}{\numberline {3.4}Filterung der Messsignale}{7}{}%
+\contentsline {subsection}{\numberline {3.5}Bestimmung der Pulsfrequenz}{8}{}%
+\contentsline {subsection}{\numberline {3.6}Berechnung der Sauerstoffsättigung}{9}{}%
+\contentsline {subsection}{\numberline {3.7}Adaptive Regelung des LED-Stroms (AGC)}{11}{}%
+\contentsline {section}{\numberline {4}Diskussion}{11}{}%
+\contentsline {subsection}{\numberline {4.1}Sensoranbindung über I$^2$C}{11}{}%
+\contentsline {subsection}{\numberline {4.2}Signalqualität, LED-Strom und Filterung}{12}{}%
+\contentsline {subsection}{\numberline {4.3}Pulsfrequenz und Sauerstoffsättigung}{12}{}%
+\contentsline {subsection}{\numberline {4.4}Adaptive Regelung des LED-Stroms}{12}{}%
+\contentsline {section}{\numberline {5}Diskussion}{13}{}%
+\contentsline {subsection}{\numberline {5.1}Bewertung der Rohdaten}{13}{}%
+\contentsline {subsection}{\numberline {5.2}Bewertung der Rohdaten}{13}{}%
+\contentsline {subsection}{\numberline {5.3}Bewertung des LED-Stroms}{13}{}%
+\contentsline {subsection}{\numberline {5.4}Bewertung der Filterung}{14}{}%
+\contentsline {subsection}{\numberline {5.5}Bewertung der Herzfrequenzmessung}{14}{}%
+\contentsline {subsection}{\numberline {5.6}Bewertung der SpO$_2$-Berechnung}{14}{}%
+\contentsline {subsection}{\numberline {5.7}Bewertung der adaptiven Verstärkungsregelung}{14}{}%
+\contentsline {section}{\numberline {6}Fazit}{15}{}%
+\contentsline {section}{\numberline {7}Vorausgehende Arbeiten}{15}{}%
+\contentsline {section}{\numberline {8}Beantwortung der Aufgabenstellung}{15}{}%
+\contentsline {section}{\numberline {9}Grafische Darstellung der Ergebnisse}{15}{}%
