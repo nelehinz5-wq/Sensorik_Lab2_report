@@ -31,18 +31,19 @@
 %\layout
 
 % Kopf- und Fusszeilen initiieren
-\pagestyle{plain}
+\pagestyle{empty}
+\pagenumbering{gobble}
 
 \input{deckblatt.tex}
 
-\tableofcontents%\thispagestyle{empty}
-\listoffigures
-\listoftables
+\tableofcontents\thispagestyle{empty}
 
 \newpage
 
-% Kopf- und Fusszeilen initiieren
+% Kopf- und Fusszeilen initiieren, Seitenzahlen beginnen mit der Einleitung
 \pagestyle{fancy}
+\pagenumbering{arabic}
+\setcounter{page}{1}
 
 % -------------------------------------------------
 % 1 Einleitung
@@ -186,7 +187,7 @@ AC-Anteil bestimmt.
 Der I$^2$C-Scanner erkannte den angeschlossenen Sensor
 unter der 7-Bit-Adresse \texttt{0x57}. Der Vergleich mit
 dem Datenblatt ergab eine Übereinstimmung mit den auf
-Seite 5 angegebenen Adressbytes.\cite[S.~5]{max30101}.
+Seite 5 angegebenen Adressbytes.\cite[S.~5]{max30101_datasheet}.
 
 %notwendig????
 Die unterschiedlichen Darstellungen ergeben sich durch
@@ -211,7 +212,9 @@ Abbildung~\ref{fig:rohdaten} zeigt die Rohdaten beider Kanäle. Während der Auf
 
 \begin{figure}[!htb]
 	\centering
-	\includegraphics[width=\linewidth]{../plots/stage1_rohdaten.png}
+	% TODO: Plot fehlt -- ../plots/stage1_rohdaten.png erzeugen/umbenennen, dann Platzhalter ersetzen durch:
+	% \includegraphics[width=\linewidth]{../plots/stage1_rohdaten.png}
+	\fbox{\parbox[c][5cm][c]{0.95\linewidth}{\centering\textbf{PLATZHALTER}\\[2mm] Hier fehlt: \texttt{../plots/stage1\_rohdaten.png}\\ Rohdaten Rot-/IR-Kanal (oben) und LED-Strom (unten)}}
 	\caption{Rohdaten des Rot- und IR-Kanals (oben) und zugehöriger LED-Strom (unten)}
 	\label{fig:rohdaten}
 \end{figure}
@@ -396,7 +399,7 @@ müssen jedoch über unterschiedliche Adressen
 ansprechbar sein.
 
 Die Adresse des MAX30101 ist fest vorgegeben
-\cite[S.~26]{max30101}. Mehrere dieser Sensoren
+\cite[S.~26]{max30101_datasheet}. Mehrere dieser Sensoren
 können daher nicht ohne zusätzliche Maßnahmen
 einzeln am selben Bus angesprochen werden.
 Eine mögliche Lösung ist ein I$^2$C-Multiplexer.
@@ -404,7 +407,7 @@ Bei einer größeren Sensoranzahl müssen außerdem
 die gemeinsam genutzte Übertragungskapazität,
 die Buskapazität und geeignete Pull-up-Widerstände
 berücksichtigt werden
-\cite[S.~5, 25]{max30101}.
+\cite[S.~5, 25]{max30101_datasheet}.
 
 \subsection{Signalqualität, LED-Strom und Filterung}
 % Bezug zu STAGE 1, STAGE 2 und STAGE 3.
@@ -548,6 +551,14 @@ Bzgl.~der grafischen Darstellung der Ergebnisse beachten Sie den diesbez"ugliche
 \item Die Achsen m"ussen beschriftet werden (\textit{Symbol}/Einheit).
 \item Schwarzer Hintergrund ist nicht zul"assig!
 \end{itemize}
+
+% -------------------------------------------------
+% Abbildungs- und Tabellenverzeichnis
+% -------------------------------------------------
+
+\clearpage
+\listoffigures
+\listoftables
 
 % -------------------------------------------------
 % Literaturverzeichnis

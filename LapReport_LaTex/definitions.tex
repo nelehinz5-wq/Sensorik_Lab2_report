@@ -14,9 +14,16 @@
 \titleformat{\section}[hang]{\rmfamily\bfseries\huge\color{MSBlue}}{\thesection}{1em}{}[]
 \titleformat{\subsection}{\large\bfseries\sffamily}{\thesubsection}{1em}{}
 \titleformat{\subsubsection}{\sffamily\bfseries}{\thesubsubsection}{1em}{}
-\renewcommand\contentsname{\ifthenelse{\boolean{english}}{table of contents.}{Inhaltsverzeichnis}}
-\renewcommand\listfigurename{\ifthenelse{\boolean{english}}{list of figures.}{Abbildungsverzeichnis}}
-\renewcommand\listtablename{\ifthenelse{\boolean{english}}{list of tables.}{Tabellenverzeichnis}}
+% Bedingung einmalig auswerten, damit die Namen auch in der Kopfzeile (fancy) funktionieren
+\ifthenelse{\boolean{english}}{%
+  \renewcommand\contentsname{table of contents.}%
+  \renewcommand\listfigurename{list of figures.}%
+  \renewcommand\listtablename{list of tables.}%
+}{%
+  \renewcommand\contentsname{Inhaltsverzeichnis}%
+  \renewcommand\listfigurename{Abbildungsverzeichnis}%
+  \renewcommand\listtablename{Tabellenverzeichnis}%
+}
 \renewcommand\refname{\litname.}
 \usepackage{exscale,relsize}
 \usepackage{fancyhdr}
