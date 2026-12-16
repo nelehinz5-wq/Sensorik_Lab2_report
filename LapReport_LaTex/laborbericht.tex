@@ -262,13 +262,18 @@ jeweiligen Gleichanteils (Tabelle~\ref{tab:acdc}).
 	\label{fig:acdc}
 \end{figure}
 
-\subsection{Einfluss des LED-Stroms auf das Sensorsignal}
 
+\FloatBarrier
+\subsection{Einfluss des LED-Stroms auf das Sensorsignal}
 % Aufgabe 3.3
 % Vergleich der Signalverläufe bei unterschiedlichen LED-Strömen
 % Vergleich verschiedener Finger und Personen
 
-Der LED-Strom wurde bei zwei Personen in Schritten von 1\,mA von 1 bis 40\,mA erhöht. Wie Abbildung~\ref{fig:sweep} zeigt, nahm der Mittelwert bis 12\,mA in allen Kanälen nahezu linear zu, im Mittel um etwa 20\,000 Counts pro mA. Ab 14\,mA lagen beide Kanäle bei beiden Personen auf dem ADC-Maximalwert von $2^{18}-1 = 262\,143$ Counts. Der Rotkanal von Person~2 war mit einem Mittelwert von 262\,105 Counts bereits bei 13\,mA nahezu gesättigt. Die Standardabweichung war im IR-Kanal bei Person~2 in allen ungesättigten Stufen größer als bei Person~1. In der Sättigung betrug sie null.
+Bei beiden Personen wurde der Sweep bei aufgelegtem Finger mit dem seriellen Befehl \texttt{s} gestartet. 
+Dabei wurde der Strom beider LEDs gleichzeitig in Schritten von $1\,\mathrm{mA}$ von $1$ bis $40\,\mathrm{mA}$ je LED erhöht.
+Wie Abbildung~\ref{fig:sweep} zeigt, nahm der Mittelwert bis 12\,mA in allen Kanälen nahezu linear zu, im Mittel um etwa 20\,000 Counts pro mA. 
+Ab 14\,mA lagen beide Kanäle bei beiden Personen auf dem ADC-Maximalwert von $2^{18}-1 = 262\,143$ Counts. Der Rotkanal von Person~2 war mit einem Mittelwert von 262\,105 Counts bereits bei 13\,mA nahezu gesättigt. 
+Die Standardabweichung war im IR-Kanal bei Person~2 in allen ungesättigten Stufen größer als bei Person~1. In der Sättigung betrug sie null.
 
 \begin{figure}[!htb]
 	\centering
@@ -411,47 +416,40 @@ Die Messung mit aktivierter AGC ist in Abbildung~\ref{fig:agc} dargestellt. Kurz
 % Aufgabe: SET UP THE BOARD
 % Bewertung der Schnittstelle für mehrere Sensoren.
 
-Die I$^2$C-Schnittstelle ermöglicht die Anbindung
-mehrerer Sensoren über die gemeinsamen Daten- und
-Taktleitungen SDA und SCL. Dadurch bleibt die Zahl
-der benötigten Signalleitungen gering. Die Geräte
-müssen jedoch über unterschiedliche Adressen
-ansprechbar sein.
+Die I$^2$C-Schnittstelle ermöglicht die Anbindung mehrerer Sensoren über die gemeinsamen Daten- und Taktleitungen SDA und SCL. 
+Dadurch bleibt die Zahl der benötigten Signalleitungen gering. Die Geräte müssen jedoch über unterschiedliche Adressen ansprechbar sein.
 
-Die Adresse des MAX30101 ist fest vorgegeben
-\cite[S.~26]{max30101_datasheet}. Mehrere dieser Sensoren
-können daher nicht ohne zusätzliche Maßnahmen
-einzeln am selben Bus angesprochen werden.
-Eine mögliche Lösung ist ein I$^2$C-Multiplexer.
-Bei einer größeren Sensoranzahl müssen außerdem
-die gemeinsam genutzte Übertragungskapazität,
-die Buskapazität und geeignete Pull-up-Widerstände
-berücksichtigt werden
-\cite[S.~5, 25]{max30101_datasheet}.
+Die Adresse des MAX30101 ist fest vorgegeben \cite[S.~26]{max30101_datasheet}.
+Mehrere dieser Sensoren können daher nicht ohne zusätzliche Maßnahmen einzeln am selben Bus angesprochen werden.
+Eine mögliche Lösung ist ein I$^2$C-Multiplexer. Bei einer größeren Sensoranzahl müssen außerdem die gemeinsam genutzte Übertragungskapazität,
+die Buskapazität und geeignete Pull-up-Widerstände berücksichtigt werden \cite[S.~5, 25]{max30101_datasheet}.
 
 \subsection{Signalqualität, LED-Strom und Filterung}
 % Bezug zu STAGE 1, STAGE 2 und STAGE 3.
-%
 % Qualität der Rohsignale beurteilen.
 % Einfluss des LED-Stroms erklären.
 % Wirkung und mögliche Nachteile der Filterung diskutieren.
-Im ausgewerteten Stage-2-Abschnitt betrugen die
-pulsbedingten Schwankungen in beiden Kanälen weniger als
-zwei Prozent des jeweiligen Gleichanteils. Änderungen
-der Fingerposition können diese kleinen Schwankungen
-überdecken. Beim Annähern und Auflegen des Fingers
-ändert sich die Menge des Lichts, das vom Gewebe zur
-Photodiode zurückgestreut wird. Das erklärt den
-Anstieg des Signalniveaus in
-Abbildung~\ref{fig:rohdaten}. Auch der Anpressdruck
-kann die optische Kopplung beeinflussen.
 
-Bei gleichbleibender Fingerposition lässt sich der
-Gleichanteil über den LED-Strom einstellen. Im
-Stage-1-Programm legt \texttt{LED\_DEFAULT} den
-Startstrom beider LEDs fest. Ein höherer LED-Strom
-erhöht typischerweise die empfangene Lichtmenge und
-damit den Gleichanteil.
+Im ausgewerteten Stage-2-Abschnitt betrug der pulsbedingte
+Spitze-Spitze-Wert in beiden Kanälen weniger als zwei
+Prozent des jeweiligen Gleichanteils. Demgegenüber änderte
+sich das Signalniveau beim Annähern und Auflegen des Fingers
+deutlich (Abbildung~\ref{fig:rohdaten}). Die Fingerposition
+und der Anpressdruck beeinflussen die optische Kopplung.
+Ein gleichmäßiger Kontakt ist daher wichtig, damit solche
+Änderungen die Pulsschwankungen nicht überdecken.
+
+Bei gleichbleibendem Kontakt lässt sich der Gleichanteil über den LED-Strom einstellen.
+Der Sweep zeigt, dass das Signal bis zur Sättigung des ADC zunimmt. 
+In der vollständigen Sättigung bleibt der digitalisierte Wert am Maximum, sodass die Pulsschwankungen nicht mehr erfasst werden. 
+Die Unterschiede in der Standardabweichung zwischen den beiden Personen sind nur eingeschränkt interpretierbar. 
+Pro Stromstufe wurden $0{,}7\,\mathrm{s}$ ausgewertet, also bei beispielsweise 77 Schlägen pro Minute weniger als
+eine Pulsperiode. Für wechselnde Messbedingungen ist deshalb eine Anpassung des LED-Stroms an den gemessenen Gleichanteil sinnvoll.
+
+Der Hochpass entfernt den Gleichanteil und dämpft langsame Schwankungen, während der Tiefpass schnelle Störungen abschwächt. 
+Bei einer höheren Tiefpass-Eckfrequenz von $20\,\mathrm{Hz}$ waren die Pulsspitzen und Nebenmaxima stärker ausgeprägt.
+Bei der niedrigeren Hochpass-Eckfrequenz von $0{,}1\,\mathrm{Hz}$ blieb ein langsamer Drift sichtbar.
+% Da die Filtereinstellungen in getrennten Aufnahmen untersucht wurden, lassen sich diese Unterschiede qualitativ vergleichen.
 
 \subsection{Pulsfrequenz und Sauerstoffsättigung}
 % Bezug zu STAGE 4 und STAGE 5.

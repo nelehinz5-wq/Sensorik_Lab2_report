@@ -6,7 +6,7 @@
 \contentsline {figure}{\numberline {6}{\ignorespaces Gefilterte Signale bei einer Hochpass-Eckfrequenz von 0,6\,Hz (oben) und 0,1\,Hz (unten), unterschiedliche y-Skalen}}{6}{}%
 \contentsline {figure}{\numberline {7}{\ignorespaces Rohdaten und gefilterte Daten im Log-Modus}}{6}{}%
 \contentsline {figure}{\numberline {8}{\ignorespaces Verlauf der berechneten Herzfrequenz}}{7}{}%
-\contentsline {figure}{\numberline {9}{\ignorespaces Herzfrequenz, SpO$_2$, Verhältnis $R$ und Perfusionsindex PI}}{7}{}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Herzfrequenz, SpO$_2$, Verhältnis $R$ und Perfusionsindex PI}}{8}{}%
 \contentsline {figure}{\numberline {10}{\ignorespaces $R$, SpO$_2$, DC-Anteil und LED-Strom bei Fingerbewegung und Änderung des LED-Stroms}}{8}{}%
 \contentsline {figure}{\numberline {11}{\ignorespaces Flussdiagramm zur Anpassung des LED-Stroms durch die AGC}}{9}{}%
 \contentsline {figure}{\numberline {12}{\ignorespaces Messung mit aktivierter AGC: DC-Anteil mit Regelgrenzen, LED-Strom, Herzfrequenz und SpO$_2$}}{10}{}%
