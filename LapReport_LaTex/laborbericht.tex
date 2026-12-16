@@ -166,16 +166,14 @@ berechnet:
 Dadurch bleiben die zeitlichen Abstände zwischen den
 gespeicherten Messwerten erhalten.
 
-Für die AC/DC-Abschätzung wurde zusätzlich eine durchgehend
-gespeicherte Aufnahme bei konstanten LED-Strömen von jeweils
-$6{,}4\,\mathrm{mA}$ verwendet
-(\texttt{stage2\_rohdaten.csv}). Das Signal wurde in Python
-mit einem Bandpass von $0{,}6$ bis $6\,\mathrm{Hz}$ gefiltert.
-Im Zeitfenster von $5$ bis $9\,\mathrm{s}$ wurde je Kanal
-der Mittelwert des Rohsignals als DC-Anteil und die
-Spitze-zu-Spitze-Amplitude des gefilterten Signals als
-AC-Anteil bestimmt.
-
+Das AC/DC-Verhältnis wurde für einen vorhandenen
+Rohdatenabschnitt aus Stage~2 von $4$ bis $12\,\mathrm{s}$
+bei konstantem LED-Strom von $6{,}4\,\mathrm{mA}$ je LED
+bestimmt. Als DC-Anteil diente je Kanal der Mittelwert
+des Rohsignals im betrachteten Zeitfenster. Der AC-Anteil
+wurde im selben Zeitfenster als Spitze-Spitze-Wert des
+bandpassgefilterten Signals ($0{,}6$ bis $6\,\mathrm{Hz}$)
+bestimmt.
 % -------------------------------------------------
 % 3 Messergebnisse
 % -------------------------------------------------
@@ -206,20 +204,42 @@ Arduino-Messprogrammen wurde die 7-Bit-Adresse
 % AC- und DC-Anteil
 % Einfluss von Druck, Position und Abstand
 
-% OFFEN: Beobachtungen zu Druck, Position und Abstand (Screenshots) ergänzen
+Abbildung~\ref{fig:rohdaten} zeigt die Rohsignale des roten
+und infraroten Kanals beim Annähern und Auflegen des Fingers.
+Zu Beginn des dargestellten Abschnitts lagen beide Signale auf einem niedrigen, annähernd
+konstanten Niveau. Beim Annähern des Fingers stiegen sie
+um $2{,}1\,\mathrm{s}$ zunächst leicht an. Beim Auflegen
+zwischen etwa $2{,}4$ und $2{,}5\,\mathrm{s}$ stiegen beide
+Signale deutlich an und blieben anschließend auf einem
+höheren Niveau.
 
-Abbildung~\ref{fig:rohdaten} zeigt die Rohdaten beider Kanäle. Während der Aufnahme wurde der LED-Strom dreimal von 6,4\,mA auf 7,4\,mA erhöht: von 6,4 bis 12,7\,s nur für die rote LED, von 18,7 bis 20,8\,s nur für die IR-LED und von 27,5 bis 29,7\,s für beide LEDs. Im jeweils betroffenen Kanal stieg das Signal dabei sprunghaft um etwa 20\,000 Counts.
+%derAbsatz passt hier nicht, der muss wo anders hin 3.3???!!!
+%Abbildung~\ref{fig:rohdaten} zeigt die Rohdaten beider Kanäle. Während der Aufnahme wurde der LED-Strom dreimal von 6,4\,mA auf 7,4\,mA erhöht: von 6,4 bis 12,7\,s nur für die rote LED, von 18,7 bis 20,8\,s nur für die IR-LED und von 27,5 bis 29,7\,s für beide LEDs. Im jeweils betroffenen Kanal stieg das Signal dabei sprunghaft um etwa 20\,000 Counts.
 
 \begin{figure}[!htb]
 	\centering
 	% TODO: Plot fehlt -- ../plots/stage1_rohdaten.png erzeugen/umbenennen, dann Platzhalter ersetzen durch:
-	% \includegraphics[width=\linewidth]{../plots/stage1_rohdaten.png}
-	\fbox{\parbox[c][5cm][c]{0.95\linewidth}{\centering\textbf{PLATZHALTER}\\[2mm] Hier fehlt: \texttt{../plots/stage1\_rohdaten.png}\\ Rohdaten Rot-/IR-Kanal (oben) und LED-Strom (unten)}}
-	\caption{Rohdaten des Rot- und IR-Kanals (oben) und zugehöriger LED-Strom (unten)}
+	\includegraphics[width=\linewidth]{../plots/stage1_3spalten.png}
+	%\fbox{\parbox[c][5cm][c]{0.95\linewidth}{\centering\textbf{PLATZHALTER}\\[2mm] Hier fehlt: \texttt{../plots/stage1\_rohdaten.png}\\ Rohdaten Rot-/IR-Kanal (oben) und LED-Strom (unten)}}
+	\caption{Rohsignale des roten und infraroten Kanals beim Annähern und Auflegen des Fingers. Die Signalachse ist logarithmisch skaliert.}
 	\label{fig:rohdaten}
 \end{figure}
 
-Zur Bestimmung des AC-Anteils wurde das Signal mit einem Bandpass von 0,6 bis 6\,Hz gefiltert und der Spitze-Spitze-Wert im betrachteten Zeitfenster gebildet. Der DC-Anteil entspricht dem Mittelwert. Ob ein Puls vorliegt, wurde anhand der Autokorrelation geprüft (Maximum zwischen 40 und 180 Schlägen pro Minute, Mindestwert 0,5). In der Aufnahme aus Abbildung~\ref{fig:rohdaten} erreichte kein Abschnitt mit konstantem LED-Strom diesen Wert in beiden Kanälen. Das AC/DC-Verhältnis wurde deshalb aus einer zweiten Aufnahme mit konstant 6,4\,mA bestimmt (Abbildung~\ref{fig:acdc}). Im Fenster von 4 bis 12\,s lag der Autokorrelationswert in beiden Kanälen über 0,8. Die Ergebnisse sind in Tabelle~\ref{tab:acdc} zusammengefasst.
+Der Abschnitt nach dem Auflegen des Fingers ist etwas zu kurz,
+um mehrere vollständige Pulszyklen auszuwerten. Das
+AC/DC-Verhältnis wurde deshalb anhand eines vorhandenen
+Rohdatenabschnitts aus Stage~2 mit konstantem LED-Strom
+von $6{,}4\,\mathrm{mA}$ je LED abgeschätzt. Der
+Spitze-Spitze-Wert des AC-Anteils betrug im Rotkanal
+$0{,}71\,\%$ und im Infrarotkanal $1{,}72\,\%$ des
+jeweiligen Gleichanteils (Tabelle~\ref{tab:acdc}).
+
+% wo gehörtdieser Absatz hin??
+%Zur Bestimmung des AC-Anteils wurde das Signal mit einem Bandpass von 0,6 bis 6\,Hz gefiltert und der Spitze-Spitze-Wert im betrachteten Zeitfenster gebildet. 
+%Der DC-Anteil entspricht dem Mittelwert. Ob ein Puls vorliegt, wurde anhand der Autokorrelation geprüft (Maximum zwischen 40 und 180 Schlägen pro Minute, Mindestwert 0,5). 
+%Die Sätze sind hier fehl am Platz zu 3.3
+%In der Aufnahme aus Abbildung~\ref{fig:rohdaten} erreichte kein Abschnitt mit konstantem LED-Strom diesen Wert in beiden Kanälen. Das AC/DC-Verhältnis wurde deshalb aus einer zweiten Aufnahme mit konstant 6,4\,mA bestimmt (Abbildung~\ref{fig:acdc}). 
+%Im Fenster von 4 bis 12\,s lag der Autokorrelationswert in beiden Kanälen über 0,8. Die Ergebnisse sind in Tabelle~\ref{tab:acdc} zusammengefasst.
 
 \begin{table}[htb]
 	\centering
@@ -415,6 +435,23 @@ berücksichtigt werden
 % Qualität der Rohsignale beurteilen.
 % Einfluss des LED-Stroms erklären.
 % Wirkung und mögliche Nachteile der Filterung diskutieren.
+Im ausgewerteten Stage-2-Abschnitt betrugen die
+pulsbedingten Schwankungen in beiden Kanälen weniger als
+zwei Prozent des jeweiligen Gleichanteils. Änderungen
+der Fingerposition können diese kleinen Schwankungen
+überdecken. Beim Annähern und Auflegen des Fingers
+ändert sich die Menge des Lichts, das vom Gewebe zur
+Photodiode zurückgestreut wird. Das erklärt den
+Anstieg des Signalniveaus in
+Abbildung~\ref{fig:rohdaten}. Auch der Anpressdruck
+kann die optische Kopplung beeinflussen.
+
+Bei gleichbleibender Fingerposition lässt sich der
+Gleichanteil über den LED-Strom einstellen. Im
+Stage-1-Programm legt \texttt{LED\_DEFAULT} den
+Startstrom beider LEDs fest. Ein höherer LED-Strom
+erhöht typischerweise die empfangene Lichtmenge und
+damit den Gleichanteil.
 
 \subsection{Pulsfrequenz und Sauerstoffsättigung}
 % Bezug zu STAGE 4 und STAGE 5.

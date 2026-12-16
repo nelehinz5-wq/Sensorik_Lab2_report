@@ -1,4 +1,4 @@
-\contentsline {figure}{\numberline {1}{\ignorespaces Rohdaten des Rot- und IR-Kanals (oben) und zugehöriger LED-Strom (unten)}}{3}{}%
+\contentsline {figure}{\numberline {1}{\ignorespaces Rohsignale des roten und infraroten Kanals beim Annähern und Auflegen des Fingers. Die Signalachse ist logarithmisch skaliert.}}{3}{}%
 \contentsline {figure}{\numberline {2}{\ignorespaces Rohsignal mit DC-Anteil (gestrichelt) bei konstantem LED-Strom, oben Rot, unten IR}}{4}{}%
 \contentsline {figure}{\numberline {3}{\ignorespaces Mittelwert (oben) und Standardabweichung (unten) des Signals in Abhängigkeit vom LED-Strom für zwei Personen}}{4}{}%
 \contentsline {figure}{\numberline {4}{\ignorespaces Berechneter Betragsgang der Filterkette für die Standardeinstellung und die beiden Varianten}}{5}{}%
