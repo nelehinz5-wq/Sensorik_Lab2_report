@@ -24,7 +24,7 @@
 \def\group{MGST 2025}
 \def\student{Helfer Johanna, Hinz Nele, Kneppel Luisa}
 
-\def\litname{literatur}
+\def\litname{Literatur}
 
 \begin{document}
 
@@ -51,8 +51,7 @@
 
 \section{Einleitung und Zielsetzung}
 
-Die Pulsoximetrie ist ein nicht-invasives optisches Messverfahren, das sowohl in der medizinischen Überwachung als auch im sportlichen Bereich 
-eingesetzt wird. Sie ermöglicht die Erfassung des Pulses und die Bestimmung der arteriellen Sauerstoffsättigung (SpO$_2$). Dabei werden zwei 
+Die optische Pulsoximetrie ermöglicht die nichtinvasive Abschätzung der arteriellen Sauerstoffsättigung (SpO2) und die Bestimmung der Pulsfrequenz. Dabei werden zwei 
 Messprinzipien miteinander kombiniert: die Photoplethysmographie (PPG) zur Erfassung des Pulses und die Spektralphotometrie zur Bestimmung der 
 Sauerstoffsättigung \cite[S. 1]{laboranleitung} \cite[Folie 2]{winkler_pulsoximetrie}.
 
@@ -60,29 +59,14 @@ Die Photoplethysmographie beruht auf der Erfassung von Veränderungen des arteri
 Hierzu wird Licht in das Gewebe eingestrahlt und das reflektierte Licht von einem Sensor erfasst. Durch die pulsbedingten Veränderungen werden 
 Schwankungen in der gemessenen Lichtintensität hervorgerufen. Dabei wird zwischen einem konstanten Signalanteil (DC-Anteil) und einem pulsierenden 
 Wechselanteil des Messsignals (AC-Anteil) unterschieden. Anhand der periodischen Signalmaxima des AC-Anteils kann die Pulsfrequenz bestimmt werden. 
-Die Bestimmung der Sauerstoffsättigung beruht hingegen auf der unterschiedlichen Lichtabsorption von oxygeniertem und desoxygeniertem Hämoglobin bei 
-rotem und infrarotem Licht, also bei zwei verschiedenen optischen Wellenlängen \cite[Folien 4--6]{winkler_pulsoximetrie}.
+Die Bestimmung der Sauerstoffsättigung beruht auf der unterschiedlichen Lichtabsorption von oxygeniertem und desoxygeniertem Hämoglobin bei 
+rotem und infrarotem Licht \cite[Folien 4--6]{winkler_pulsoximetrie}.
 
-Im Rahmen des Labors wird die Funktionsweise eines Pulsoximeters mithilfe des optischen Sensors MAX30101 und eines Arduino-DUE-Mikrocontrollers 
-untersucht. Dabei werden zunächst die vom Sensor erfassten Rohdaten aufgenommen und analysiert. Anschließend wird der Einfluss des LED-Stroms sowie der 
-digitalen Filterung auf das Messsignal betrachtet. Zudem werden die Erkennung der Pulsschläge, die Berechnung der Herzfrequenz und die Bestimmung der 
-arteriellen Sauerstoffsättigung (SpO$_2$) untersucht. Abschließend wird die adaptive Verstärkungsregelung (AGC) angewendet, bei der der LED-Strom 
-abhängig von der Amplitude des DC-Anteils angepasst wird, um Druckveränderungen und Bewegungen auszugleichen \cite{laboranleitung}.
-
------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Die optische Pulsoximetrie erm¨oglicht die nichtinvasive Absch¨atzung der arteriellen Sauerstoffs¨atti-
-gung (SpO2) und die Bestimmung der Pulsfrequenz. Grundlage ist die unterschiedliche Absorption
-von rotem und infrarotem Licht durch oxygeniertes und desoxygeniertes H¨amoglobin. Die optisch er-
-fassten Messsignale enthalten einen pulsierenden Anteil. Dieser entsteht durch die herzschlagabh¨angi-
-gen ¨Anderungen des arteriellen Blutvolumens und erm¨oglicht die Bestimmung der Pulsfrequenz. F¨ur
-die Absch¨atzung der Sauerstoffs¨attigung werden die pulsierenden und nichtpulsierenden Signalanteile
-beider Wellenl¨angen zueinander ins Verh¨altnis gesetzt [1].
-Ziel des Versuchs ist es, die Messkette eines Pulsoximeters mit einem MAX30101-Sensor und einem
+Ziel des Versuchs ist es, die Messkette eines Pulsoximeters mit einem optischen Sensor MAX30101 und einem
 Arduino Due zu untersuchen. Ausgehend von der Erfassung der Rohdaten werden der Einfluss des
-LED-Stroms, die digitale Filterung sowie die Bestimmung von Pulsfrequenz und Sauerstoffs¨attigung
-betrachtet. Erg¨anzend wird eine adaptive Regelung des LED-Stroms untersucht. Anhand der aufge-
-zeichneten Messdaten werden die Signalqualit¨at sowie der Einfluss von Fingerkontakt, Bewegung und
-ver¨anderten LED-Str¨omen beurteilt
+LED-Stroms, die digitale Filterung sowie die Bestimmung von Pulsfrequenz und Sauerstoffsättigung
+betrachtet. Ergänzend wird eine adaptive Regelung des LED-Stroms untersucht. Anhand der aufgezeichneten Messdaten werden die Signalqualität sowie der Einfluss von Fingerkontakt, Bewegung und
+veränderten LED-Strömen beurteilt \cite{laboranleitung}.
 
 % -------------------------------------------------
 % 2 Versuchsaufbau und Methodik
@@ -551,41 +535,6 @@ Der Vorgang bei 81\,s zeigt auch eine Grenze der Regelung. Aus dem Stromverhält
 % Beurteilung der Versuchsergebnisse
 % Erreichung der Versuchsziele
 
-
-
-%_____________________________________________
-% Ursprüngliche Laborbericht Vorlage noch zum nachlesen
-
-\section{Vorausgehende Arbeiten}
-
-Normalerweise sind Sie dazu angehalten sich auf die Labor"ubungvorzubereiten. Diese Arbeit ist f"ur das Verst"andnis ihres Berichtes essentiell und sollte ebenfalls der eigentlichen Labordokumentation vorangestellt werden. Im Speziellen betrifft dies
-\begin{itemize}
-\item die Messstrategie
-\item allf"allige Berechnungen und Absch"atzungen
-\item von Ihnen angefertigte Skripte (Quellcode in den Anhang)
-\item vorab get"atigte Simulationen
-\end{itemize}
-Vergessen Sie nicht verwendete Literatur zu zitieren wie z.B.~Skripten, siehe .
-
-\section{Beantwortung der Aufgabenstellung}
-
-Erl"autern Sie an dieser Stelle \emph{genau} was ihre Aufgabe ist. Am besten durch ein deutlich gekennzeichnetes, w"ortliches Zitat: 
-\begin{quote}
-Kein Gegenstand enth"ullt jemals durch die Eigenschaften, die den Sinnen erscheinen, die Ursachen, die ihn hervorgebracht haben, noch die Wirkungen, die aus ihm entspringen werden.
-\end{quote}
-\rightline{D.~Hume}
-Stellen Sie im Anschluss \emph{genau} dar, wie Sie die Aufgabe gel"ost haben inklusive Beschreibung der Messanordnung, Dokumentation allf"alliger Auff"alligkeiten, einer Fehlerabsch"atzung und ihrem Ergebnis. Ihre Messwerte k"onnen auch im Anhang dokumentiert sein. Besonders wichtig ist eine Interpretation des Ergebnisses bzw.~etwaiger auff"alliger Abweichungen vom erwarteten Ergebnis.
-
-\section{Grafische Darstellung der Ergebnisse}
-
-Bzgl.~der grafischen Darstellung der Ergebnisse beachten Sie den diesbez"uglichen Leitfaden. Hier noch in K"urze due h"aufigsten Probleme aufgez"ahlt
-\begin{itemize}
-\item Jeder Graph muss vom Text referenziert werden. Falls nicht stellt dies seine Notwendigkeit in Frage.
-\item Kurven m"ussen auch nach einer schwarz-wei"s-Kopie unterscheidbar bleiben. Dies geschieht am besten durch Unterschiede im Linienstil (durchgezogen, strichliert, punktiert, $\ldots$).
-\item Werden mehrere Kurven in einen Graphen eingetragen, so ist entweder eine Legende einzuf"ugen (ab 3 Kurven) oder diese in der Bildunterschrift zu unterscheiden (2 Kurven).
-\item Die Achsen m"ussen beschriftet werden (\textit{Symbol}/Einheit).
-\item Schwarzer Hintergrund ist nicht zul"assig!
-\end{itemize}
 
 % -------------------------------------------------
 % Abbildungs- und Tabellenverzeichnis
