@@ -2,25 +2,25 @@
 \contentsline {section}{\numberline {2}Versuchsaufbau und Durchführung}{1}{}%
 \contentsline {subsection}{\numberline {2.1}Einrichtung der Messhardware}{1}{}%
 \contentsline {subsection}{\numberline {2.2}Sensorkonfiguration und Messablauf}{1}{}%
-\contentsline {section}{\numberline {3}Messergebnisse}{2}{}%
-\contentsline {subsection}{\numberline {3.1}Überprüfung der Sensorkommunikation}{2}{}%
-\contentsline {subsection}{\numberline {3.2}Untersuchung der Rohdaten}{2}{}%
+\contentsline {section}{\numberline {3}Messergebnisse}{3}{}%
+\contentsline {subsection}{\numberline {3.1}Überprüfung der Sensorkommunikation}{3}{}%
+\contentsline {subsection}{\numberline {3.2}Untersuchung der Rohdaten}{3}{}%
 \contentsline {subsection}{\numberline {3.3}Einfluss des LED-Stroms auf das Sensorsignal}{4}{}%
 \contentsline {subsection}{\numberline {3.4}Filterung der Messsignale}{4}{}%
-\contentsline {subsection}{\numberline {3.5}Bestimmung der Pulsfrequenz}{5}{}%
-\contentsline {subsection}{\numberline {3.6}Berechnung der Sauerstoffsättigung}{5}{}%
-\contentsline {subsection}{\numberline {3.7}Adaptive Regelung des LED-Stroms (AGC)}{7}{}%
-\contentsline {section}{\numberline {4}Diskussion}{8}{}%
-\contentsline {subsection}{\numberline {4.1}Sensoranbindung über I$^2$C}{8}{}%
-\contentsline {subsection}{\numberline {4.2}Signalqualität, LED-Strom und Filterung}{8}{}%
-\contentsline {subsection}{\numberline {4.3}Pulsfrequenz und Sauerstoffsättigung}{9}{}%
-\contentsline {subsection}{\numberline {4.4}Adaptive Regelung des LED-Stroms}{9}{}%
-\contentsline {section}{\numberline {5}Diskussion}{10}{}%
-\contentsline {subsection}{\numberline {5.1}Bewertung der Rohdaten}{10}{}%
-\contentsline {subsection}{\numberline {5.2}Bewertung der Rohdaten}{10}{}%
-\contentsline {subsection}{\numberline {5.3}Bewertung des LED-Stroms}{10}{}%
+\contentsline {subsection}{\numberline {3.5}Bestimmung der Pulsfrequenz}{6}{}%
+\contentsline {subsection}{\numberline {3.6}Berechnung der Sauerstoffsättigung}{6}{}%
+\contentsline {subsection}{\numberline {3.7}Adaptive Regelung des LED-Stroms (AGC)}{8}{}%
+\contentsline {section}{\numberline {4}Diskussion}{9}{}%
+\contentsline {subsection}{\numberline {4.1}Sensoranbindung über I$^2$C}{9}{}%
+\contentsline {subsection}{\numberline {4.2}Signalqualität, LED-Strom und Filterung}{10}{}%
+\contentsline {subsection}{\numberline {4.3}Pulsfrequenz und Sauerstoffsättigung}{11}{}%
+\contentsline {subsection}{\numberline {4.4}Adaptive Regelung des LED-Stroms}{11}{}%
+\contentsline {section}{\numberline {5}Diskussion}{11}{}%
+\contentsline {subsection}{\numberline {5.1}Bewertung der Rohdaten}{11}{}%
+\contentsline {subsection}{\numberline {5.2}Bewertung der Rohdaten}{11}{}%
+\contentsline {subsection}{\numberline {5.3}Bewertung des LED-Stroms}{11}{}%
 \contentsline {subsection}{\numberline {5.4}Bewertung der Filterung}{11}{}%
 \contentsline {subsection}{\numberline {5.5}Bewertung der Herzfrequenzmessung}{11}{}%
-\contentsline {subsection}{\numberline {5.6}Bewertung der SpO$_2$-Berechnung}{11}{}%
-\contentsline {subsection}{\numberline {5.7}Bewertung der adaptiven Verstärkungsregelung}{11}{}%
+\contentsline {subsection}{\numberline {5.6}Bewertung der SpO$_2$-Berechnung}{12}{}%
+\contentsline {subsection}{\numberline {5.7}Bewertung der adaptiven Verstärkungsregelung}{12}{}%
 \contentsline {section}{\numberline {6}Fazit}{12}{}%

@@ -151,14 +151,34 @@ berechnet. Dabei wurde die effektive Ausgaberate berücksichtigt:
 Dadurch werden die zeitlichen Abstände zwischen den gespeicherten 
 Messwerten korrekt wiedergegeben.
 
-Das AC/DC-Verhältnis wurde für einen vorhandenen
-Rohdatenabschnitt aus Stage~2 von $4$ bis $12\,\mathrm{s}$
-bei konstantem LED-Strom von $6{,}4\,\mathrm{mA}$ je LED
-bestimmt. Als DC-Anteil diente je Kanal der Mittelwert
-des Rohsignals im betrachteten Zeitfenster. Der AC-Anteil
-wurde im selben Zeitfenster als Spitze-Spitze-Wert des
-bandpassgefilterten Signals ($0{,}6$ bis $6\,\mathrm{Hz}$)
-bestimmt.
+Da der nach dem Auflegen des Fingers aufgezeichnete Abschnitt aus Stage~1 zu kurz für eine zuverlässige Auswertung mehrerer Pulszyklen war, 
+wurde zur Bestimmung des AC/DC-Verhältnisses ein Rohdatenabschnitt aus Stage~2 verwendet. 
+Aufgrund der ausreichend regelmäßigen Wiederholung der Pulsschwankungen wurde das Zeitfenster von $4$ bis $12\,\mathrm{s}$ bei konstantem LED-Strom 
+von $6{,}4\,\mathrm{mA}$ je LED für die weitere Auswertung ausgewählt.
+
+Der DC-Anteil wurde als Mittelwert des ungefilterten Rohsignals bestimmt:
+\[
+DC = \overline{x}
+\]
+Zur Bestimmung des AC-Anteils wurde das Signal mit einem Bandpassfilter 
+von $0{,}6$ bis $6,\mathrm{Hz}$ gefiltert und anschließend dessen Spitze-Spitze-Wert berechnet:
+\[
+AC_{\mathrm{pp}} =\max(x_{\mathrm{gefiltert}})-\min(x_{\mathrm{gefiltert}})
+\]
+
+Das Verhältnis des AC-Anteils zum DC-Anteil wurde in Prozent berechnet:
+\[
+\frac{AC}{DC}[\%] =
+\frac{AC_{\mathrm{pp}}}{DC}\cdot 100
+\]
+
+Zusätzlich wurde der AC-Anteil bezogen auf die Summe aus DC-Anteil und AC-Spitze-Spitze-Wert berechnet, um den Anteil am Gesamtsignal anzugeben:
+
+\[
+AC_{\mathrm{Anteil}}[\%] =
+\frac{AC_{\mathrm{pp}}}{DC+AC_{\mathrm{pp}}}\cdot 100
+\]
+
 
 % -------------------------------------------------
 % 3 Messergebnisse
@@ -199,9 +219,6 @@ zwischen etwa $2{,}4$ und $2{,}5\,\mathrm{s}$ stiegen beide
 Signale deutlich an und blieben anschließend auf einem
 höheren Niveau.
 
-%derAbsatz passt hier nicht, der muss wo anders hin 3.3???!!!
-%Abbildung~\ref{fig:rohdaten} zeigt die Rohdaten beider Kanäle. Während der Aufnahme wurde der LED-Strom dreimal von 6,4\,mA auf 7,4\,mA erhöht: von 6,4 bis 12,7\,s nur für die rote LED, von 18,7 bis 20,8\,s nur für die IR-LED und von 27,5 bis 29,7\,s für beide LEDs. Im jeweils betroffenen Kanal stieg das Signal dabei sprunghaft um etwa 20\,000 Counts.
-
 \begin{figure}[!htb]
 	\centering
 	% TODO: Plot fehlt -- ../plots/stage1_rohdaten.png erzeugen/umbenennen, dann Platzhalter ersetzen durch:
@@ -211,21 +228,12 @@ höheren Niveau.
 	\label{fig:rohdaten}
 \end{figure}
 
-Der Abschnitt nach dem Auflegen des Fingers ist etwas zu kurz,
-um mehrere vollständige Pulszyklen auszuwerten. Das
-AC/DC-Verhältnis wurde deshalb anhand eines vorhandenen
-Rohdatenabschnitts aus Stage~2 mit konstantem LED-Strom
-von $6{,}4\,\mathrm{mA}$ je LED abgeschätzt. Der
-Spitze-Spitze-Wert des AC-Anteils betrug im Rotkanal
-$0{,}71\,\%$ und im Infrarotkanal $1{,}72\,\%$ des
-jeweiligen Gleichanteils (Tabelle~\ref{tab:acdc}).
-
-% wo gehörtdieser Absatz hin??
-%Zur Bestimmung des AC-Anteils wurde das Signal mit einem Bandpass von 0,6 bis 6\,Hz gefiltert und der Spitze-Spitze-Wert im betrachteten Zeitfenster gebildet. 
-%Der DC-Anteil entspricht dem Mittelwert. Ob ein Puls vorliegt, wurde anhand der Autokorrelation geprüft (Maximum zwischen 40 und 180 Schlägen pro Minute, Mindestwert 0,5). 
-%Die Sätze sind hier fehl am Platz zu 3.3
-%In der Aufnahme aus Abbildung~\ref{fig:rohdaten} erreichte kein Abschnitt mit konstantem LED-Strom diesen Wert in beiden Kanälen. Das AC/DC-Verhältnis wurde deshalb aus einer zweiten Aufnahme mit konstant 6,4\,mA bestimmt (Abbildung~\ref{fig:acdc}). 
-%Im Fenster von 4 bis 12\,s lag der Autokorrelationswert in beiden Kanälen über 0,8. Die Ergebnisse sind in Tabelle~\ref{tab:acdc} zusammengefasst.
+Wie im Abschnitt zum Messablauf beschrieben, wurde für die AC/DC-Auswertung die Stage-2-Aufnahme herangezogen. 
+Für den Rotkanal ergab sich ein AC/DC-Verhältnis von 0,71 \%, für den Infrarotkanal ein Verhältnis von 1,72\%. 
+Bezogen auf das Gesamtsignal entsprechen diese Werte einem AC-Anteil von 0,705\% im Rotkanal und 1,692\% im Infrarotkanal.
+%Der Spitze-Spitze-Wert des AC-Anteils betrug im Rotkanal
+%$0{,}71\,\%$ und im Infrarotkanal $1{,}72\,\%$ des
+%jeweiligen Gleichanteils (Tabelle~\ref{tab:acdc}).
 
 \begin{table}[htb]
 	\centering
@@ -239,8 +247,24 @@ jeweiligen Gleichanteils (Tabelle~\ref{tab:acdc}).
 		IR & 117\,396 & 2020 & 1,72 \\
 		\hline
 	\end{tabular}
+\end{table} 
+\begin{table}[htbp]
+    \centering
+    \caption{DC-Mittelwert, AC-Spitze-Spitze-Wert und AC-Verhältnisse bei einem LED-Strom von $6{,}4\,\mathrm{mA}$ je LED.}
+    \label{tab:acdc}
+    \begin{tabular}{lrrrr}
+        \hline
+        Kanal & DC (Counts) & $AC_{\mathrm{pp}}$ (Counts) & $AC/DC$ (\%) & 
+        \shortstack{AC-Anteil am\\Gesamtsignal (\%)} \\
+        \hline
+        Rot & 128\,946 & 916 & 0{,}71 & 0{,}705 \\
+        IR  & 117\,396 & 2020 & 1{,}72 & 1{,}692 \\
+        \hline
+    \end{tabular}
 \end{table}
 
+In Abbildung~\ref{fig:acdc} werden die Rohdaten jedes Kanals bei konstantem LED-Strom dargestellt.
+!!!!!!!!!!!!!!!!!!!!!!sollte es der fall sein, dass das Gesamtsignal gemeint war, müsste auch das angepasst werden!!!!!!!!!!!!!
 \begin{figure}[!htb]
 	\centering
 	\includegraphics[width=\linewidth]{../plots/stage1_ac_dc.png}
@@ -260,6 +284,11 @@ Dabei wurde der Strom beider LEDs gleichzeitig in Schritten von $1\,\mathrm{mA}$
 Wie Abbildung~\ref{fig:sweep} zeigt, nahm der Mittelwert bis 12\,mA in allen Kanälen nahezu linear zu, im Mittel um etwa 20\,000 Counts pro mA. 
 Ab 14\,mA lagen beide Kanäle bei beiden Personen auf dem ADC-Maximalwert von $2^{18}-1 = 262\,143$ Counts. Der Rotkanal von Person~2 war mit einem Mittelwert von 262\,105 Counts bereits bei 13\,mA nahezu gesättigt. 
 Die Standardabweichung war im IR-Kanal bei Person~2 in allen ungesättigten Stufen größer als bei Person~1. In der Sättigung betrug sie null.
+
+
+!!!!!!!!!!!!!
+Abbildung~\ref{fig:rohdaten} zeigt die Rohdaten beider Kanäle. Während der Aufnahme wurde der LED-Strom dreimal von 6,4\,mA auf 7,4\,mA erhöht: von 6,4 bis 12,7\,s nur für die rote LED, von 18,7 bis 20,8\,s nur für die IR-LED und von 27,5 bis 29,7\,s für beide LEDs. Im jeweils betroffenen Kanal stieg das Signal dabei sprunghaft um etwa 20\,000 Counts.
+!!!!!!!!!!!!
 
 \begin{figure}[!htb]
 	\centering
@@ -412,18 +441,18 @@ die Buskapazität und geeignete Pull-up-Widerstände berücksichtigt werden, da 
 % Einfluss des LED-Stroms erklären.
 % Wirkung und mögliche Nachteile der Filterung diskutieren.
 
-Im ausgewerteten Stage-2-Abschnitt betrug der pulsbedingte
-Spitze-Spitze-Wert in beiden Kanälen weniger als zwei
-Prozent des jeweiligen Gleichanteils. Demgegenüber änderte
-sich das Signalniveau beim Annähern und Auflegen des Fingers
-deutlich (Abbildung~\ref{fig:rohdaten}). Die Fingerposition
-und der Anpressdruck beeinflussen die optische Kopplung.
+Im ausgewerteten Stage-2-Abschnitt ist der pulsierende AC-Anteil im
+im Vergleich zum DC-Anteil gering, sodass bereits kleinere Störungen die Erkennung des Pulses erschweren können.
+Das Signalniveau und damit auch der DC-Anteil werden durch die erfasste, mittlere Lichtintensität bestimmt. 
+Die Fingerposition, der Abstand zum Sensor und der Anpressdruck beeinflussen dabei die Menge des rückgestreuten Lichts (Abbildung~\ref{fig:rohdaten}). 
 Ein gleichmäßiger Kontakt ist daher wichtig, damit solche
 Änderungen die Pulsschwankungen nicht überdecken.
 
-Bei gleichbleibendem Kontakt lässt sich der Gleichanteil über den LED-Strom einstellen.
+Bei gleichbleibendem Kontakt lässt sich der DC-Anteil hauptsächlich über den LED-Strom einstellen.
+Ein höherer LED-Strom erhöht die ausgesandte Lichtintensität und damit das gemessene Signalniveau.
 Der Sweep zeigt, dass das Signal bis zur Sättigung des ADC zunimmt. 
-In der vollständigen Sättigung bleibt der digitalisierte Wert am Maximum, sodass die Pulsschwankungen nicht mehr erfasst werden. 
+In der vollständigen Sättigung bleibt der digitalisierte Wert am Maximum, sodass die Pulsschwankungen nicht mehr erfasst werden können. 
+
 Die Unterschiede in der Standardabweichung zwischen den beiden Personen sind nur eingeschränkt interpretierbar. 
 Pro Stromstufe wurden $0{,}7\,\mathrm{s}$ ausgewertet, also bei beispielsweise 77 Schlägen pro Minute weniger als
 eine Pulsperiode. Für wechselnde Messbedingungen ist deshalb eine Anpassung des LED-Stroms an den gemessenen Gleichanteil sinnvoll.
