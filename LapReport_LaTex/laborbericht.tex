@@ -179,6 +179,18 @@ AC_{\mathrm{Anteil}}[\%] =
 \frac{AC_{\mathrm{pp}}}{DC+AC_{\mathrm{pp}}}\cdot 100
 \]
 
+------------------------------------FILTERUNG ÜBERGANG FEHLT---------------------------------------------
+%Filterung der Messsignale - Aufgabe 3.4 Filterung
+
+Für die Untersuchung der digitalen Filterung wurde der bereitgestellte Stage3-Code verwendet. 
+Dabei wurden die Daten zunächst durch einen Bandpassfilter von $0{,}6\,\mathrm{Hz}$ bis $6\,\mathrm{Hz}$ 
+gefiltert. Anschließend wurden die Eckfrequenzen einzeln verändert. Dazu wurde die Tiefpass-Eckfrequenz 
+auf $20\,\mathrm{Hz}$ und anschließend wieder auf $6\,\mathrm{Hz}$ eingestellt. Danach wurde die 
+Hochpass-Eckfrequenz auf $0{,}1\,\mathrm{Hz}$ geändert und anschließend wieder 
+zurückgesetzt.
+
+Abschließend wurden sowohl die Rohdaten als auch die gefilterten Signale aufgezeichnet und grafisch 
+dargestellt.
 
 % -------------------------------------------------
 % 3 Messergebnisse
@@ -304,41 +316,67 @@ Abbildung~\ref{fig:rohdaten} zeigt die Rohdaten beider Kanäle. Während der Auf
 % Bode-Diagramm des Bandpassfilters
 % Vergleich unterschiedlicher Grenzfrequenzen
 
-Hoch- und Tiefpass bestehen in der verwendeten Codevorlage aus je zwei in Reihe geschalteten Filtern 1.~Ordnung. Mit der Abtastzeit $\Delta t = 0{,}01$\,s und der Eckfrequenz $f_c$ je Glied gilt für die Koeffizienten
-\begin{equation}
-	\alpha_{\mathrm{TP}} = \frac{\Delta t}{RC + \Delta t}, \qquad \alpha_{\mathrm{HP}} = \frac{RC}{RC + \Delta t}, \qquad RC = \frac{1}{2\pi f_c}.
-\end{equation}
-Abbildung~\ref{fig:bode} zeigt den daraus berechneten Betragsgang. Bei der Standardeinstellung (0,6\,Hz und 6\,Hz) liegt der $-3$-dB-Punkt des zweistufigen Hochpasses bei 0,98\,Hz und der des zweistufigen Tiefpasses bei 3,30\,Hz. Die gesamte Filterkette erreicht ein Maximum von $-2{,}2$\,dB. Bezogen auf dieses Maximum liegen ihre $-3$-dB-Punkte bei 0,69\,Hz und 4,37\,Hz.
+% folgenden Abschnitt würde ich weglassen
+%Hoch- und Tiefpass bestehen in der verwendeten Codevorlage aus je zwei in Reihe geschalteten Filtern 1.~Ordnung. Mit der Abtastzeit $\Delta t = 0{,}01$\,s und der Eckfrequenz $f_c$ je Glied gilt für die Koeffizienten
+%\begin{equation}
+%	\alpha_{\mathrm{TP}} = \frac{\Delta t}{RC + \Delta t}, \qquad \alpha_{\mathrm{HP}} = \frac{RC}{RC + \Delta t}, \qquad RC = \frac{1}{2\pi f_c}.
+%\end{equation}
+
+Abbildung~\ref{fig:bode} zeigt die Skizze des resultierenden Verstärkungsverlaufs im Bode-Diagramm bei der Standardeinstellung (0,6\,Hz und 6\,Hz).
 
 \begin{figure}[!htb]
 	\centering
-	\includegraphics[width=\linewidth]{../plots/stage3_bode.png}
-	\caption{Berechneter Betragsgang der Filterkette für die Standardeinstellung und die beiden Varianten}
+	\includegraphics[width=\linewidth]{../plots/stage3_bode1.png}
+	\caption{Skizze des Bode-Diagramms bei der Standardeinstellung}
 	\label{fig:bode}
 \end{figure}
 
-Die Abbildungen~\ref{fig:lp20} und~\ref{fig:hp01} vergleichen die Standardeinstellung mit den geänderten Eckfrequenzen. Da es sich um getrennte Aufnahmen handelt, sind die Amplituden nur qualitativ vergleichbar. Mit einem Tiefpass von 20\,Hz sind die Pulsspitzen schmaler und die Nebenmaxima deutlicher ausgeprägt. Mit einem Hochpass von 0,1\,Hz ist das Signal von einer Drift überlagert. Es fällt in den ersten 5\,s von über 4000 Counts auf Werte um null ab und steigt ab etwa 8\,s erneut an.
+
+% DIESER TEIL WIRD NICHT ALS GRAFIK VERLANGT??
+
+%Die Abbildungen~\ref{fig:lp20} und~\ref{fig:hp01} zeigen den Vergleich der gefilterten Signale bei unterschiedlichen Eckfrequenzen. 
+%Da die Aufnahmen getrennt durchgeführt wurden, sind die Amplituden nur qualitativ vergleichbar.
+
+%Bei einer Erhöhung der Tiefpass-Eckfrequenz von $6\mathrm{Hz}$ auf $20\mathrm{Hz}$ waren die Pulsspitzen schmaler und die Nebenmaxima deutlicher ausgeprägt.
+
+% Abbildung: Vergleich der Tiefpass-Eckfrequenzen von 6 Hz und 20 Hz einfügen
+
+%Bei einer Verringerung der Hochpass-Eckfrequenz von $0{,}6\mathrm{Hz}$ auf $0{,}1\mathrm{Hz}$ fiel das Signal innerhalb von fünf Sekunden von über 4000 Counts auf nahezu null und stieg ab Sekunde acht wieder an.
+
+% Abbildung: Vergleich der Hochpass-Eckfrequenzen von 0,6 Hz und 0,1 Hz einfügen
+
+%Abbildung~\ref{fig:log} zeigt die aufgezeichneten Rohdaten und gefilterten Signale. Nach der Hochpassfilterung schwankt das IR-Signal um null. Durch die anschließende Bandpassfilterung wird das hochfrequente Rauschen weiter reduziert. Die Pulsschläge erscheinen durch die invertierte Darstellung als Maxima.
+
+% Abbildung: Rohdaten und gefilterte Daten aus dem Log-Modus einfügen
+
+%\begin{figure}[!htb]
+%	\centering
+%	\includegraphics[width=\linewidth]{../plots/stage3_vergleich_LP20Hz.png}
+%	\caption{Gefilterte Signale bei einer Tiefpass-Eckfrequenz von 6\,Hz (oben) und 20\,Hz (unten)}
+%	\label{fig:lp20}
+%\end{figure}
+
+%\begin{figure}[!htb]
+%	\centering
+%	\includegraphics[width=\linewidth]{../plots/stage3_vergleich_HP0.1Hz.png}
+%	\caption{Gefilterte Signale bei einer Hochpass-Eckfrequenz von 0,6\,Hz (oben) und 0,1\,Hz (unten), unterschiedliche y-Skalen}
+%	\label{fig:hp01}
+%\end{figure}
+
+Zur Untersuchung des Einflusses der Eckfrequenzen wurden die Filtereinstellungen einzeln verändert. Bei einer Erhöhung der Tiefpass-Eckfrequenz 
+auf $20\mathrm{Hz}$ waren die Pulsspitzen schmaler und die Nebenmaxima deutlicher ausgeprägt. Bei einer Verringerung der 
+Hochpass-Eckfrequenz auf $0{,}1\mathrm{Hz}$ wurden langsame Veränderungen des Signalniveaus stärker sichtbar. 
+
+
+Abbildung~\ref{fig:log} zeigt die Rohsignale beider Kanäle, das IR-Signal nach der Hochpassfilterung und die bandpassgefilterten 
+Signale beider Kanäle. Nach der Hochpassfilterung schwankt das IR-Signal um null. Durch die anschließende Tiefpassfilterung werden zusätzlich hochfrequente 
+Signalanteile reduziert. Die Pulsschläge erscheinen in den bandpassgefilterten Signalen aufgrund der invertierten Ausgabe als Maxima.
+% Abbildung: Rohdaten und gefilterte Daten aus dem Log-Modus einfügen
 
 \begin{figure}[!htb]
 	\centering
-	\includegraphics[width=\linewidth]{../plots/stage3_vergleich_LP20Hz.png}
-	\caption{Gefilterte Signale bei einer Tiefpass-Eckfrequenz von 6\,Hz (oben) und 20\,Hz (unten)}
-	\label{fig:lp20}
-\end{figure}
-
-\begin{figure}[!htb]
-	\centering
-	\includegraphics[width=\linewidth]{../plots/stage3_vergleich_HP0.1Hz.png}
-	\caption{Gefilterte Signale bei einer Hochpass-Eckfrequenz von 0,6\,Hz (oben) und 0,1\,Hz (unten), unterschiedliche y-Skalen}
-	\label{fig:hp01}
-\end{figure}
-
-Die im Log-Modus aufgezeichneten Roh- und Filterdaten sind in Abbildung~\ref{fig:log} dargestellt. In den Rohdaten ist der Puls einem Gleichanteil von etwa 120\,000 Counts und langsamen Schwankungen überlagert. Nach dem Hochpass schwankt das IR-Signal um null, nach dem Bandpass ist zusätzlich das hochfrequente Rauschen reduziert. Die bandpassgefilterten Signale werden invertiert ausgegeben, sodass ein Pulsschlag als Maximum erscheint.
-
-\begin{figure}[!htb]
-	\centering
-	\includegraphics[width=\linewidth]{../plots/stage3_logmodus.png}
-	\caption{Rohdaten und gefilterte Daten im Log-Modus}
+	\includegraphics[width=\linewidth]{../plots/stage3_logmodus1.png}
+	\caption{Rohdaten und gefilterte Daten}
 	\label{fig:log}
 \end{figure}
 
@@ -457,10 +495,12 @@ Die Unterschiede in der Standardabweichung zwischen den beiden Personen sind nur
 Pro Stromstufe wurden $0{,}7\,\mathrm{s}$ ausgewertet, also bei beispielsweise 77 Schlägen pro Minute weniger als
 eine Pulsperiode. Für wechselnde Messbedingungen ist deshalb eine Anpassung des LED-Stroms an den gemessenen Gleichanteil sinnvoll.
 
-Der Hochpass entfernt den Gleichanteil und dämpft langsame Schwankungen, während der Tiefpass schnelle Störungen abschwächt. 
-Bei einer höheren Tiefpass-Eckfrequenz von $20\,\mathrm{Hz}$ waren die Pulsspitzen und Nebenmaxima stärker ausgeprägt.
-Bei der niedrigeren Hochpass-Eckfrequenz von $0{,}1\,\mathrm{Hz}$ blieb ein langsamer Drift sichtbar.
-% Da die Filtereinstellungen in getrennten Aufnahmen untersucht wurden, lassen sich diese Unterschiede qualitativ vergleichen.
+Der Hochpass unterdrückt den Gleichanteil und dämpft langsame Signalschwankungen, während der Tiefpass schnelle Störungen abschwächt. 
+Bei einer höheren Tiefpass-Eckfrequenz werden mehr hochfrequente Signalanteile durchgelassen, wodurch die Form der Pulssignale weniger stark geglättet wird. 
+Eine niedrigere Hochpass-Eckfrequenz führt dazu, dass langsame Signalveränderungen weniger stark unterdrückt werden.
+Beide Filter sind notwendig, da der pulsierende AC-Anteil im Vergleich zum DC-Anteil sehr klein ist und 
+durch Störsignale überlagert werden kann. Durch die Kombination entsteht ein Bandpass, der pulsbedingte Signalanteile hervorhebt und 
+gleichzeitig unerwünschte Signalanteile unterdrückt.
 
 \subsection{Pulsfrequenz und Sauerstoffsättigung}
 % Bezug zu STAGE 4 und STAGE 5.
@@ -484,9 +524,6 @@ Bei der niedrigeren Hochpass-Eckfrequenz von $0{,}1\,\mathrm{Hz}$ blieb ein lang
 
 \subsection{Bewertung der Rohdaten}
 
-
-\subsection{Bewertung der Rohdaten}
-
 % Aufgabe 3.2
 % Signalqualität, AC/DC-Verhältnis und Störeinflüsse
 
@@ -502,15 +539,15 @@ Ein höherer LED-Strom vergrößert das Signal nur bis zur Sättigung des ADC. I
 
 Die Sättigung begann bei beiden Personen bei einem ähnlichen Strom. Die Standardabweichungen unterschieden sich dagegen deutlich. Dieser Unterschied ist jedoch nur eingeschränkt aussagekräftig, da je Stromstufe lediglich 70 Samples (0,7\,s) ausgewertet werden. Dies ist bei 77\,bpm kürzer als eine Pulsperiode, sodass die Standardabweichung auch davon abhängt, welcher Teil des Pulses erfasst wurde. Für allgemeine Aussagen über Unterschiede zwischen Personen reichen zwei Messungen nicht aus.
 
-\subsection{Bewertung der Filterung}
+%\subsection{Bewertung der Filterung}
 
 % Aufgabe 3.4
 % Notwendigkeit von Hochpass und Tiefpass
 % Auswirkungen der Grenzfrequenzen
 
-Der Hochpass entfernt den großen DC-Anteil und langsame Schwankungen, der Tiefpass reduziert hochfrequentes Rauschen. Beides ist notwendig, da der Puls nur etwa 1\,\% des Gesamtsignals ausmacht. Durch die Reihenschaltung zweier Glieder ist der tatsächliche Durchlassbereich schmaler, als die eingestellten Eckfrequenzen von 0,6 und 6\,Hz vermuten lassen. Eine Herzfrequenz von 77\,bpm (1,3\,Hz) liegt dennoch innerhalb dieses Bereichs.
+%Der Hochpass entfernt den großen DC-Anteil und langsame Schwankungen, der Tiefpass reduziert hochfrequentes Rauschen. Beides ist notwendig, da der Puls nur etwa 1\,\% des Gesamtsignals ausmacht. Durch die Reihenschaltung zweier Glieder ist der tatsächliche Durchlassbereich schmaler, als die eingestellten Eckfrequenzen von 0,6 und 6\,Hz vermuten lassen. Eine Herzfrequenz von 77\,bpm (1,3\,Hz) liegt dennoch innerhalb dieses Bereichs.
 
-Die Erhöhung der Tiefpass-Eckfrequenz auf 20\,Hz lässt mehr hochfrequente Anteile durch, was zu den schmaleren Pulsspitzen und deutlicheren Nebenmaxima passt. Die Drift bei einem Hochpass von 0,1\,Hz lässt sich damit erklären, dass langsame Schwankungen weniger gedämpft werden und das Filter wegen der größeren Zeitkonstante ($RC \approx 1{,}6$\,s statt 0,27\,s) länger zum Einschwingen benötigt. Die Standardeinstellung stellt somit einen Kompromiss zwischen Signalform und Störunterdrückung dar.
+%Die Erhöhung der Tiefpass-Eckfrequenz auf 20\,Hz lässt mehr hochfrequente Anteile durch, was zu den schmaleren Pulsspitzen und deutlicheren Nebenmaxima passt. Die Drift bei einem Hochpass von 0,1\,Hz lässt sich damit erklären, dass langsame Schwankungen weniger gedämpft werden und das Filter wegen der größeren Zeitkonstante ($RC \approx 1{,}6$\,s statt 0,27\,s) länger zum Einschwingen benötigt. Die Standardeinstellung stellt somit einen Kompromiss zwischen Signalform und Störunterdrückung dar.
 
 \subsection{Bewertung der Herzfrequenzmessung}
 
