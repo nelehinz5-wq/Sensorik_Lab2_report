@@ -169,16 +169,16 @@ bestimmt.
 Der I$^2$C-Scanner erkannte den angeschlossenen Sensor
 unter der 7-Bit-Adresse \texttt{0x57}. Der Vergleich mit
 dem Datenblatt ergab eine Übereinstimmung mit den auf
-Seite 5 angegebenen Adressbytes.\cite[S.~5]{max30101_datasheet}.
+Seite 5 angegebenen Adressbytes\cite[S.~5]{max30101_datasheet}.
 
-%notwendig????
 Die unterschiedlichen Darstellungen ergeben sich durch
 das zusätzliche Richtungsbit. Die 7-Bit-Adresse
 \texttt{0x57} wird um eine Bitposition nach links
 verschoben. Mit dem angehängten Bit null entsteht
 \texttt{0xAE} zum Schreiben, mit dem Bit eins
-\texttt{0xAF} zum Lesen. In den anschließenden
-Arduino-Messprogrammen wurde die 7-Bit-Adresse
+\texttt{0xAF} zum Lesen. Die Arduino-I²C-Bibliothek verwendet hingegen 
+die 7-Bit-Adresse, da das Richtungsbit bei der Kommunikation automatisch ergänzt
+wird. In den anschließenden Arduino-Messprogrammen wurde daher die 7-Bit-Adresse 
 \texttt{0x57} verwendet.
 
 \subsection{Untersuchung der Rohdaten}
@@ -395,18 +395,14 @@ Die Messung mit aktivierter AGC ist in Abbildung~\ref{fig:agc} dargestellt. Kurz
 
 \section{Diskussion}
 
-%Absatz notwendig????
 \subsection{Sensoranbindung über I$^2$C}
-% Aufgabe: SET UP THE BOARD
-% Bewertung der Schnittstelle für mehrere Sensoren.
 
-Die I$^2$C-Schnittstelle ermöglicht die Anbindung mehrerer Sensoren über die gemeinsamen Daten- und Taktleitungen SDA und SCL. 
-Dadurch bleibt die Zahl der benötigten Signalleitungen gering. Die Geräte müssen jedoch über unterschiedliche Adressen ansprechbar sein.
+Die I$^2$C-Schnittstelle ermöglicht die Anbindung mehrerer Sensoren über die gemeinsamen Daten- und Taktleitungen SDA und SCL, wodurch nur wenige Signalleitungen benötigt werden. 
+Die Geräte müssen jedoch über unterschiedliche Adressen ansprechbar sein.
 
-Die Adresse des MAX30101 ist fest vorgegeben \cite[S.~26]{max30101_datasheet}.
-Mehrere dieser Sensoren können daher nicht ohne zusätzliche Maßnahmen einzeln am selben Bus angesprochen werden.
-Eine mögliche Lösung ist ein I$^2$C-Multiplexer. Bei einer größeren Sensoranzahl müssen außerdem die gemeinsam genutzte Übertragungskapazität,
-die Buskapazität und geeignete Pull-up-Widerstände berücksichtigt werden \cite[S.~5, 25]{max30101_datasheet}.
+Da die Adresse des MAX30101 fest vorgegeben ist \cite[S.~26]{max30101_datasheet}, können mehrere dieser Sensoren nicht ohne zusätzliche Maßnahmen einzeln am selben Bus angesprochen werden.
+Eine mögliche Lösung ist ein I$^2$C-Multiplexer. Bei einer größeren Sensoranzahl müssen außerdem
+die Buskapazität und geeignete Pull-up-Widerstände berücksichtigt werden, da sie die Signalqualität und Übertragungsgeschwindigkeit beeinflussen können \cite[S.~5, 25]{max30101_datasheet}.
 
 \subsection{Signalqualität, LED-Strom und Filterung}
 % Bezug zu STAGE 1, STAGE 2 und STAGE 3.

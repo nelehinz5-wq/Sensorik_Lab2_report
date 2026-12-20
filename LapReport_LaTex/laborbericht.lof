@@ -1,11 +1,11 @@
 \contentsline {figure}{\numberline {1}{\ignorespaces Rohsignale des roten und infraroten Kanals beim Annähern und Auflegen des Fingers. Die Signalachse ist logarithmisch skaliert.}}{3}{}%
 \contentsline {figure}{\numberline {2}{\ignorespaces Rohsignal mit DC-Anteil (gestrichelt) bei konstantem LED-Strom, oben Rot, unten IR}}{3}{}%
 \contentsline {figure}{\numberline {3}{\ignorespaces Mittelwert (oben) und Standardabweichung (unten) des Signals in Abhängigkeit vom LED-Strom für zwei Personen}}{4}{}%
-\contentsline {figure}{\numberline {4}{\ignorespaces Berechneter Betragsgang der Filterkette für die Standardeinstellung und die beiden Varianten}}{4}{}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Berechneter Betragsgang der Filterkette für die Standardeinstellung und die beiden Varianten}}{5}{}%
 \contentsline {figure}{\numberline {5}{\ignorespaces Gefilterte Signale bei einer Tiefpass-Eckfrequenz von 6\,Hz (oben) und 20\,Hz (unten)}}{5}{}%
-\contentsline {figure}{\numberline {6}{\ignorespaces Gefilterte Signale bei einer Hochpass-Eckfrequenz von 0,6\,Hz (oben) und 0,1\,Hz (unten), unterschiedliche y-Skalen}}{5}{}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Gefilterte Signale bei einer Hochpass-Eckfrequenz von 0,6\,Hz (oben) und 0,1\,Hz (unten), unterschiedliche y-Skalen}}{6}{}%
 \contentsline {figure}{\numberline {7}{\ignorespaces Rohdaten und gefilterte Daten im Log-Modus}}{6}{}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Verlauf der berechneten Herzfrequenz}}{6}{}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Verlauf der berechneten Herzfrequenz}}{7}{}%
 \contentsline {figure}{\numberline {9}{\ignorespaces Herzfrequenz, SpO$_2$, Verhältnis $R$ und Perfusionsindex PI}}{7}{}%
 \contentsline {figure}{\numberline {10}{\ignorespaces $R$, SpO$_2$, DC-Anteil und LED-Strom bei Fingerbewegung und Änderung des LED-Stroms}}{8}{}%
 \contentsline {figure}{\numberline {11}{\ignorespaces Flussdiagramm zur Anpassung des LED-Stroms durch die AGC}}{9}{}%

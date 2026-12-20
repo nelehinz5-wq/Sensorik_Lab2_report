@@ -7,8 +7,8 @@
 \contentsline {subsection}{\numberline {3.2}Untersuchung der Rohdaten}{2}{}%
 \contentsline {subsection}{\numberline {3.3}Einfluss des LED-Stroms auf das Sensorsignal}{3}{}%
 \contentsline {subsection}{\numberline {3.4}Filterung der Messsignale}{4}{}%
-\contentsline {subsection}{\numberline {3.5}Bestimmung der Pulsfrequenz}{5}{}%
-\contentsline {subsection}{\numberline {3.6}Berechnung der Sauerstoffsättigung}{6}{}%
+\contentsline {subsection}{\numberline {3.5}Bestimmung der Pulsfrequenz}{4}{}%
+\contentsline {subsection}{\numberline {3.6}Berechnung der Sauerstoffsättigung}{5}{}%
 \contentsline {subsection}{\numberline {3.7}Adaptive Regelung des LED-Stroms (AGC)}{7}{}%
 \contentsline {section}{\numberline {4}Diskussion}{8}{}%
 \contentsline {subsection}{\numberline {4.1}Sensoranbindung über I$^2$C}{8}{}%

@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex laborbericht"] 1797771179.43011 "laborbericht.aux" "laborbericht.bbl" "laborbericht" 1797771387.53287 0
+["bibtex laborbericht"] 1797773450.74805 "laborbericht.aux" "laborbericht.bbl" "laborbericht" 1797774292.69092 0
   "./IEEEtran.bst" 1797068873 61931 016987d9be15acf51cdd7252d40ecec2 ""
   "./Literatur.bib" 1797087459 1545 857a26e60e80887dfdd17d7aa3196038 ""
-  "laborbericht.aux" 1797771386 7284 9a5b4441e679d41bdef2129c64a53df1 "pdflatex"
+  "laborbericht.aux" 1797774291 7284 001cda65a8366cbca8469d139045888c "pdflatex"
   (generated)
   "laborbericht.bbl"
   "laborbericht.blg"
   (rewritten before read)
-["pdflatex"] 1797771381.79126 "c:/Sensorik_Aktorik_Lab/Sensorik_Lab2_report/LapReport_LaTex/laborbericht.tex" "laborbericht.pdf" "laborbericht" 1797771387.53385 0
+["pdflatex"] 1797774286.84623 "c:/Sensorik_Aktorik_Lab/Sensorik_Lab2_report/LapReport_LaTex/laborbericht.tex" "laborbericht.pdf" "laborbericht" 1797774292.69153 0
   "../plots/stage1_3spalten.png" 1797261103 54710 ded9c3b57755a995bc39817d6197ce6c ""
   "../plots/stage1_ac_dc.png" 1797260912 132693 a608a6a868f2feabd55d8b1711a97a12 ""
   "../plots/stage2_sweep.png" 1797261103 128752 72135aa2cf68b143f7edf374fd078009 ""
@@ -286,15 +286,15 @@
   "C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/pst-xkey.sty" 1656236919 1694 74b0201cd6a70abed294b6332f129c41 ""
   "C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
   "C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/xstring/xstring.sty" 1693735632 123 a302f2c651a95033260db60e51527ae8 ""
-  "c:/Sensorik_Aktorik_Lab/Sensorik_Lab2_report/LapReport_LaTex/laborbericht.tex" 1797771380 31461 8d9cd8b07c6a3665dd69f68ed956dd46 ""
+  "c:/Sensorik_Aktorik_Lab/Sensorik_Lab2_report/LapReport_LaTex/laborbericht.tex" 1797774285 31501 474b04cf523be3e6130f6680cc05a918 ""
   "deckblatt.tex" 1797075022 949 403ebdbcd6f75d872462e6d9b7baea92 ""
   "definitions.tex" 1797771358 9562 fc794abea299232b7ed19cc3a1549d53 ""
-  "laborbericht.aux" 1797771386 7284 9a5b4441e679d41bdef2129c64a53df1 "pdflatex"
-  "laborbericht.bbl" 1797771179 1451 2c9126a108c12f098ef119259ec971d3 "bibtex laborbericht"
-  "laborbericht.lof" 1797771386 1732 8728bb0d0e322a32da0671da14a1231e "pdflatex"
-  "laborbericht.lot" 1797771386 224 57dd8291aeb5e6de9a140c0217ea2c27 "pdflatex"
-  "laborbericht.tex" 1797771380 31461 8d9cd8b07c6a3665dd69f68ed956dd46 ""
-  "laborbericht.toc" 1797771386 2059 88eb9777aae1c9fd92a6af7872413d8c "pdflatex"
+  "laborbericht.aux" 1797774291 7284 001cda65a8366cbca8469d139045888c "pdflatex"
+  "laborbericht.bbl" 1797773451 1451 2c9126a108c12f098ef119259ec971d3 "bibtex laborbericht"
+  "laborbericht.lof" 1797774291 1732 c975286d46ab8f52797993e9278b8654 "pdflatex"
+  "laborbericht.lot" 1797774291 224 57dd8291aeb5e6de9a140c0217ea2c27 "pdflatex"
+  "laborbericht.tex" 1797774285 31501 474b04cf523be3e6130f6680cc05a918 ""
+  "laborbericht.toc" 1797774291 2059 0e426279d9e81354697eff6de382969f "pdflatex"
   (generated)
   "laborbericht.aux"
   "laborbericht.lof"
