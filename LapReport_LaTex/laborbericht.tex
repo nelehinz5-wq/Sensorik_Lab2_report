@@ -101,8 +101,9 @@ Die aufgezeichneten Messdaten wurden anschließend mit Python ausgewertet
 und grafisch dargestellt.
 
 \subsection{Sensorkonfiguration und Messablauf}
-Die in Stage 1 verwendeten Sensoreinstellungen
-sind in Tabelle~\ref{tab:sensoreinstellungen} zusammengefasst.
+Für die Rohdatenerfassung wurde der bereitgestellte Stage1-Code verwendet, der 
+den Sensor konfiguriert und die roten und infraroten PPG-Signale aufnimmt. 
+Die wesentlichen Sensoreinstellungen sind in Tabelle~\ref{tab:sensoreinstellungen} zusammengefasst.
 
 \begin{table}[htbp]
     \centering
@@ -114,28 +115,27 @@ sind in Tabelle~\ref{tab:sensoreinstellungen} zusammengefasst.
         \hline
         Interne Abtastrate & $400\,\mathrm{Hz}$ \\
         Mittelung & Vier Messwerte je Ausgabewert \\
-        Effektive Datenrate & $100\,\mathrm{Hz}$ \\
+        Effektive Ausgaberate & $100\,\mathrm{Hz}$ \\
         Auflösung des ADC & 18 Bit \\
-        ADC-Vollausschlag des Photostroms & $4096\,\mathrm{nA}$ \\
+        ADC-Messbereich (Full Scale) & $4096\,\mathrm{nA}$ \\
         LED-Pulsdauer & $411\,\mu\mathrm{s}$ \\
         LED-Strom beim Programmstart & $6{,}4\,\mathrm{mA}$ je LED \\
+		I²C-Taktfrequenz & $400\,\mathrm{kHz}$ \\
         \hline
     \end{tabular}
 \end{table}
 
-Der Sensor mittelt jeweils vier aufeinanderfolgende Messwerte.
-Dadurch werden schnelle Schwankungen abgeschwächt und die
-Datenrate sinkt von $400$ auf $100$ Messwerte pro Sekunde.
-Die LED-Pulsdauer bestimmt die Auflösung des ADC. Der
-eingestellte ADC-Eingangsbereich legt fest, bis zu welchem
+Der Sensor mittelt jeweils vier aufeinanderfolgende Messwerte. 
+Dadurch wird das Messsignal geglättet und die effektive Ausgaberate von 
+400 auf 100 Messwerte pro Sekunde reduziert. Die LED-Pulsdauer legt fest, 
+über welchen Zeitraum das optische Signal erfasst wird und bestimmt damit die ADC-Auflösung. 
+Der ADC-Messbereich legt fest, bis zu welchem
 Photostrom Signaländerungen erfasst werden können.
 Für die Kommunikation mit dem Sensor ist im Messprogramm
 ein I$^2$C-Takt von $400\,\mathrm{kHz}$ eingestellt.
 
-
-%hier nochmal anschauen?
 Um den Einfluss der Fingerposition zu untersuchen,
-wurde die Lage des Fingers zum Sensor variiert.
+wurde die Lage und der Druck des Fingers auf dem Sensor variiert.
 Die dabei im seriellen Plotter angezeigten Rohsignale
 wurden mit Screenshots dokumentiert. Eine separate
 Messreihe wurde für die Auswertung in der Datei
@@ -143,12 +143,13 @@ Messreihe wurde für die Auswertung in der Datei
 
 Für den Rohdatenplot wurde die Zeit aus dem
 Messwertindex $n$ und dem ersten gespeicherten Index $n_0$
-berechnet:
+berechnet. Dabei wurde die effektive Ausgaberate berücksichtigt:
 \[
     t_n = \frac{n-n_0}{100\,\mathrm{Hz}}.
 \]
-Dadurch bleiben die zeitlichen Abstände zwischen den
-gespeicherten Messwerten erhalten.
+
+Dadurch werden die zeitlichen Abstände zwischen den gespeicherten 
+Messwerten korrekt wiedergegeben.
 
 Das AC/DC-Verhältnis wurde für einen vorhandenen
 Rohdatenabschnitt aus Stage~2 von $4$ bis $12\,\mathrm{s}$
@@ -158,6 +159,7 @@ des Rohsignals im betrachteten Zeitfenster. Der AC-Anteil
 wurde im selben Zeitfenster als Spitze-Spitze-Wert des
 bandpassgefilterten Signals ($0{,}6$ bis $6\,\mathrm{Hz}$)
 bestimmt.
+
 % -------------------------------------------------
 % 3 Messergebnisse
 % -------------------------------------------------
