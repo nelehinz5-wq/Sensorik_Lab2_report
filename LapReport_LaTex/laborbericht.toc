@@ -7,18 +7,18 @@
 \contentsline {subsection}{\numberline {3.2}Untersuchung der Rohdaten}{3}{}%
 \contentsline {subsection}{\numberline {3.3}Einfluss des LED-Stroms auf das Sensorsignal}{4}{}%
 \contentsline {subsection}{\numberline {3.4}Filterung der Messsignale}{4}{}%
-\contentsline {subsection}{\numberline {3.5}Bestimmung der Pulsfrequenz}{6}{}%
-\contentsline {subsection}{\numberline {3.6}Berechnung der Sauerstoffsättigung}{7}{}%
+\contentsline {subsection}{\numberline {3.5}Bestimmung der Pulsfrequenz}{5}{}%
+\contentsline {subsection}{\numberline {3.6}Berechnung der Sauerstoffsättigung}{6}{}%
 \contentsline {subsection}{\numberline {3.7}Adaptive Regelung des LED-Stroms (AGC)}{7}{}%
 \contentsline {section}{\numberline {4}Diskussion}{8}{}%
 \contentsline {subsection}{\numberline {4.1}Sensoranbindung über I$^2$C}{8}{}%
 \contentsline {subsection}{\numberline {4.2}Signalqualität, LED-Strom und Filterung}{8}{}%
-\contentsline {subsection}{\numberline {4.3}Pulsfrequenz und Sauerstoffsättigung}{10}{}%
-\contentsline {subsection}{\numberline {4.4}Adaptive Regelung des LED-Stroms}{10}{}%
-\contentsline {section}{\numberline {5}Diskussion}{11}{}%
-\contentsline {subsection}{\numberline {5.1}Bewertung der Rohdaten}{11}{}%
-\contentsline {subsection}{\numberline {5.2}Bewertung des LED-Stroms}{11}{}%
+\contentsline {subsection}{\numberline {4.3}Pulsfrequenz und Sauerstoffsättigung}{9}{}%
+\contentsline {subsection}{\numberline {4.4}Adaptive Regelung des LED-Stroms}{9}{}%
+\contentsline {section}{\numberline {5}Diskussion}{10}{}%
+\contentsline {subsection}{\numberline {5.1}Bewertung der Rohdaten}{10}{}%
+\contentsline {subsection}{\numberline {5.2}Bewertung des LED-Stroms}{10}{}%
 \contentsline {subsection}{\numberline {5.3}Bewertung der Herzfrequenzmessung}{11}{}%
 \contentsline {subsection}{\numberline {5.4}Bewertung der SpO$_2$-Berechnung}{11}{}%
-\contentsline {subsection}{\numberline {5.5}Bewertung der adaptiven Verstärkungsregelung}{12}{}%
-\contentsline {section}{\numberline {6}Fazit}{12}{}%
+\contentsline {subsection}{\numberline {5.5}Bewertung der adaptiven Verstärkungsregelung}{11}{}%
+\contentsline {section}{\numberline {6}Fazit}{11}{}%
