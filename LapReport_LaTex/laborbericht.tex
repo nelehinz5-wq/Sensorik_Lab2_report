@@ -234,7 +234,7 @@ Zusätzlich wird der Perfusionsindex $PI$ ausgegeben. Er beschreibt das Verhält
 
 %-------------------------------------------------------------------------
 %3.7 Adaptive Regelung
-Für die adaptive Regelung wurde der Stage6-Code verwendet und die AGC mit dem Befehl \texttt{a} aktiviert. Während der Aufzeichnung wurde der Finger vom Sensor genommen und wieder aufgelegt.
+Für die adaptive Regelung wurde der Stage6-Code verwendet und die AGC mit dem seriellen Befehl \texttt{a} aktiviert. Während der Aufzeichnung wurde der Finger vom Sensor genommen und wieder aufgelegt.
 
 % -------------------------------------------------
 % 3 Messergebnisse
@@ -501,7 +501,13 @@ Der DC-Anteil veränderte sich dagegen mit jeder Stromstufe.
 
 % OFFEN: Messung mit geänderten Werten für AGC_LOW und AGC_HIGH ergänzen
 
-Abbildung~\ref{fig:agcfluss} zeigt den Ablauf der Regelung. Liegt der DC-Anteil eines Kanals unter 30\,\% oder über 70\,\% des ADC-Bereichs, wird der Strom so angepasst, dass der DC-Anteil 50\,\% erreichen soll. Innerhalb dieses Bereichs bleibt der Strom unverändert. Bei Rohwerten ab 250\,000 Counts wird der Strom des betroffenen Kanals halbiert. Ohne Finger wird ein Suchstrom von 6,4\,mA verwendet.
+Die AGC überprüft den DC-Anteil des roten und infraroten Kanals. 
+Liegt dieser unter $30\,\%$ oder über $70\,\%$ des ADC-Bereichs, wird der LED-Strom so angepasst, 
+dass der DC-Anteil den Zielwert von $50\,\%$ erreicht.
+Bei Rohwerten ab $250\,000$ Counts wird der Strom des betroffenen Kanals halbiert. 
+Wird kein Finger erkannt, stellt die Regelung einen Suchstrom 
+von $6{,}4\,\mathrm{mA}$ ein.
+Abbildung~\ref{fig:agcfluss} zeigt den Ablauf der Stromanpassung.
 
 \begin{figure}[!htb]
 	\centering
@@ -510,7 +516,16 @@ Abbildung~\ref{fig:agcfluss} zeigt den Ablauf der Regelung. Liegt der DC-Anteil 
 	\label{fig:agcfluss}
 \end{figure}
 
-Die Messung mit aktivierter AGC ist in Abbildung~\ref{fig:agc} dargestellt. Kurz nach 63\,s erhöhte die AGC den Strom auf 17,4\,mA (Rot) und 18,2\,mA (IR), weil der DC-Anteil den zulässigen Bereich verlassen hatte. Unmittelbar danach wurde der Finger als entfernt erkannt und der Strom auf 6,4\,mA zurückgesetzt. Da die Messwerte nur einmal pro Sekunde ausgegeben werden, ist dieser kurze Anstieg in der Abbildung nicht sichtbar. Bei 81\,s wurde der Strom erneut erhöht, auf 13,2\,mA (Rot) und 13,8\,mA (IR), und wegen Sättigung des ADC auf 6,6\,mA und 6,8\,mA halbiert. Danach blieb er konstant, und der DC-Anteil lag mit etwa 133\,000 bis 148\,000 Counts innerhalb der Grenzen. Ab 88\,s wurden SpO$_2$-Werte zwischen 97,6 und 100\,\% ausgegeben.
+Die Messung mit aktivierter AGC ist in Abbildung~\ref{fig:agc} dargestellt. 
+Kurz nach $63\,\mathrm{s}$ erhöhte die AGC den Strom auf $17{,}4\,\mathrm{mA}$ (Rot) 
+und $18{,}2\,\mathrm{mA}$ (IR), da der DC-Anteil den zulässigen Bereich verlassen hatte. 
+Unmittelbar danach wurde der Finger als entfernt erkannt und der Strom auf jeweils $6{,}4\,\mathrm{mA}$ 
+zurückgesetzt. Da die Messwerte nur einmal pro Sekunde ausgegeben werden, ist dieser kurze Anstieg in 
+der Abbildung nicht sichtbar. Bei $81\,\mathrm{s}$ wurde der Strom erneut auf $13{,}2\,\mathrm{mA}$ (Rot) 
+und $13{,}8\,\mathrm{mA}$ (IR) erhöht und aufgrund der ADC-Sättigung anschließend auf $6{,}6\,\mathrm{mA}$ 
+bzw. $6{,}8\,\mathrm{mA}$ halbiert. Danach blieb er konstant und der DC-Anteil lag mit etwa $133,000$ 
+bis $148,000$ Counts innerhalb der Regelgrenzen. Ab $88,\mathrm{s}$ wurden SpO$_2$-Werte zwischen 
+$97{,}6\,\%$ und $100\,\%$ ausgegeben.
 
 \begin{figure}[!htb]
 	\centering
@@ -640,11 +655,18 @@ weitgehend konstant.
 % Verhalten bei Druck- und Bewegungsänderungen
 % Einfluss der AGC-Grenzwerte
 
-% OFFEN: Einfluss von AGC_LOW und AGC_HIGH (bisher keine Messung)
+Die Messung aus Stage 2 zeigte, dass ein zu hoher LED-Strom zur Sättigung des ADC führen kann. Die AGC wirkt dem entgegen, indem sie 
+den LED-Strom automatisch an den DC-Anteil anpasst. Dadurch wird das Signal innerhalb eines geeigneten Messbereichs gehalten.
 
-Nach der letzten Anpassung hielt der DC-Anteil ohne weitere Stromänderung ausreichend Abstand zu den Regelgrenzen und zur Sättigung. Der breite Bereich zwischen 30 und 70\,\% verhindert, dass der Strom bei jeder kleinen Änderung nachgeregelt wird. Dies ist wichtig, da nach jeder Änderung die Filter neu gestartet und Daten von 1,5\,s verworfen werden.
+Der Vorgang bei 81\,s zeigt auch eine Grenze der Regelung. Aus dem Stromverhältnis folgt, dass der DC-Anteil kurzzeitig auf etwa 
+61\,000 bis 64\,000 Counts gefallen war. Die AGC verdoppelte daraufhin den Strom annähernd, was innerhalb derselben Sekunde zur 
+Sättigung führte. Dies deutet auf eine nur kurze Störung des Fingerkontakts hin, auf die die Regelung zunächst zu stark reagierte. 
+Auch das Abheben des Fingers bei 63\,s wurde zunächst als zu schwaches Signal behandelt. In beiden Fällen korrigierte das Programm den 
+Strom selbstständig.
 
-Der Vorgang bei 81\,s zeigt auch eine Grenze der Regelung. Aus dem Stromverhältnis folgt, dass der DC-Anteil kurzzeitig auf etwa 61\,000 bis 64\,000 Counts gefallen war. Die AGC verdoppelte daraufhin den Strom annähernd, was innerhalb derselben Sekunde zur Sättigung führte. Dies deutet auf eine nur kurze Störung des Fingerkontakts hin, auf die die Regelung zunächst zu stark reagierte. Auch das Abheben des Fingers bei 63\,s wurde zunächst als zu schwaches Signal behandelt. In beiden Fällen korrigierte das Programm den Strom selbstständig.
+Die Parameter \texttt{AGC\_LOW} und \texttt{AGC\_HIGH} bestimmen die Grenzen, innerhalb derer der DC-Anteil gehalten werden soll (in unserem Fall der Bereich zwischen 30 und 70\,\%). 
+Ein größerer Abstand zwischen den Grenzwerten führt zu weniger häufigen Anpassungen, während ein engerer Bereich häufigere Eingriffe
+verursacht. Da nach jeder Stromänderung die Filter neu gestartet werden, können zu häufige Anpassungen die Messung beeinträchtigen.
 
 % -------------------------------------------------
 % 5 Fazit
@@ -655,7 +677,6 @@ Der Vorgang bei 81\,s zeigt auch eine Grenze der Regelung. Aus dem Stromverhält
 % Zusammenfassung der wichtigsten Erkenntnisse
 % Beurteilung der Versuchsergebnisse
 % Erreichung der Versuchsziele
-% ENTWURF: bitte prüfen 
 
 Im Versuch wurde die Messkette eines Pulsoximeters vom Rohsignal bis zur Berechnung von Herzfrequenz und SpO$_2$ aufgebaut und untersucht. 
 Der pulsierende AC-Anteil betrug nur 0,71\,\% (Rot) bzw. 1,72\,\% (IR) des Signals, weshalb Fingerkontakt und Bewegung die Messung stark beeinflussen. 
@@ -663,7 +684,6 @@ Das Signal stieg bis etwa 12\,mA nahezu linear mit dem LED-Strom und war darübe
 Die Bandpassfilterung machte den Puls deutlich sichtbar, die berechnete Herzfrequenz war jedoch nicht immer zuverlässig, wie der kurzzeitige Abfall auf etwa die Hälfte zeigte. 
 Die SpO$_2$-Werte reagierten empfindlich auf Bewegungsartefakte und wurden durch die verwendete Kalibriergerade häufig auf 100\,\% begrenzt. 
 Die adaptive Regelung hielt den DC-Anteil nach Störungen selbstständig im vorgesehenen Bereich.
-
 
 % -------------------------------------------------
 % Abbildungs- und Tabellenverzeichnis
