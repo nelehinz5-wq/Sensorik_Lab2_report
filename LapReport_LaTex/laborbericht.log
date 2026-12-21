@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.6)  20 DEC 2026 22:27
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.6)  21 DEC 2026 09:34
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -965,15 +965,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 <../plots/stage1_3spalten.png, id=30, 542.025pt x 216.81pt>
 File: ../plots/stage1_3spalten.png Graphic file (type png)
 <use ../plots/stage1_3spalten.png>
-Package pdftex.def Info: ../plots/stage1_3spalten.png  used on input line 233.
+Package pdftex.def Info: ../plots/stage1_3spalten.png  used on input line 246.
 (pdftex.def)             Requested size: 416.83289pt x 166.73909pt.
 <../plots/stage1_ac_dc.png, id=32, 542.025pt x 274.626pt>
 File: ../plots/stage1_ac_dc.png Graphic file (type png)
 <use ../plots/stage1_ac_dc.png>
-Package pdftex.def Info: ../plots/stage1_ac_dc.png  used on input line 278.
+Package pdftex.def Info: ../plots/stage1_ac_dc.png  used on input line 291.
 (pdftex.def)             Requested size: 416.83289pt x 211.20285pt.
 
-Overfull \hbox (35.34807pt too wide) in paragraph at lines 274--282
+Overfull \hbox (35.34807pt too wide) in paragraph at lines 287--295
 []\OT1/cmss/m/n/10 In Ab-bil-dung 2[] wer-den die Roh-da-ten je-des Ka-nals bei kon-stan-tem LED-Strom dar-ge-stellt. !!!!!!!!!!!!!!!!!!!!!!soll-
  []
 
@@ -981,50 +981,45 @@ Overfull \hbox (35.34807pt too wide) in paragraph at lines 274--282
 <../plots/stage2_sweep.png, id=37, 542.025pt x 317.988pt>
 File: ../plots/stage2_sweep.png Graphic file (type png)
 <use ../plots/stage2_sweep.png>
-Package pdftex.def Info: ../plots/stage2_sweep.png  used on input line 303.
+Package pdftex.def Info: ../plots/stage2_sweep.png  used on input line 316.
 (pdftex.def)             Requested size: 416.83289pt x 244.55067pt.
 
-Underfull \hbox (badness 1303) in paragraph at lines 304--304
+Underfull \hbox (badness 1303) in paragraph at lines 317--317
 []\OT1/cmr/m/n/9 Abbildung 3: |Mit-tel-wert (oben) und Stan-dard-ab-wei-chung (un-ten) des Si-gnals in
  []
 
 <../plots/stage3_bode1.png, id=38, 650.43pt x 346.896pt>
 File: ../plots/stage3_bode1.png Graphic file (type png)
 <use ../plots/stage3_bode1.png>
-Package pdftex.def Info: ../plots/stage3_bode1.png  used on input line 325.
+Package pdftex.def Info: ../plots/stage3_bode1.png  used on input line 338.
 (pdftex.def)             Requested size: 416.83289pt x 222.31438pt.
-<../plots/stage3_logmodus1.png, id=39, 497.4585pt x 404.4711pt>
+[4 <../plots/stage1_ac_dc.png>]
+<../plots/stage3_logmodus1.png, id=44, 497.4585pt x 404.4711pt>
 File: ../plots/stage3_logmodus1.png Graphic file (type png)
 <use ../plots/stage3_logmodus1.png>
-Package pdftex.def Info: ../plots/stage3_logmodus1.png  used on input line 373.
+Package pdftex.def Info: ../plots/stage3_logmodus1.png  used on input line 386.
 (pdftex.def)             Requested size: 416.83289pt x 338.92639pt.
-[4 <../plots/stage1_ac_dc.png>]
-<../plots/stage4_puls.png, id=45, 542.025pt x 180.675pt>
-File: ../plots/stage4_puls.png Graphic file (type png)
-<use ../plots/stage4_puls.png>
-Package pdftex.def Info: ../plots/stage4_puls.png  used on input line 390.
-(pdftex.def)             Requested size: 416.83289pt x 138.94923pt.
  [5 <../plots/stage2_sweep.png> <../plots/stage3_bode1.png>]
-<../plots/stage5_spo2.png, id=52, 542.025pt x 375.804pt>
+<../plots/stage5_spo2.png, id=51, 542.025pt x 375.804pt>
 File: ../plots/stage5_spo2.png Graphic file (type png)
 <use ../plots/stage5_spo2.png>
-Package pdftex.def Info: ../plots/stage5_spo2.png  used on input line 415.
+Package pdftex.def Info: ../plots/stage5_spo2.png  used on input line 442.
 (pdftex.def)             Requested size: 416.83289pt x 289.01445pt.
- [6 <../plots/stage3_logmodus1.png> <../plots/stage4_puls.png>]
-<../plots/stage5_bewegung_led.png, id=58, 542.025pt x 390.258pt>
+ [6 <../plots/stage3_logmodus1.png>]
+<../plots/stage5_bewegung_led.png, id=56, 542.025pt x 390.258pt>
 File: ../plots/stage5_bewegung_led.png Graphic file (type png)
 <use ../plots/stage5_bewegung_led.png>
-Package pdftex.def Info: ../plots/stage5_bewegung_led.png  used on input line 424.
+Package pdftex.def Info: ../plots/stage5_bewegung_led.png  used on input line 451.
 (pdftex.def)             Requested size: 416.83289pt x 300.13037pt.
-<../plots/stage6_agc_flussdiagramm.png, id=59, 542.025pt x 549.252pt>
+<../plots/stage6_agc_flussdiagramm.png, id=57, 542.025pt x 549.252pt>
 File: ../plots/stage6_agc_flussdiagramm.png Graphic file (type png)
 <use ../plots/stage6_agc_flussdiagramm.png>
-Package pdftex.def Info: ../plots/stage6_agc_flussdiagramm.png  used on input line 442.
+Package pdftex.def Info: ../plots/stage6_agc_flussdiagramm.png  used on input line 469.
 (pdftex.def)             Requested size: 375.14705pt x 380.15761pt.
-<../plots/stage6_agc.png, id=60, 542.025pt x 390.258pt>
+<../plots/stage6_agc.png, id=58, 542.025pt x 390.258pt>
 File: ../plots/stage6_agc.png Graphic file (type png)
 <use ../plots/stage6_agc.png>
-Package pdftex.def Info: ../plots/stage6_agc.png  used on input line 451.
+Package pdftex.def Info: ../plots/stage6_agc.png  used on input line 478.
 (pdftex.def)             Requested size: 416.83289pt x 300.13037pt.
  [7 <../plots/stage5_spo2.png>] [8 <../plots/stage5_bewegung_led.png>] [9 <../plots/stage6_agc_flussdiagramm.png>] [10 <../plots/stage6_agc.png>] [11] (laborbericht.lof)
 \tf@lof=\write7
@@ -1047,17 +1042,17 @@ LaTeX Warning: There were multiply-defined labels.
 
  ) 
 Here is how much of TeX's memory you used:
- 36719 strings out of 467392
- 906611 string characters out of 5405639
+ 36711 strings out of 467392
+ 906385 string characters out of 5405639
  1489183 words of memory out of 5000000
- 65392 multiletter control sequences out of 15000+600000
+ 65384 multiletter control sequences out of 15000+600000
  640544 words of font info for 89 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 138i,12n,139p,877b,580s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 138i,13n,139p,877b,580s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1000.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcss1000.pk><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsl10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmss10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on laborbericht.pdf (14 pages, 1324530 bytes).
+Output written on laborbericht.pdf (14 pages, 1284233 bytes).
 PDF statistics:
- 152 PDF objects out of 1000 (max. 8388607)
+ 150 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 63 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 58 words of extra memory for PDF output out of 10000 (max. 10000000)
 

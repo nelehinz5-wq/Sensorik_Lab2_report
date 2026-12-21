@@ -188,6 +188,19 @@ gefiltert. Im nächsten Schritt wurden die Eckfrequenzen einzeln verändert. Daz
 auf $20\,\mathrm{Hz}$ und anschließend wieder auf $6\,\mathrm{Hz}$ eingestellt. Danach wurde die 
 Hochpass-Eckfrequenz auf $0{,}1\,\mathrm{Hz}$ geändert und anschließend wieder zurückgesetzt. 
 
+%------------------------------------PULSBERECHNUNG ÜBERGANG (weiß nicht ob wir das hier auch schon schreiben wollen)
+%3.5 Pulsberechnung
+Für die Pulserkennung wurde der Stage4-Code verwendet.
+Die Herzfrequenz wird aus den Zeitintervallen zwischen den erkannten Pulsschlägen bestimmt. 
+Dabei werden fünf Schlagabstände auf Ausreißer geprüft und die 
+gültigen Werte gemittelt:
+\[
+HR = \frac{60}{\overline{\Delta t}_{\mathrm{g"ultig}}}\,\mathrm{bpm}
+\]
+Dabei bezeichnet $\overline{\Delta t}_{\mathrm{g"ultig}}$ den Mittelwert der 
+berücksichtigten Schlagabstände in Sekunden. 
+Die Messung wurde anschließend mit einem Referenz-Pulsoxymeter verglichen.
+
 % -------------------------------------------------
 % 3 Messergebnisse
 % -------------------------------------------------
@@ -381,16 +394,31 @@ Signalanteile reduziert. Die Pulsschläge erscheinen in den bandpassgefilterten 
 % Berechnete Herzfrequenz
 % Vergleich mit Referenzmessung
 
-% OFFEN: Vergleich mit Referenzpuls ergänzen (Wert eintragen, auch im Notebook)
+% OFFEN: Vergleich mit Referenzpuls ergänzen (Wert eintragen, auch im Notebook) => HABEN WIR NUR GESCHAUT OB ES ÜBEREINSTIMMT!!!!
+% !!! WÜRDE MICH NICHT AUF FIXEN WERT FESTLEGEN => reinteheoretisch keine Grafik, dass ist es ja egal?
 
-Abbildung~\ref{fig:puls} zeigt die berechnete Herzfrequenz. Der erste gültige Wert wurde 37\,s nach dem Start ausgegeben, etwa 6\,s nach der Erkennung des Fingers. Bis 71\,s lagen die Werte zwischen 66 und 83\,bpm. Von 72 bis 75\,s sank die Anzeige auf 41 bis 44\,bpm und betrug ab 76\,s wieder 77\,bpm. Während dieses Einbruchs meldete das Programm durchgehend den Status \cmd{OK}, der LED-Strom blieb bei 6,4\,mA und es wurde kein Entfernen des Fingers protokolliert.
+%Abbildung~\ref{fig:puls} zeigt die berechnete Herzfrequenz. Der erste gültige Wert wurde 
+%37\,s nach dem Start ausgegeben, etwa 6\,s nach der Erkennung des Fingers. Bis 71\,s lagen 
+%die Werte zwischen 66 und 83\,bpm. Von 72 bis 75\,s sank die Anzeige auf 41 bis 44\,bpm und 
+%betrug ab 76\,s wieder 77\,bpm. Während dieses Einbruchs meldete das Programm durchgehend den
+%Status \cmd{OK}, der LED-Strom blieb bei 6,4\,mA und es wurde kein Entfernen des Fingers 
+%protokolliert.
 
-\begin{figure}[!htb]
-	\centering
-	\includegraphics[width=\linewidth]{../plots/stage4_puls.png}
-	\caption{Verlauf der berechneten Herzfrequenz}
-	\label{fig:puls}
-\end{figure}
+Die Herzfrequenzmessung ergab in den überwiegend stabilen Messabschnitten Werte zwischen 
+$66$ und $83\,\mathrm{bpm}$. Der erste gültige Messwert wurde etwa $37\,\mathrm{s}$ nach Messbeginn
+ausgegeben. Beim Vergleich mit dem Referenz-Pulsoxymeter zeigte sich eine 
+weitgehende Übereinstimmung der angezeigten Werte. Zwischen $72$ und $75\,\mathrm{s}$ sank die
+Anzeige kurzzeitig auf $41$ bis $44\,\mathrm{bpm}$.
+
+
+% GRAFIK NICHT ERFORDERLICH? könnte man weglassen, laut Chat ist unsere Grafik nicht gut
+
+%\begin{figure}[!htb]
+%	\centering
+%	\includegraphics[width=\linewidth]{../plots/stage4_puls.png}
+%	\caption{Verlauf der berechneten Herzfrequenz}
+%	\label{fig:puls}
+%\end{figure}
 
 \subsection{Berechnung der Sauerstoffsättigung}
 
@@ -490,7 +518,7 @@ Die Unterschiede in der Standardabweichung zwischen den beiden Personen sind nur
 Pro Stromstufe wurden $0{,}7\,\mathrm{s}$ ausgewertet, also bei beispielsweise 77 Schlägen pro Minute weniger als
 eine Pulsperiode. Für wechselnde Messbedingungen ist deshalb eine Anpassung des LED-Stroms an den gemessenen Gleichanteil sinnvoll.
 
-Der Hochpass unterdrückt den Gleichanteil und dämpft langsame Signalschwankungen, während der Tiefpass schnelle Störungen abschwächt. 
+Der Hochpassfilter unterdrückt den Gleichanteil und dämpft langsame Signalschwankungen, während der Tiefpass schnelle Störungen abschwächt. 
 Bei einer höheren Tiefpass-Eckfrequenz werden mehr hochfrequente Signalanteile durchgelassen, wodurch die Form der Pulssignale weniger stark geglättet wird. 
 Eine niedrigere Hochpass-Eckfrequenz führt dazu, dass langsame Signalveränderungen weniger stark unterdrückt werden.
 Beide Filter sind notwendig, da der pulsierende AC-Anteil im Vergleich zum DC-Anteil sehr klein ist und 
@@ -503,6 +531,8 @@ gleichzeitig unerwünschte Signalanteile unterdrückt.
 % Plausibilität der ermittelten Werte beurteilen.
 % Gegebenenfalls mit Referenzwerten vergleichen.
 % Fehlerquellen und Grenzen der Berechnung diskutieren.
+
+
 
 \subsection{Adaptive Regelung des LED-Stroms}
 % Bezug zu ADAPTIVE GAIN CONTROL.
