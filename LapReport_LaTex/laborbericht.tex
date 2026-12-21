@@ -192,10 +192,13 @@ gefiltert. Im nächsten Schritt wurden die Eckfrequenzen einzeln verändert. Daz
 auf $20\,\mathrm{Hz}$ und anschließend wieder auf $6\,\mathrm{Hz}$ eingestellt. Danach wurde die 
 Hochpass-Eckfrequenz auf $0{,}1\,\mathrm{Hz}$ geändert und anschließend wieder zurückgesetzt. 
 
+Mit dem seriellen Befehl \texttt{m} wurde in den Log-Modus gewechselt, in dem die Rohdaten und die gefilterten Signale mit $100\,\mathrm{Hz}$ ausgegeben werden.
+
 %------------------------------------PULSBERECHNUNG ÜBERGANG (weiß nicht ob wir das hier auch schon schreiben wollen)
 %3.5 Pulsberechnung
-Für die Pulserkennung wurde der Stage4-Code verwendet.
-Die Herzfrequenz wird aus den Zeitintervallen zwischen den erkannten Pulsschlägen bestimmt. 
+Für die Pulserkennung wurde der Stage4-Code verwendet. 
+Die Herzfrequenz wurde nach dem Auflegen des Fingers über die Textausgabe einmal pro Sekunde aufgezeichnet.
+Zur anschließenden Bestimmung werden die Zeitintervalle zwischen den erkannten Pulsschlägen betrachtet. 
 Dabei werden fünf Schlagabstände auf Ausreißer geprüft und die 
 gültigen Werte gemittelt:
 \[
@@ -204,6 +207,10 @@ HR = \frac{60}{\overline{\Delta t}_{\mathrm{g"ultig}}}\,\mathrm{bpm}
 Dabei bezeichnet $\overline{\Delta t}_{\mathrm{g"ultig}}$ den Mittelwert der 
 berücksichtigten Schlagabstände in Sekunden. 
 Die Messung wurde anschließend mit einem Referenz-Pulsoxymeter verglichen.
+
+Mit dem Stage5-Code wurden Herzfrequenz, SpO$_2$, das Verhältnis $R$ und der Perfusionsindex PI zunächst bei ruhig aufgelegtem Finger aufgezeichnet. 
+In einer zweiten Messung wurde der Finger auf dem Sensor bewegt und der LED-Strom über die seriellen Befehle in Schritten von $1\,\mathrm{mA}$ verändert.
+Für die adaptive Regelung wurde der Stage6-Code verwendet und die AGC mit dem Befehl \texttt{a} aktiviert. Während der Aufzeichnung wurde der Finger vom Sensor genommen und wieder aufgelegt.
 
 % -------------------------------------------------
 % 3 Messergebnisse
@@ -251,10 +258,10 @@ sank das Signal auf wenige tausend Counts und fiel beim weiteren Entfernen weite
 % OFFEN: Beobachtung bei verändertem Anpressdruck ergänzen oder "und der Druck" im Messablauf streichen
 
 \begin{figure}[!htb]
-	\centering
-	\includegraphics[width=\linewidth]{../plots/stage1_3spalten.png}
-	\caption{Rohsignale des roten und infraroten Kanals beim Annähern und Auflegen des Fingers. Die Signalachse ist logarithmisch skaliert.}
-	\label{fig:rohdaten}
+    \centering
+    \includegraphics[width=\linewidth]{../plots/stage1_3spalten.png}
+    \caption{Rohsignale des roten und infraroten Kanals beim Annähern und Auflegen des Fingers. Die Signalachse ist logarithmisch skaliert.}
+    \label{fig:rohdaten}
 \end{figure}
 
 Wie im Abschnitt zum Messablauf beschrieben, wurde für die AC/DC-Auswertung die Stage-2-Aufnahme herangezogen. 
@@ -281,10 +288,10 @@ Die Abweichung zum AC/DC-Verhältnis liegt damit unter 0,03 Prozentpunkten, soda
 
 In Abbildung~\ref{fig:acdc} werden die Rohdaten jedes Kanals bei konstantem LED-Strom dargestellt.
 \begin{figure}[!htb]
-	\centering
-	\includegraphics[width=\linewidth]{../plots/stage1_ac_dc.png}
-	\caption{Rohsignal mit DC-Anteil (gestrichelt) bei konstantem LED-Strom, oben Rot, unten IR}
-	\label{fig:acdc}
+    \centering
+    \includegraphics[width=\linewidth]{../plots/stage1_ac_dc.png}
+    \caption{Rohsignal mit DC-Anteil (gestrichelt) bei konstantem LED-Strom, oben Rot, unten IR}
+    \label{fig:acdc}
 \end{figure}
 
 
@@ -394,7 +401,7 @@ Signalanteile reduziert. Die Pulsschläge erscheinen in den bandpassgefilterten 
 % Vergleich mit Referenzmessung
 
 % OFFEN: Vergleich mit Referenzpuls ergänzen (Wert eintragen, auch im Notebook) => HABEN WIR NUR GESCHAUT OB ES ÜBEREINSTIMMT!!!!
-% !!! WÜRDE MICH NICHT AUF FIXEN WERT FESTLEGEN => reinteheoretisch keine Grafik, dass ist es ja egal?
+% !!! WÜRDE MICH NICHT AUF FIXEN WERT FESTLEGEN => reinteheoretisch keine Grafik, dann ist es ja egal?
 
 %Abbildung~\ref{fig:puls} zeigt die berechnete Herzfrequenz. Der erste gültige Wert wurde 
 %37\,s nach dem Start ausgegeben, etwa 6\,s nach der Erkennung des Fingers. Bis 71\,s lagen 
