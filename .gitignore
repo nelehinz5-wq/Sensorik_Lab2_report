@@ -8,3 +8,17 @@ wheels/
 
 # Virtual environments
 .venv
+
+# LaTeX-Hilfsdateien (werden beim Kompilieren neu erzeugt)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.synctex(busy)
