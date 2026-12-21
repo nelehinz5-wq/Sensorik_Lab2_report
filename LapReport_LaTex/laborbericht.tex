@@ -182,7 +182,6 @@ AC_{\mathrm{Anteil}}[\%] =
 Theoretisch ist diese Größe nicht notwendig. Das Rohsignal schwankt um den DC-Anteil, sodass dieser bereits dem mittleren Gesamtsignal entspricht. 
 Da der AC-Anteil zudem sehr klein gegenüber dem DC-Anteil ist, unterscheiden sich beide Verhältnisse nur geringfügig.
 
-
 %------------------------------------FILTERUNG ÜBERGANG (anpassen eventuell) ---------------------------------------------
 %Filterung der Messsignale - Aufgabe 3.4 Filterung
 
@@ -208,8 +207,33 @@ Dabei bezeichnet $\overline{\Delta t}_{\mathrm{g"ultig}}$ den Mittelwert der
 berücksichtigten Schlagabstände in Sekunden. 
 Die Messung wurde anschließend mit einem Referenz-Pulsoxymeter verglichen.
 
-Mit dem Stage5-Code wurden Herzfrequenz, SpO$_2$, das Verhältnis $R$ und der Perfusionsindex PI zunächst bei ruhig aufgelegtem Finger aufgezeichnet. 
-In einer zweiten Messung wurde der Finger auf dem Sensor bewegt und der LED-Strom über die seriellen Befehle in Schritten von $1\,\mathrm{mA}$ verändert.
+%-------------------------------------------------------------------------
+%3.6 Berechnung der Sauerstoffsättigung
+
+Mit dem Stage5-Code wurden zunächst über einen Zeitraum von etwa $30\,\mathrm{s}$ bei ruhig aufgelegtem Finger die Herzfrequenz, die Sauerstoffsättigung $SpO_2$, 
+das Verhältnis $R$ und der Perfusionsindex $PI$ aufgezeichnet.
+In einer zweiten Messung wurde der Finger auf dem Sensor bewegt und anschließend der LED-Strom über die seriellen Befehle schrittweise 
+um jeweils $1\,\mathrm{mA}$ verändert.
+
+
+Die Sauerstoffsättigung wird anhand des Verhältnisses $R$ der AC/DC-Anteile beider Kanäle berechnet. 
+Dafür verwendet der Code folgende Kalibrierfunktion zweiter Ordnung:
+
+\begin{equation}
+SpO_2 = A \cdot R^2 + B \cdot R + C
+\end{equation}
+
+Im verwendeten Code sind die Koeffizienten $A=0$, $B=-25$ und $C=110$ eingestellt. Da der quadratische Koeffizient null ist, ergibt sich eine lineare Beziehung:
+
+\begin{equation}
+SpO_2 = 110 - 25 \cdot R
+\label{eq:spo2}
+\end{equation}
+
+Zusätzlich wird der Perfusionsindex $PI$ ausgegeben. Er beschreibt das Verhältnis des pulsierenden AC-Anteils zum nicht pulsierenden DC-Anteil.
+
+%-------------------------------------------------------------------------
+%3.7 Adaptive Regelung
 Für die adaptive Regelung wurde der Stage6-Code verwendet und die AGC mit dem Befehl \texttt{a} aktiviert. Während der Aufzeichnung wurde der Finger vom Sensor genommen und wieder aufgelegt.
 
 % -------------------------------------------------
@@ -435,14 +459,16 @@ den Status \cmd{OK}.
 
 % OFFEN: Vergleich mit Referenzgerät (SpO2 und Puls) ergänzen
 
-Die Codevorlage berechnet die Sauerstoffsättigung aus dem Verhältnis $R$ der auf den DC-Anteil bezogenen AC-Anteile beider Kanäle:
-\begin{equation}
-	R = \frac{\mathrm{AC_{Rot}}/\mathrm{DC_{Rot}}}{\mathrm{AC_{IR}}/\mathrm{DC_{IR}}}, \qquad \mathrm{SpO_2} = 110 - 25 \cdot R
-	\label{eq:spo2}
-\end{equation}
-Die Kalibrierkurve ist somit eine lineare Gleichung. Ein quadratischer Term ist im Code vorgesehen, sein Koeffizient ist jedoch null. Das Ergebnis wird auf 0 bis 100\,\% begrenzt.
+%FORMELN HABE ICH IN MESSABLAUF REIN; EVENTUELL ÄNDERN; wir haben aber in ergebnisse nie rechnungen dargestellt.
+%Die Codevorlage berechnet die Sauerstoffsättigung aus dem Verhältnis $R$ der auf den DC-Anteil bezogenen AC-Anteile beider Kanäle:
+%\begin{equation}
+%	R = \frac{\mathrm{AC_{Rot}}/\mathrm{DC_{Rot}}}{\mathrm{AC_{IR}}/\mathrm{DC_{IR}}}, \qquad \mathrm{SpO_2} = 110 - 25 \cdot R
+%	\label{eq:spo2}
+%\end{equation}
+%Die Kalibrierkurve ist somit eine lineare Gleichung. Ein quadratischer Term ist im Code vorgesehen, sein Koeffizient ist jedoch null. Das Ergebnis wird auf 0 bis 100\,\% begrenzt.
 
-Abbildung~\ref{fig:spo2} zeigt die gültigen Messwerte von 16 bis 63\,s. Die Herzfrequenz lag zwischen 67 und 80\,bpm, $R$ zwischen 0,26 und 0,53 und der Perfusionsindex PI zwischen 0,13 und 0,29\,\%. Für SpO$_2$ ergaben sich 96,7 bis 100\,\%, wobei 35 der 48 Werte genau 100\,\% betrugen.
+Abbildung~\ref{fig:spo2} zeigt die gültigen Messwerte von 16 bis 63\,s. Die Herzfrequenz lag zwischen 67 und 80\,bpm, $R$ zwischen 0,26 und 0,53 und der Perfusionsindex PI zwischen 0,13 und 0,29\,\%. 
+Für SpO$_2$ ergaben sich 96,7 bis 100\,\%, wobei 35 der 48 Werte genau 100\,\% betrugen.
 
 \begin{figure}[!htb]
 	\centering
@@ -451,7 +477,10 @@ Abbildung~\ref{fig:spo2} zeigt die gültigen Messwerte von 16 bis 63\,s. Die Her
 	\label{fig:spo2}
 \end{figure}
 
-In einer weiteren Messung wurden der Finger bewegt und der LED-Strom verändert (Abbildung~\ref{fig:bewegung}). In den ersten Sekunden lag $R$ zwischen 0,32 und 0,39. Danach traten starke Schwankungen auf: $R$ stieg bis auf 1,17, und SpO$_2$ sank gleichzeitig bis auf 80,9\,\%. In ruhigen Abschnitten nach Änderungen des LED-Stroms lag $R$ wieder in einem ähnlichen Bereich wie zu Beginn, bei 7,4\,mA je LED zwischen 0,38 und 0,43 (84 bis 89\,s) und bei 8,4\,mA (Rot) und 7,4\,mA (IR) zwischen 0,34 und 0,38 (145 bis 149\,s). Der DC-Anteil änderte sich dagegen mit jeder Stromstufe.
+In einer weiteren Messung wurden der Finger bewegt und der LED-Strom verändert (Abbildung~\ref{fig:bewegung}). In den ersten Sekunden lag $R$ zwischen 0,32 und 0,39. 
+Danach traten starke Schwankungen auf: $R$ stieg bis auf 1,17, und SpO$_2$ sank gleichzeitig bis auf 80,9\,\%. In ruhigen Abschnitten nach Änderungen des LED-Stroms lag $R$ wieder in 
+einem ähnlichen Bereich wie zu Beginn, bei 7,4\,mA je LED zwischen 0,38 und 0,43 (84 bis 89\,s) und bei 8,4\,mA (Rot) und 7,4\,mA (IR) zwischen 0,34 und 0,38 (145 bis 149\,s). 
+Der DC-Anteil änderte sich dagegen mit jeder Stromstufe.
 
 \begin{figure}[!htb]
 	\centering
@@ -459,6 +488,7 @@ In einer weiteren Messung wurden der Finger bewegt und der LED-Strom verändert 
 	\caption{$R$, SpO$_2$, DC-Anteil und LED-Strom bei Fingerbewegung und Änderung des LED-Stroms}
 	\label{fig:bewegung}
 \end{figure}
+
 
 \subsection{Adaptive Regelung des LED-Stroms (AGC)}
 
