@@ -414,8 +414,8 @@ Die Herzfrequenzmessung ergab in den überwiegend stabilen Messabschnitten Werte
 $66$ und $83\,\mathrm{bpm}$. Der erste gültige Messwert wurde etwa $37\,\mathrm{s}$ nach Messbeginn
 ausgegeben. Beim Vergleich mit dem Referenz-Pulsoxymeter zeigte sich eine 
 weitgehende Übereinstimmung der angezeigten Werte. Zwischen $72$ und $75\,\mathrm{s}$ sank die
-Anzeige kurzzeitig auf $41$ bis $44\,\mathrm{bpm}$.
-
+Anzeige kurzzeitig auf $41$ bis $44\,\mathrm{bpm}$. Das Programm meldete auch während des Abfalls
+den Status \cmd{OK}.
 
 % GRAFIK NICHT ERFORDERLICH? könnte man weglassen, laut Chat ist unsere Grafik nicht gut
 
@@ -544,16 +544,35 @@ gleichzeitig unerwünschte Signalanteile unterdrückt.
 % Dicrotic Notch und Pulserkennung
 % Medianbildung gegenüber Mittelwert
 
-% OFFEN: Genauigkeit gegenüber Referenz und Dicrotic Notch (mit Quelle) ergänzen
+Die Pulserkennung verwendet eine adaptive Schwelle, die bei 50\,\% der erkannten 
+Pulsspitzen liegt und sich mit einer Zeitkonstante von etwa $2\,\mathrm{s}$ an Änderungen der
+Pulsamplitude anpasst. 
+Eine Mindestschwelle von 0,05\,\% des DC-Anteils verhindert, dass Rauschen 
+als Puls erkannt wird. 
+Nach einem erkannten Schlag wird für 300\,ms kein weiterer akzeptiert (Refraktärzeit).
+Außerdem werden nur Schlagabstände zwischen $300$ und $2000,\mathrm{ms}$ (entsprechend $30$ 
+bis $200,\mathrm{bpm}$) berücksichtigt um unplausible Abstände auszuschließen.
+Die Refraktärzeit verhindert, dass ein Nebenmaximum innerhalb derselben Pulsperiode
+als zusätzlicher Schlag gezählt wird.
+Zusätzlich wird eine Zeitgrenze von $4\,\mathrm{s}$ festgelegt. 
+Wird innerhalb dieser Zeit kein neuer Pulsschlag erkannt, wird der Herzfrequenzwert als ungültig angezeigt.
 
-Die Pulserkennung arbeitet mit einer adaptiven Schwelle von 50\,\% einer Hüllkurve der Pulsspitzen, die mit einer Zeitkonstante von etwa 2\,s abklingt. 
-Damit passt sich die Schwelle an Änderungen der Pulsamplitude an. Eine Mindestschwelle von 0,05\,\% des DC-Anteils verhindert, dass Rauschen als Puls erkannt wird. 
-Nach einem erkannten Schlag wird für 300\,ms kein weiterer akzeptiert (Refraktärzeit), und nur Schlagabstände zwischen 300 und 2000\,ms, entsprechend 200 bis 30\,bpm, werden verwendet. 
-Die Refraktärzeit verhindert, dass ein Nebenmaximum innerhalb derselben Pulsperiode als zusätzlicher Schlag gezählt wird.
+Der kurzzeitige Abfall der Herzfrequenz zwischen $72$ und $75\,\mathrm{s}$ könnte darauf 
+zurückzuführen sein, dass einzelne Pulsschläge nicht erkannt wurden und sich dadurch die 
+gemessenen Schlagabstände verdoppelten. Da das Rohsignal während der Messung nicht aufgezeichnet
+wurde, lässt sich das jedoch nicht nachweisen. Der Status \cmd{OK} ist daher keine Garantie 
+für einen korrekten Messwert.
 
-Die Werte zwischen 72 und 75\,s entsprechen etwa der Hälfte der Herzfrequenz unmittelbar davor und danach. Eine plausible Erklärung ist, dass einzelne Pulsschläge nicht erkannt wurden und sich dadurch die gemessenen Schlagabstände verdoppelten. Nachweisen lässt sich dies nicht, da das Rohsignal dieser Messung nicht aufgezeichnet wurde. Der Status \cmd{OK} ist demnach keine Garantie für einen korrekten Messwert.
+Die \quotedblbase dicrotic notch\textquotedblleft {} ist eine kleine Einkerbung im absteigenden Teil der Pulswelle nach dem 
+höchsten Punkt. Sie entsteht im Zusammenhang mit dem Schließen der Aortenklappe und 
+markiert den Übergang von der Systole zur Diastole. Darauf kann eine weitere 
+kleine Spitze folgen \cite{dicrotic_notch}, die vom Stage4-Code fälschlicherweise als zusätzlicher Herzschlag erkannt werden könnte. 
+Die Refraktärzeit von $300\,\mathrm{ms}$ verhindert solche Doppelerkennungen, sofern die zusätzliche Spitze innerhalb dieses Zeitraums auftritt.
 
-Das Programm bildet den Median der letzten fünf Schlagabstände und mittelt anschließend alle Abstände, die höchstens 20\,\% davon abweichen. Gegenüber einem reinen Mittelwert haben einzelne Ausreißer dadurch keinen Einfluss auf das Ergebnis. Sind jedoch mindestens drei der fünf Abstände fehlerhaft, folgt auch der Median den falschen Werten.
+Das Programm bildet den Median der letzten fünf Schlagabstände und mittelt anschließend alle 
+Abstände, die höchstens 20\,\% davon abweichen. Gegenüber einem reinen Mittelwert haben 
+einzelne Ausreißer dadurch keinen Einfluss auf das Ergebnis. Sind jedoch mindestens drei der 
+fünf Abstände fehlerhaft, folgt auch der Median den falschen Werten.
 
 \subsection{Sauerstoffsättigung}
 
