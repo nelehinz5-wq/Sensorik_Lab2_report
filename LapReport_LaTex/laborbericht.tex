@@ -217,7 +217,7 @@ um jeweils $1\,\mathrm{mA}$ verändert.
 
 
 Die Sauerstoffsättigung wird anhand des Verhältnisses $R$ der AC/DC-Anteile beider Kanäle berechnet. 
-Dafür verwendet der Code folgende Kalibrierfunktion zweiter Ordnung:
+Dafür verwendet der Code folgende Polynomfunktion zweiter Ordnung:
 
 \begin{equation}
 SpO_2 = A \cdot R^2 + B \cdot R + C
@@ -467,13 +467,13 @@ den Status \cmd{OK}.
 %\end{equation}
 %Die Kalibrierkurve ist somit eine lineare Gleichung. Ein quadratischer Term ist im Code vorgesehen, sein Koeffizient ist jedoch null. Das Ergebnis wird auf 0 bis 100\,\% begrenzt.
 
-Abbildung~\ref{fig:spo2} zeigt die gültigen Messwerte von 16 bis 63\,s. Die Herzfrequenz lag zwischen 67 und 80\,bpm, $R$ zwischen 0,26 und 0,53 und der Perfusionsindex PI zwischen 0,13 und 0,29\,\%. 
+Abbildung~\ref{fig:spo2} zeigt die gültigen Messwerte über 30\,s. Die Herzfrequenz lag zwischen 67 und 80\,bpm, $R$ zwischen 0,31 und 0,53 und der Perfusionsindex PI zwischen 0,13 und 0,29\,\%. 
 Für SpO$_2$ ergaben sich 96,7 bis 100\,\%, wobei 35 der 48 Werte genau 100\,\% betrugen.
 
 \begin{figure}[!htb]
 	\centering
-	\includegraphics[width=\linewidth]{../plots/stage5_spo2.png}
-	\caption{Herzfrequenz, SpO$_2$, Verhältnis $R$ und Perfusionsindex PI}
+	\includegraphics[width=\linewidth]{../plots/stage5_spo22.png}
+	\caption{Herzfrequenz, SpO$_2$, Verhältnis $R$ und Perfusionsindex PI bei ruhigem Fingerkontakt}
 	\label{fig:spo2}
 \end{figure}
 
