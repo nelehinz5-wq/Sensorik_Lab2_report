@@ -275,7 +275,7 @@ zwischen etwa $2{,}4$ und $2{,}5\,\mathrm{s}$ stiegen beide
 Signale deutlich an und blieben anschließend auf einem
 höheren Niveau.
 
-Die Screenshots aus dem seriellen Plotter zeigen dasselbe Verhalten.
+% Die Screenshots aus dem seriellen Plotter zeigen dasselbe Verhalten.
 Bei aufgelegtem Finger lag das Signal auf einem hohen, nahezu konstanten Niveau 
 von etwa 122\,000 (Rot) und 128\,000 Counts (IR). Wurde der Finger in etwa 3\,cm Abstand über den Sensor gehalten, 
 sank das Signal auf wenige tausend Counts und fiel beim weiteren Entfernen weiter ab. Ohne Finger war es mit etwa 800 (Rot) und 430 Counts (IR) am geringsten.
@@ -523,8 +523,8 @@ Unmittelbar danach wurde der Finger als entfernt erkannt und der Strom auf jewei
 zurückgesetzt. Da die Messwerte nur einmal pro Sekunde ausgegeben werden, ist dieser kurze Anstieg in 
 der Abbildung nicht sichtbar. Bei $81\,\mathrm{s}$ wurde der Strom erneut auf $13{,}2\,\mathrm{mA}$ (Rot) 
 und $13{,}8\,\mathrm{mA}$ (IR) erhöht und aufgrund der ADC-Sättigung anschließend auf $6{,}6\,\mathrm{mA}$ 
-bzw. $6{,}8\,\mathrm{mA}$ halbiert. Danach blieb er konstant und der DC-Anteil lag mit etwa $133,000$ 
-bis $148,000$ Counts innerhalb der Regelgrenzen. Ab $88,\mathrm{s}$ wurden SpO$_2$-Werte zwischen 
+bzw. $6{,}8\,\mathrm{mA}$ halbiert. Danach blieb er konstant und der DC-Anteil lag mit etwa $133\,000$ 
+bis $148\,000$ Counts innerhalb der Regelgrenzen. Ab $88\,\mathrm{s}$ wurden SpO$_2$-Werte zwischen 
 $97{,}6\,\%$ und $100\,\%$ ausgegeben.
 
 \begin{figure}[!htb]
@@ -597,8 +597,8 @@ Pulsamplitude anpasst.
 Eine Mindestschwelle von 0,05\,\% des DC-Anteils verhindert, dass Rauschen 
 als Puls erkannt wird. 
 Nach einem erkannten Schlag wird für 300\,ms kein weiterer akzeptiert (Refraktärzeit).
-Außerdem werden nur Schlagabstände zwischen $300$ und $2000,\mathrm{ms}$ (entsprechend $30$ 
-bis $200,\mathrm{bpm}$) berücksichtigt um unplausible Abstände auszuschließen.
+Außerdem werden nur Schlagabstände zwischen $300$ und $2000\,\mathrm{ms}$ (entsprechend $30$ 
+bis $200\,\mathrm{bpm}$) berücksichtigt, um unplausible Abstände auszuschließen.
 Die Refraktärzeit verhindert, dass ein Nebenmaximum innerhalb derselben Pulsperiode
 als zusätzlicher Schlag gezählt wird.
 Zusätzlich wird eine Zeitgrenze von $4\,\mathrm{s}$ festgelegt. 
@@ -641,7 +641,7 @@ ist dies nicht möglich, da weder die Sauerstoffsättigung gezielt verändert no
 analysiert werden können. Der als Referenzgerät verwendete Pulsoximeter liefert keine unabhängigen Werte,
 da die Sauerstoffsättigung ebenfalls optisch berechnet wird.
 
-Durch die Bewegung des Fingers verändert sich der Sensorkontakt sowie die reflextierte Lichtmenge. 
+Durch die Bewegung des Fingers verändert sich der Sensorkontakt sowie die reflektierte Lichtmenge. 
 Dadurch werden die AC-Anteile und das Verhältnis $R$ verfälscht, wodurch auch die 
 berechnete Sauerstoffsättigung beeinflusst wird. 
 Eine Änderung des LED-Stroms beeinflusst sowohl den DC- als auch den AC-Anteil. 
