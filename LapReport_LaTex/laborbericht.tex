@@ -52,7 +52,7 @@
 \section{Einleitung und Zielsetzung}
 
 Die optische Pulsoximetrie ermöglicht die nichtinvasive Abschätzung der arteriellen Sauerstoffsättigung (SpO$_2$) und die Bestimmung der Pulsfrequenz. Dabei werden zwei 
-Messprinzipien miteinander kombiniert: die Photoplethysmographie (PPG) zur Erfassung des Pulses und die Spektralphotometrie zur Bestimmung der 
+Messprinzipien miteinander kombiniert. Die Photoplethysmographie (PPG) zur Erfassung des Pulses und die Spektralphotometrie zur Bestimmung der 
 Sauerstoffsättigung \cite[S. 1]{laboranleitung} \cite[Folie 2]{winkler_pulsoximetrie}.
 
 Die Photoplethysmographie beruht auf der Erfassung von Veränderungen des arteriellen Blutvolumens, die durch das Pulsieren der Arterien entstehen. 
@@ -134,12 +134,12 @@ Photostrom Signaländerungen erfasst werden können.
 Für die Kommunikation mit dem Sensor ist im Messprogramm
 ein I$^2$C-Takt von $400\,\mathrm{kHz}$ eingestellt.
 
+%screenshots hier rausgenommen, wäre doppelt und die Grafik zeigt das selbe mit etwas anderen Werten
 Um den Einfluss der Fingerposition zu untersuchen,
-wurde die Lage und der Druck des Fingers auf dem Sensor variiert.
-Die dabei im seriellen Plotter angezeigten Rohsignale
-wurden mit Screenshots dokumentiert. Eine separate
-Messreihe wurde für die Auswertung in der Datei
-\texttt{stage1\_3spalten.csv} gespeichert. Beim Export war das Trennzeichen
+wurden Lage und Auflagedruck des Fingers auf dem Sensor variiert
+und die Rohsignale im seriellen Plotter beobachtet.
+Für die Auswertung wurde anschließend eine separate Messreihe
+in der Datei \texttt{stage1\_3spalten.csv} gespeichert. Beim Export war das Trennzeichen
 zwischen Messwertindex und Rotwert um eine Stelle verschoben, sodass dem
 Rotwert die erste Ziffer fehlte. Dies wurde vor der Auswertung korrigiert.
 
@@ -332,7 +332,7 @@ Ab 14\,mA lagen beide Kanäle bei beiden Personen auf dem ADC-Maximalwert von $2
 Die Standardabweichung war im IR-Kanal bei Person~2 in allen ungesättigten Stufen größer als bei Person~1. In der Sättigung betrug sie null.
 
 
-Abbildung~\ref{fig:ledstrom} zeigt eine Aufnahme von Person~1, bei der der LED-Strom über die seriellen Befehle manuell verändert wurde. Während der Aufnahme wurde der LED-Strom dreimal von 6,4\,mA auf 7,4\,mA erhöht: von 6,4 bis 12,7\,s nur für die rote LED, von 18,7 bis 20,8\,s nur für die IR-LED und von 27,5 bis 29,7\,s für beide LEDs. Im jeweils betroffenen Kanal stieg das Signal dabei sprunghaft um etwa 20\,000 Counts.
+Abbildung~\ref{fig:ledstrom} zeigt eine Aufnahme von Person~1, bei der der LED-Strom über die seriellen Befehle manuell verändert wurde. Während der Aufnahme wurde der LED-Strom dreimal von 6,4\,mA auf 7,4\,mA erhöht. Von 6,4 bis 12,7\,s nur für die rote LED, von 18,7 bis 20,8\,s nur für die IR-LED und von 27,5 bis 29,7\,s für beide LEDs. Im jeweils betroffenen Kanal stieg das Signal dabei sprunghaft um etwa 20\,000 Counts.
 
 \begin{figure}[!htb]
 	\centering
