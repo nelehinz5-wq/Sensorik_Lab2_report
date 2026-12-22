@@ -205,32 +205,38 @@ HR = \frac{60}{\overline{\Delta t}_{\mathrm{g"ultig}}}\,\mathrm{bpm}
 \]
 Dabei bezeichnet $\overline{\Delta t}_{\mathrm{g"ultig}}$ den Mittelwert der 
 berücksichtigten Schlagabstände in Sekunden. 
-Die Messung wurde anschließend mit einem Referenz-Pulsoxymeter verglichen.
+Die Messung wurde anschließend mit einem Referenz-Pulsoximeter verglichen.
 
 %-------------------------------------------------------------------------
 %3.6 Berechnung der Sauerstoffsättigung
 
-Mit dem Stage5-Code wurden zunächst über einen Zeitraum von etwa $30\,\mathrm{s}$ bei ruhig aufgelegtem Finger die Herzfrequenz, die Sauerstoffsättigung $SpO_2$, 
-das Verhältnis $R$ und der Perfusionsindex $PI$ aufgezeichnet.
+Mit dem Stage5-Code wurden zunächst über einen Zeitraum von etwa $30\,\mathrm{s}$ bei ruhig aufgelegtem Finger die Herzfrequenz, die Sauerstoffsättigung SpO$_2$, 
+das Verhältnis $R$ und der Perfusionsindex PI aufgezeichnet.
 In einer zweiten Messung wurde der Finger auf dem Sensor bewegt und anschließend der LED-Strom über die seriellen Befehle schrittweise 
 um jeweils $1\,\mathrm{mA}$ verändert.
 
 
-Die Sauerstoffsättigung wird anhand des Verhältnisses $R$ der AC/DC-Anteile beider Kanäle berechnet. 
+Die Sauerstoffsättigung wird anhand des Verhältnisses $R$ der AC/DC-Anteile beider Kanäle berechnet:
+
+\begin{equation}
+R = \frac{\mathrm{AC_{Rot}}/\mathrm{DC_{Rot}}}{\mathrm{AC_{IR}}/\mathrm{DC_{IR}}}
+\label{eq:R}
+\end{equation}
+
 Dafür verwendet der Code folgende Polynomfunktion zweiter Ordnung:
 
 \begin{equation}
-SpO_2 = A \cdot R^2 + B \cdot R + C
+\mathrm{SpO_2} = A \cdot R^2 + B \cdot R + C
 \end{equation}
 
 Im verwendeten Code sind die Koeffizienten $A=0$, $B=-25$ und $C=110$ eingestellt. Da der quadratische Koeffizient null ist, ergibt sich eine lineare Beziehung:
 
 \begin{equation}
-SpO_2 = 110 - 25 \cdot R
+\mathrm{SpO_2} = 110 - 25 \cdot R
 \label{eq:spo2}
 \end{equation}
 
-Zusätzlich wird der Perfusionsindex $PI$ ausgegeben. Er beschreibt das Verhältnis des pulsierenden AC-Anteils zum nicht pulsierenden DC-Anteil.
+Zusätzlich wird der Perfusionsindex PI ausgegeben. Er beschreibt das Verhältnis des pulsierenden AC-Anteils zum nicht pulsierenden DC-Anteil.
 
 %-------------------------------------------------------------------------
 %3.7 Adaptive Regelung
@@ -276,9 +282,10 @@ Signale deutlich an und blieben anschließend auf einem
 höheren Niveau.
 
 % Die Screenshots aus dem seriellen Plotter zeigen dasselbe Verhalten.
-Bei aufgelegtem Finger lag das Signal auf einem hohen, nahezu konstanten Niveau 
-von etwa 122\,000 (Rot) und 128\,000 Counts (IR). Wurde der Finger in etwa 3\,cm Abstand über den Sensor gehalten, 
-sank das Signal auf wenige tausend Counts und fiel beim weiteren Entfernen weiter ab. Ohne Finger war es mit etwa 800 (Rot) und 430 Counts (IR) am geringsten.
+Ohne Finger lag das Signal bei etwa 1\,100 (Rot) und 560 Counts (IR). Bei der Annäherung stieg es auf knapp 2\,000 (Rot) 
+und etwa 1\,300 Counts (IR), nach dem Auflegen auf etwa 123\,000 (Rot) und 120\,700 Counts (IR). 
+Bei der Beobachtung im seriellen Plotter zeigte sich dasselbe Verhalten auch beim Abheben des Fingers: Mit zunehmendem Abstand 
+sank das Signal wieder bis auf das Niveau ohne Finger.
 % OFFEN: Beobachtung bei verändertem Anpressdruck ergänzen oder "und der Druck" im Messablauf streichen
 
 \begin{figure}[!htb]
@@ -436,7 +443,7 @@ Signalanteile reduziert. Die Pulsschläge erscheinen in den bandpassgefilterten 
 
 Die Herzfrequenzmessung ergab in den überwiegend stabilen Messabschnitten Werte zwischen 
 $66$ und $83\,\mathrm{bpm}$. Der erste gültige Messwert wurde etwa $37\,\mathrm{s}$ nach Messbeginn
-ausgegeben. Beim Vergleich mit dem Referenz-Pulsoxymeter zeigte sich eine 
+ausgegeben. Beim Vergleich mit dem Referenz-Pulsoximeter zeigte sich eine 
 weitgehende Übereinstimmung der angezeigten Werte. Zwischen $72$ und $75\,\mathrm{s}$ sank die
 Anzeige kurzzeitig auf $41$ bis $44\,\mathrm{bpm}$. Das Programm meldete auch während des Abfalls
 den Status \cmd{OK}.
@@ -467,9 +474,9 @@ den Status \cmd{OK}.
 %\end{equation}
 %Die Kalibrierkurve ist somit eine lineare Gleichung. Ein quadratischer Term ist im Code vorgesehen, sein Koeffizient ist jedoch null. Das Ergebnis wird auf 0 bis 100\,\% begrenzt.
 
-Abbildung~\ref{fig:spo2} zeigt die gültigen Messwerte über einen Zeitraum von 30\,s. Die Herzfrequenz lag zwischen 67 und 80\,bpm, $R$ zwischen 0,31 und 0,53 und der Perfusionsindex PI zwischen 0,13 und 0,29\,\%. 
+Abbildung~\ref{fig:spo2} zeigt die gültigen Messwerte über einen Zeitraum von 30\,s. Die Herzfrequenz lag zwischen 67 und 80\,bpm, $R$ zwischen 0,31 und 0,53 und der Perfusionsindex PI zwischen 0,13 und 0,23\,\%. 
 Für SpO$_2$ ergaben sich 96,7\,\% bis 100\,\%.
-Beim Vergleich mit dem Referenz-Pulsoxymeter lagen die angezeigten SpO$_2$-Werte ungefähr im gleichen Bereich. Da die Referenzwerte nicht separat aufgezeichnet wurden, ist ein genauer Vergleich jedoch nicht möglich.
+Beim Vergleich mit dem Referenz-Pulsoximeter lagen die angezeigten SpO$_2$-Werte ungefähr im gleichen Bereich. Da die Referenzwerte nicht separat aufgezeichnet wurden, ist ein genauer Vergleich jedoch nicht möglich.
 
 \begin{figure}[!htb]
 	\centering
@@ -538,6 +545,7 @@ $97{,}6\,\%$ und $100\,\%$ ausgegeben.
 % 4 Diskussion
 % -------------------------------------------------
 
+\FloatBarrier
 \section{Diskussion}
 
 \subsection{Sensoranbindung über I$^2$C}
@@ -636,9 +644,9 @@ Dementsprechend werden gewisse Änderungen nicht richtig dargestellt.
 
 Zur Kalibrierung müsste man bei verschiedenen Sauerstoffsättigungen das Verhältnis $R$
 messen und mit unabhängigen Referenzwerten vergleichen. Dazu werden oftmals arterielle
-Blutproben entnommen und deren Sauerstoffsättigung mit einem CO-Oximeter bestimmt \cite[4.1.1]{CO-oximeter}. Im Laborversuch 
+Blutproben entnommen und deren Sauerstoffsättigung mit einem CO-Oximeter bestimmt \cite[Abschn.~4.1.1]{CO-oximeter}. Im Laborversuch 
 ist dies nicht möglich, da weder die Sauerstoffsättigung gezielt verändert noch arterielle Blutproben 
-analysiert werden können. Der als Referenzgerät verwendete Pulsoximeter liefert keine unabhängigen Werte,
+analysiert werden können. Das als Referenzgerät verwendete Pulsoximeter liefert keine unabhängigen Werte,
 da die Sauerstoffsättigung ebenfalls optisch berechnet wird.
 
 Durch die Bewegung des Fingers verändert sich der Sensorkontakt sowie die reflektierte Lichtmenge. 
@@ -664,7 +672,7 @@ Sättigung führte. Dies deutet auf eine nur kurze Störung des Fingerkontakts h
 Auch das Abheben des Fingers bei 63\,s wurde zunächst als zu schwaches Signal behandelt. In beiden Fällen korrigierte das Programm den 
 Strom selbstständig.
 
-Die Parameter \texttt{AGC\_LOW} und \texttt{AGC\_HIGH} bestimmen die Grenzen, innerhalb derer der DC-Anteil gehalten werden soll (in unserem Fall der Bereich zwischen 30 und 70\,\%). 
+Die Parameter \texttt{AGC\_LOW} und \texttt{AGC\_HIGH} bestimmen die Grenzen, innerhalb derer der DC-Anteil gehalten werden soll (im verwendeten Code 30 und 70\,\% des ADC-Bereichs). 
 Ein größerer Abstand zwischen den Grenzwerten führt zu weniger häufigen Anpassungen, während ein engerer Bereich häufigere Eingriffe
 verursacht. Da nach jeder Stromänderung die Filter neu gestartet werden, können zu häufige Anpassungen die Messung beeinträchtigen.
 
