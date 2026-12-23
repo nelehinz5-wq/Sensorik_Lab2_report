@@ -143,44 +143,49 @@ in der Datei \texttt{stage1\_3spalten.csv} gespeichert. Beim Export war das Tren
 zwischen Messwertindex und Rotwert um eine Stelle verschoben, sodass dem
 Rotwert die erste Ziffer fehlte. Dies wurde vor der Auswertung korrigiert.
 
-Für den Rohdatenplot wurde die Zeit aus dem
-Messwertindex $n$ und dem ersten gespeicherten Index $n_0$
-berechnet. Dabei wurde die effektive Ausgaberate berücksichtigt:
-\[
-    t_n = \frac{n-n_0}{100\,\mathrm{Hz}}.
-\]
-
-Dadurch werden die zeitlichen Abstände zwischen den gespeicherten 
-Messwerten korrekt wiedergegeben.
+Für den Rohdatenplot wurde die Zeitachse berechnet, indem der Messwertindex
+ab dem ersten gespeicherten Wert durch die effektive Ausgaberate von $100\,\mathrm{Hz}$ geteilt wurde.
+%Für den Rohdatenplot wurde die Zeit aus dem
+%Messwertindex $n$ und dem ersten gespeicherten Index $n_0$
+%berechnet. Dabei wurde die effektive Ausgaberate berücksichtigt:
+%\[
+%    t_n = \frac{n-n_0}{100\,\mathrm{Hz}}.
+%\]
+%
+%Dadurch werden die zeitlichen Abstände zwischen den gespeicherten
+%Messwerten korrekt wiedergegeben.
 
 Da der nach dem Auflegen des Fingers aufgezeichnete Abschnitt aus Stage~1 zu kurz für eine zuverlässige Auswertung mehrerer Pulszyklen war, 
 wurde zur Bestimmung des AC/DC-Verhältnisses ein Rohdatenabschnitt aus Stage~2 verwendet. 
 Aufgrund der ausreichend regelmäßigen Wiederholung der Pulsschwankungen wurde das Zeitfenster von $4$ bis $12\,\mathrm{s}$ bei konstantem LED-Strom 
 von $6{,}4\,\mathrm{mA}$ je LED für die weitere Auswertung ausgewählt.
 
-Der DC-Anteil wurde als Mittelwert des ungefilterten Rohsignals bestimmt:
-\[
-DC = \overline{x}
-\]
-Zur Bestimmung des AC-Anteils wurde das Signal mit einem Bandpassfilter 
-von $0{,}6$ bis $6\,\mathrm{Hz}$ gefiltert und anschließend dessen Spitze-Spitze-Wert berechnet:
-\[
-AC_{\mathrm{pp}} =\max(x_{\mathrm{gefiltert}})-\min(x_{\mathrm{gefiltert}})
-\]
+Der DC-Anteil wurde als Mittelwert des ungefilterten Rohsignals bestimmt, der AC-Anteil
+als Spitze-Spitze-Wert $AC_{\mathrm{pp}}$ des mit $0{,}6$ bis $6\,\mathrm{Hz}$ bandpassgefilterten Signals.
+Daraus ergibt sich das Verhältnis $AC/DC = AC_{\mathrm{pp}}/DC \cdot 100\,\%$.
+%Der DC-Anteil wurde als Mittelwert des ungefilterten Rohsignals bestimmt:
+%\[
+%DC = \overline{x}
+%\]
+%Zur Bestimmung des AC-Anteils wurde das Signal mit einem Bandpassfilter
+%von $0{,}6$ bis $6\,\mathrm{Hz}$ gefiltert und anschließend dessen Spitze-Spitze-Wert berechnet:
+%\[
+%AC_{\mathrm{pp}} =\max(x_{\mathrm{gefiltert}})-\min(x_{\mathrm{gefiltert}})
+%\]
+%
+%Das Verhältnis des AC-Anteils zum DC-Anteil wurde in Prozent berechnet:
+%\[
+%\frac{AC}{DC}[\%] =
+%\frac{AC_{\mathrm{pp}}}{DC}\cdot 100
+%\]
 
-Das Verhältnis des AC-Anteils zum DC-Anteil wurde in Prozent berechnet:
-\[
-\frac{AC}{DC}[\%] =
-\frac{AC_{\mathrm{pp}}}{DC}\cdot 100
-\]
-
-Zusätzlich wurde der AC-Anteil auf die Summe aus DC-Anteil und AC-Spitze-Spitze-Wert bezogen, um den Anteil am Gesamtsignal abzuschätzen:
-\[
-AC_{\mathrm{Anteil}}[\%] =
-\frac{AC_{\mathrm{pp}}}{DC+AC_{\mathrm{pp}}}\cdot 100
-\]
-Theoretisch ist diese Größe nicht notwendig. Das Rohsignal schwankt um den DC-Anteil, sodass dieser bereits dem mittleren Gesamtsignal entspricht. 
-Da der AC-Anteil zudem sehr klein gegenüber dem DC-Anteil ist, unterscheiden sich beide Verhältnisse nur geringfügig.
+%Zusätzlich wurde der AC-Anteil auf die Summe aus DC-Anteil und AC-Spitze-Spitze-Wert bezogen, um den Anteil am Gesamtsignal abzuschätzen:
+%\[
+%AC_{\mathrm{Anteil}}[\%] =
+%\frac{AC_{\mathrm{pp}}}{DC+AC_{\mathrm{pp}}}\cdot 100
+%\]
+%Theoretisch ist diese Größe nicht notwendig. Das Rohsignal schwankt um den DC-Anteil, sodass dieser bereits dem mittleren Gesamtsignal entspricht.
+%Da der AC-Anteil zudem sehr klein gegenüber dem DC-Anteil ist, unterscheiden sich beide Verhältnisse nur geringfügig.
 
 %------------------------------------FILTERUNG ÜBERGANG (anpassen eventuell) ---------------------------------------------
 %Filterung der Messsignale - Aufgabe 3.4 Filterung
@@ -197,9 +202,13 @@ Mit dem seriellen Befehl \texttt{m} wurde in den Log-Modus gewechselt, in dem di
 %3.5 Pulsberechnung
 Für die Pulserkennung wurde der Stage4-Code verwendet. 
 Die Herzfrequenz wurde nach dem Auflegen des Fingers über die Textausgabe einmal pro Sekunde aufgezeichnet.
-Zur anschließenden Bestimmung werden die Zeitintervalle zwischen den erkannten Pulsschlägen betrachtet. 
-Dabei werden fünf Schlagabstände auf Ausreißer geprüft und die 
-gültigen Werte gemittelt:
+Zur Bestimmung der Herzfrequenz werden die Zeitabstände zwischen den erkannten
+Pulsschlägen betrachtet. Aus den letzten fünf Schlagabständen wird der Median
+gebildet und anschließend der Mittelwert aller Abstände berechnet, die höchstens
+20\,\% davon abweichen:
+%Zur anschließenden Bestimmung werden die Zeitintervalle zwischen den erkannten Pulsschlägen betrachtet.
+%Dabei werden fünf Schlagabstände auf Ausreißer geprüft und die
+%gültigen Werte gemittelt:
 \[
 HR = \frac{60}{\overline{\Delta t}_{\mathrm{g"ultig}}}\,\mathrm{bpm}
 \]
@@ -286,7 +295,9 @@ Ohne Finger lag das Signal bei etwa 1\,100 (Rot) und 560 Counts (IR). Bei der An
 und etwa 1\,300 Counts (IR), nach dem Auflegen auf etwa 123\,000 (Rot) und 120\,700 Counts (IR). 
 Bei der Beobachtung im seriellen Plotter zeigte sich dasselbe Verhalten auch beim Abheben des Fingers: Mit zunehmendem Abstand 
 sank das Signal wieder bis auf das Niveau ohne Finger.
-% OFFEN: Beobachtung bei verändertem Anpressdruck ergänzen oder "und der Druck" im Messablauf streichen
+Auch der Anpressdruck beeinflusste das Signal deutlich. Bei leichtem Druck lag der Finger
+gleichmäßiger auf dem Sensor und das Signal verlief im Plotter stabiler.
+Wurde der Finger dagegen zu fest aufgedrückt, wurden die Pulsschwankungen kleiner und waren im Plotter kaum noch zu erkennen.
 
 \begin{figure}[!htb]
     \centering
@@ -297,8 +308,8 @@ sank das Signal wieder bis auf das Niveau ohne Finger.
 
 Wie im Abschnitt zum Messablauf beschrieben, wurde für die AC/DC-Auswertung die Stage-2-Aufnahme herangezogen. 
 Für den Rotkanal ergab sich ein AC/DC-Verhältnis von 0,71\,\%, für den Infrarotkanal ein Verhältnis von 1,72\,\% (Tabelle~\ref{tab:acdc}).
-Bezogen auf die Summe aus DC- und AC-Anteil ergaben sich 0,705\,\% im Rotkanal und 1,692\,\% im Infrarotkanal. 
-Die Abweichung zum AC/DC-Verhältnis liegt damit unter 0,03 Prozentpunkten, sodass das AC/DC-Verhältnis näherungsweise den Anteil des AC-Anteils am Gesamtsignal angibt.
+%Bezogen auf die Summe aus DC- und AC-Anteil ergaben sich 0,705\,\% im Rotkanal und 1,692\,\% im Infrarotkanal.
+%Die Abweichung zum AC/DC-Verhältnis liegt damit unter 0,03 Prozentpunkten, sodass das AC/DC-Verhältnis näherungsweise den Anteil des AC-Anteils am Gesamtsignal angibt.
 %Der Spitze-Spitze-Wert des AC-Anteils betrug im Rotkanal
 %$0{,}71\,\%$ und im Infrarotkanal $1{,}72\,\%$ des
 %jeweiligen Gleichanteils (Tabelle~\ref{tab:acdc}).
@@ -336,7 +347,8 @@ Bei beiden Personen wurde der Sweep bei aufgelegtem Finger mit dem seriellen Bef
 Dabei wurde der Strom beider LEDs gleichzeitig in Schritten von $1\,\mathrm{mA}$ von $1$ bis $40\,\mathrm{mA}$ je LED erhöht.
 Wie Abbildung~\ref{fig:sweep} zeigt, nahm der Mittelwert bis 12\,mA in allen Kanälen nahezu linear zu, im Mittel um etwa 20\,000 Counts pro mA. 
 Ab 14\,mA lagen beide Kanäle bei beiden Personen auf dem ADC-Maximalwert von $2^{18}-1 = 262\,143$ Counts. Der Rotkanal von Person~2 war mit einem Mittelwert von 262\,105 Counts bereits bei 13\,mA nahezu gesättigt. 
-Die Standardabweichung war im IR-Kanal bei Person~2 in allen ungesättigten Stufen größer als bei Person~1. In der Sättigung betrug sie null.
+In der Sättigung betrug die Standardabweichung in allen Kanälen null.
+%Die Standardabweichung war im IR-Kanal bei Person~2 in allen ungesättigten Stufen größer als bei Person~1. In der Sättigung betrug sie null.
 
 
 Abbildung~\ref{fig:ledstrom} zeigt eine Aufnahme von Person~1, bei der der LED-Strom über die seriellen Befehle manuell verändert wurde. Während der Aufnahme wurde der LED-Strom dreimal von 6,4\,mA auf 7,4\,mA erhöht. Von 6,4 bis 12,7\,s nur für die rote LED, von 18,7 bis 20,8\,s nur für die IR-LED und von 27,5 bis 29,7\,s für beide LEDs. Im jeweils betroffenen Kanal stieg das Signal dabei sprunghaft um etwa 20\,000 Counts.
@@ -508,13 +520,16 @@ Der DC-Anteil veränderte sich dagegen mit jeder Stromstufe.
 
 % OFFEN: Messung mit geänderten Werten für AGC_LOW und AGC_HIGH ergänzen
 
-Die AGC überprüft den DC-Anteil des roten und infraroten Kanals. 
-Liegt dieser unter $30\,\%$ oder über $70\,\%$ des ADC-Bereichs, wird der LED-Strom so angepasst, 
-dass der DC-Anteil den Zielwert von $50\,\%$ erreicht.
-Bei Rohwerten ab $250\,000$ Counts wird der Strom des betroffenen Kanals halbiert. 
-Wird kein Finger erkannt, stellt die Regelung einen Suchstrom 
-von $6{,}4\,\mathrm{mA}$ ein.
-Abbildung~\ref{fig:agcfluss} zeigt den Ablauf der Stromanpassung.
+Verlässt der DC-Anteil eines Kanals den Bereich von $30$ bis $70\,\%$ des ADC-Bereichs,
+regelt die AGC den LED-Strom auf einen Zielwert von $50\,\%$ nach. Der vollständige Ablauf
+einschließlich Sättigungsschutz und Suchstrom ist in Abbildung~\ref{fig:agcfluss} dargestellt.
+%Die AGC überprüft den DC-Anteil des roten und infraroten Kanals.
+%Liegt dieser unter $30\,\%$ oder über $70\,\%$ des ADC-Bereichs, wird der LED-Strom so angepasst,
+%dass der DC-Anteil den Zielwert von $50\,\%$ erreicht.
+%Bei Rohwerten ab $250\,000$ Counts wird der Strom des betroffenen Kanals halbiert.
+%Wird kein Finger erkannt, stellt die Regelung einen Suchstrom
+%von $6{,}4\,\mathrm{mA}$ ein.
+%Abbildung~\ref{fig:agcfluss} zeigt den Ablauf der Stromanpassung.
 
 \begin{figure}[!htb]
 	\centering
@@ -569,7 +584,8 @@ Dies zeigt die Aufnahme in Abbildung~\ref{fig:ledstrom}, in der trotz ähnlicher
 Die angegebenen AC-Werte sind eher als Obergrenze zu verstehen, da der Spitze-Spitze-Wert über das gesamte Fenster auch Schwankungen zwischen den Schlägen enthält. 
 Als Median der einzelnen Pulsperioden ergeben sich etwa 0,53\,\% (Rot) und 1,26\,\% (IR).
 Das Signalniveau und damit auch der DC-Anteil werden durch die erfasste, mittlere Lichtintensität bestimmt. 
-Die Fingerposition, der Abstand zum Sensor und der Anpressdruck beeinflussen dabei die Menge des rückgestreuten Lichts. 
+Die Fingerposition, der Abstand zum Sensor und der Anpressdruck beeinflussen dabei die Menge des rückgestreuten Lichts.
+Bei zu starkem Druck werden zudem die Gefäße unter dem Sensor komprimiert, wodurch die pulsbedingten Volumenschwankungen und damit der AC-Anteil abnehmen.
 Wie Abbildung~\ref{fig:rohdaten} zeigt, stieg das Signal beim Auflegen des Fingers um etwa zwei Größenordnungen. 
 Ein gleichmäßiger Kontakt ist daher wichtig, damit solche
 Änderungen die Pulsschwankungen nicht überdecken.
@@ -580,10 +596,11 @@ Der Sweep zeigt, dass das Signal bis zur Sättigung des ADC zunimmt.
 In der vollständigen Sättigung bleibt der digitalisierte Wert am Maximum, sodass die Pulsschwankungen nicht mehr erfasst werden können. 
 Der Standardwert von 6,4\,mA führte in der Aufnahme aus Abbildung~\ref{fig:acdc} zu einem DC-Anteil von etwa 45 bis 49\,\% des ADC-Bereichs und lässt damit Reserve in beide Richtungen.
 
-Die Sättigung begann bei beiden Personen bei einem ähnlichen Strom. 
-Die Unterschiede in der Standardabweichung zwischen den beiden Personen sind nur eingeschränkt interpretierbar. 
-Pro Stromstufe wurden $0{,}7\,\mathrm{s}$ ausgewertet, also bei beispielsweise 77 Schlägen pro Minute weniger als
-eine Pulsperiode. Für allgemeine Aussagen über Unterschiede zwischen Personen reichen zwei Messungen außerdem nicht aus. Für wechselnde Messbedingungen ist deshalb eine Anpassung des LED-Stroms an den gemessenen Gleichanteil sinnvoll.
+Die Sättigung begann bei beiden Personen bei einem ähnlichen Strom.
+%Die Unterschiede in der Standardabweichung zwischen den beiden Personen sind nur eingeschränkt interpretierbar.
+%Pro Stromstufe wurden $0{,}7\,\mathrm{s}$ ausgewertet, also bei beispielsweise 77 Schlägen pro Minute weniger als
+%eine Pulsperiode.
+Für allgemeine Aussagen über Unterschiede zwischen Personen reichen zwei Messungen jedoch nicht aus. Für wechselnde Messbedingungen ist grundsätzlich eine Anpassung des LED-Stroms an den gemessenen Gleichanteil sinnvoll.
 
 Der Hochpassfilter unterdrückt den Gleichanteil und dämpft langsame Signalschwankungen, während der Tiefpass schnelle Störungen abschwächt. 
 Bei einer höheren Tiefpass-Eckfrequenz werden mehr hochfrequente Signalanteile durchgelassen, wodurch die Form der Pulssignale weniger stark geglättet wird. 
@@ -607,8 +624,8 @@ als Puls erkannt wird.
 Nach einem erkannten Schlag wird für 300\,ms kein weiterer akzeptiert (Refraktärzeit).
 Außerdem werden nur Schlagabstände zwischen $300$ und $2000\,\mathrm{ms}$ (entsprechend $30$ 
 bis $200\,\mathrm{bpm}$) berücksichtigt, um unplausible Abstände auszuschließen.
-Die Refraktärzeit verhindert, dass ein Nebenmaximum innerhalb derselben Pulsperiode
-als zusätzlicher Schlag gezählt wird.
+%Die Refraktärzeit verhindert, dass ein Nebenmaximum innerhalb derselben Pulsperiode
+%als zusätzlicher Schlag gezählt wird.
 Zusätzlich wird eine Zeitgrenze von $4\,\mathrm{s}$ festgelegt. 
 Wird innerhalb dieser Zeit kein neuer Pulsschlag erkannt, wird der Herzfrequenzwert als ungültig angezeigt.
 
@@ -624,9 +641,10 @@ markiert den Übergang von der Systole zur Diastole. Darauf kann eine weitere
 kleine Spitze folgen \cite{dicrotic_notch}, die vom Stage4-Code fälschlicherweise als zusätzlicher Herzschlag erkannt werden könnte. 
 Die Refraktärzeit von $300\,\mathrm{ms}$ verhindert solche Doppelerkennungen, sofern die zusätzliche Spitze innerhalb dieses Zeitraums auftritt.
 
-Das Programm bildet den Median der letzten fünf Schlagabstände und mittelt anschließend alle 
-Abstände, die höchstens 20\,\% davon abweichen. Gegenüber einem reinen Mittelwert haben 
-einzelne Ausreißer dadurch keinen Einfluss auf das Ergebnis. Sind jedoch mindestens drei der 
+%Das Programm bildet den Median der letzten fünf Schlagabstände und mittelt anschließend alle
+%Abstände, die höchstens 20\,\% davon abweichen.
+Gegenüber einem reinen Mittelwert haben
+einzelne Ausreißer durch die Medianbildung keinen Einfluss auf das Ergebnis. Sind jedoch mindestens drei der 
 fünf Abstände fehlerhaft, folgt auch der Median den falschen Werten.
 
 \subsection{Sauerstoffsättigung}
